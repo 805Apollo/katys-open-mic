@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Apollo's Google sign-in. Only this account can run the host view.
+    function isHost() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['apollobukowski.805@gmail.com'];
+    }
+    function signedIn() { return request.auth != null; }
+
+    // Public lineup: anyone at the bar can read it (the TVs and guest phones).
+    match /nights/{night}/acts/{actId} {
+      allow read: if true;
+
+      // A guest adds their own act: marked as theirs, waiting, no phone number in the public record.
+      allow create: if isHost() || (
+        signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.status == 'waiting'
+        && !('phone' in request.resource.data)
+        && !('live' in request.resource.data && request.resource.data.live == true)
+      );
+
+      // Guests can only join or leave player spots. Everything else is the host's.
+      allow update: if isHost() || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claims'])
+      );
+
+      allow delete: if isHost();
+    }
+
+    // Phone numbers: only the host, and the guest who entered it.
+    match /nights/{night}/contacts/{actId} {
+      allow read: if isHost() || (signedIn() && resource.data.owner == request.auth.uid);
+      allow create: if isHost() || (signedIn() && request.resource.data.owner == request.auth.uid);
+      allow update, delete: if isHost();
+    }
+  }
+}
