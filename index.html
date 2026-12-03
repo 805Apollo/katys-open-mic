@@ -368,6 +368,13 @@ body.stagemode #stage{display:block;position:fixed;inset:0;z-index:82;background
 .stglabel{margin:0;font-family:'Cinzel',serif;font-size:46px;font-weight:700;letter-spacing:.32em;color:#e8c77a;text-shadow:0 0 18px rgba(232,199,122,.55)}
 .stgname{margin:30px 0 0;font-family:'Playfair Display',serif;font-size:150px;font-weight:800;line-height:1.02;color:#fbf1d6;text-shadow:0 0 34px rgba(232,199,122,.45),0 4px 18px rgba(0,0,0,.5);max-width:1380px;overflow-wrap:anywhere}
 .stgsub{margin-top:18px;font-family:'Inter',system-ui,sans-serif;font-size:44px;font-weight:600;color:rgba(251,241,214,.82)}
+.stgcd{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stgcd[hidden]{display:none}
+.stgcd .cdl{font-family:'Cinzel',serif;font-size:40px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#e8c77a;text-shadow:0 0 16px rgba(232,199,122,.5)}
+.stgcd .cdt{font-family:'Playfair Display',serif;font-size:170px;font-weight:800;line-height:1;color:#fbf1d6;font-variant-numeric:tabular-nums lining-nums;text-shadow:0 0 40px rgba(232,199,122,.55),0 4px 18px rgba(0,0,0,.5)}
+#tvNow .tvempty.cd{display:flex;flex-direction:column;align-items:center;gap:.15em}
+#tvNow .tvempty.cd small{font-size:.42em;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f2b134}
+#tvNow .tvempty.cd b{font-size:2.1em;line-height:1;font-variant-numeric:tabular-nums;color:#fbf1d6;text-shadow:0 0 .3em rgba(242,177,52,.55)}
 .stgsoc{margin-top:60px;display:flex;gap:34px;flex-wrap:wrap;justify-content:center;max-width:1380px}
 .stgsoc:empty{display:none}
 .stgpill{display:flex;align-items:center;gap:18px;padding:18px 34px;border-radius:999px;background:rgba(8,18,40,.55);border:2px solid rgba(232,199,122,.65);box-shadow:0 0 22px rgba(232,199,122,.25)}
@@ -397,6 +404,7 @@ body.stagemode:not(.tvawake) #stage{cursor:none}
         <svg style="margin-top:26px" width="520" height="28" viewBox="0 0 520 28" aria-hidden="true"><path d="M0 14 H226 M294 14 H520" stroke="#c9a24a" stroke-width="3"></path><path d="M260 2 L274 14 L260 26 L246 14 Z" fill="#e8c77a"></path><circle cx="232" cy="14" r="4" fill="#c9a24a"></circle><circle cx="288" cy="14" r="4" fill="#c9a24a"></circle></svg>
         <h1 class="stgname" id="stgName"></h1>
         <div class="stgsub" id="stgSub"></div>
+        <div class="stgcd" id="stgCd" hidden><span class="cdl">Music starts in</span><span class="cdt" id="stgCdT"></span></div>
         <div class="stgsoc" id="stgSoc"></div>
       </div>
     </div>
@@ -1874,7 +1882,18 @@ header::before{top:-40px}
   $("stageOpen").onclick=function(){try{history.replaceState(null,"","#stage")}catch(e){}stageOn();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
   window.addEventListener("hashchange",function(){location.hash==="#stage"?stageOn():stageOff()});
   if(location.hash==="#stage")stageOn();
-  var _render=render;render=function(){_render();renderStage()};
+  // Countdown to 9:00 PM on both bottom TVs while nobody is on stage (noon to 9 PM, by this computer's clock).
+  function cdMs(){var n=new Date(),t=new Date(n.getTime());t.setHours(21,0,0,0);var ms=t-n;return n.getHours()>=12&&ms>0?ms:0}
+  function cdFmt(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function z(v){return (v<10?"0":"")+v}return (h?h+":"+z(m):String(m))+":"+z(x)}
+  function cdTick(){
+    var ms=cdMs(),idle=stgKey==="none"||stgKey===null&&!waiting().some(function(p){return p.status==="stage"});
+    var c=$("stgCd");if(c){var on=!!ms&&idle;c.hidden=!on;if(on)$("stgCdT").textContent=cdFmt(ms)}
+    var tn=$("tvNow"),e=tn&&tn.querySelector(".tvempty");
+    if(e){if(ms){if(!e.classList.contains("cd")){e.classList.add("cd");e.textContent="";e.appendChild(el("small","","Music starts in"));e.appendChild(el("b",""))}e.querySelector("b").textContent=cdFmt(ms)}
+      else if(e.classList.contains("cd")){e.classList.remove("cd");e.textContent="Starting soon"}}
+  }
+  setInterval(cdTick,1000);
+  var _render=render;render=function(){_render();renderStage();cdTick()};
   if(!LIVE)window.addEventListener("storage",function(e){if(e.key!==KEY)return;try{list=JSON.parse(e.newValue)||[]}catch(x){}render()});
   go(1);render();
   if(LIVE)startLive();
