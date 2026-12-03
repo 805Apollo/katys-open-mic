@@ -648,8 +648,11 @@ input[type=text],input[type=tel],.socrow select{font-size:19px;padding:14px}
 /* ---- Every checkbox becomes a big tap target ---- */
 .boxes{gap:10px}
 label.check{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;min-height:58px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s,box-shadow .15s}
-label.check input{flex:none;margin:0;width:24px;height:24px;accent-color:var(--accent)}
-label.check:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--bg));box-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+label.check{position:relative;justify-content:center;text-align:center}
+label.check.on::before{content:"\2713";font-weight:800;margin-right:2px}
+label.check input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+label.check.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+label.check:has(input:checked){border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 45%,transparent)}
 label.check:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 #songsBox > label.check,#dJam ~ label.check,.step > label.check{margin:12px 0}
 .tray .in{padding:10px 14px 14px}
@@ -1226,6 +1229,9 @@ label.check:has(input:focus-visible){outline:2px solid var(--accent);outline-off
   $("tvOpen").onclick=function(){try{history.replaceState(null,"","#tv")}catch(e){}tvOn();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
   window.addEventListener("hashchange",function(){location.hash==="#tv"?tvOn():tvOff()});
   if(location.hash==="#tv")tvOn();
+  function syncChecks(){[].forEach.call(document.querySelectorAll("label.check"),function(l){var i=l.querySelector("input");if(i)l.classList.toggle("on",i.checked)})}
+  document.addEventListener("change",function(e){if(e.target&&e.target.type==="checkbox")syncChecks()});
+  var _reset=reset;reset=function(){_reset();syncChecks()};syncChecks();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
