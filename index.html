@@ -42,8 +42,8 @@ header::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;tran
     <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" style="flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="8" width="14" height="26" rx="7" fill="currentColor" fill-opacity=".18"/><path d="M25 18h5M25 24h5M34 18h5M34 24h5"/><path d="M18 28a14 14 0 0 0 28 0M32 42v10M23 56h18"/><path d="M12 14a22 22 0 0 0 0 22M52 14a22 22 0 0 1 0 22" opacity=".55"/></svg>
   </div>
   <p style="margin:2px 0 6px;font-size:21px;font-weight:700;letter-spacing:.01em;color:var(--ink)">Hosted by <span style="color:var(--accent)">Apollo</span></p>
-  <p style="margin:10px 0 16px;font-size:18px;color:var(--muted)">Sign up below and we'll text you when you're up next.</p>
-  <button type="button" id="openSign" style="display:block;width:100%;font:inherit;border:0;cursor:pointer;text-align:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:20px;padding:16px;border-radius:14px;">Sign up to perform</button>
+  <p style="margin:10px 0 10px;font-size:19px;color:var(--muted)">See who's up tonight, then add yourself at the end of the list.</p>
+  <button type="button" id="openSign" hidden style="display:block;width:100%;font:inherit;border:0;cursor:pointer;text-align:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:20px;padding:16px;border-radius:14px;">Sign up to perform</button>
 </header>
 
 <style>
@@ -254,20 +254,24 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
         <button type="button" class="tile" data-jam="open" data-icon="join"><b>Yes, jump in</b><small>Anyone's welcome to play along</small></button>
         <div class="tray" id="tray"><div><div class="in">
           <div id="songsBox" hidden>
-            <label class="check" style="font-weight:700"><input type="checkbox" id="allSame"> Same players for every song</label>
+            <label class="check" style="font-weight:700" hidden><input type="checkbox" id="allSame"> Same players for every song</label>
             <div class="chips allchips" id="allChips" data-k="all" hidden><label class="chip me"><input type="checkbox" name="swall" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="swall" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="swall" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="swall" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="swall" value="Any"><span>Anyone</span></label></div>
-            <p class="q" id="perSongQ">Up to 3 songs. Tap who you'd like to join you on each one. Leave it empty to play that song yourself.</p>
-            <div class="songrow"><div class="stl"><input type="text" class="songt" id="st1" maxlength="80" placeholder="Song 1 title" aria-label="Song 1 title"><div class="kbox" data-k="1"><span class="kcap">Key</span><input type="text" class="skey" id="sk1" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 1 key"></div></div><div class="sdet" data-k="1"><div><div class="sdin"><input type="text" class="sart" id="sa1" maxlength="60" placeholder="Original artist" aria-label="Song 1 original artist"></div></div></div><div class="oc" data-k="1"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><div class="chips" data-k="1"><label class="chip me"><input type="checkbox" name="sw1" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw1" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="sw1" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw1" value="Any"><span>Anyone</span></label></div></div>
-            <div class="songrow"><div class="stl"><input type="text" class="songt" id="st2" maxlength="80" placeholder="Song 2 title" aria-label="Song 2 title"><div class="kbox" data-k="2"><span class="kcap">Key</span><input type="text" class="skey" id="sk2" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 2 key"></div></div><div class="sdet" data-k="2"><div><div class="sdin"><input type="text" class="sart" id="sa2" maxlength="60" placeholder="Original artist" aria-label="Song 2 original artist"></div></div></div><div class="oc" data-k="2"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><div class="chips" data-k="2"><label class="chip me"><input type="checkbox" name="sw2" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw2" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="sw2" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw2" value="Any"><span>Anyone</span></label></div></div>
-            <div class="songrow"><div class="stl"><input type="text" class="songt" id="st3" maxlength="80" placeholder="Song 3 title" aria-label="Song 3 title"><div class="kbox" data-k="3"><span class="kcap">Key</span><input type="text" class="skey" id="sk3" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 3 key"></div></div><div class="sdet" data-k="3"><div><div class="sdin"><input type="text" class="sart" id="sa3" maxlength="60" placeholder="Original artist" aria-label="Song 3 original artist"></div></div></div><div class="oc" data-k="3"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><div class="chips" data-k="3"><label class="chip me"><input type="checkbox" name="sw3" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw3" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="sw3" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw3" value="Any"><span>Anyone</span></label></div></div>
+            <p class="q upto" id="perSongQ">Up to 3 songs</p><p class="dirs">Tap who you'd like to join you on each song. Leave it on <b>Just me</b> to play it yourself.</p>
+            <div class="songrow"><span class="snb">1</span><div class="stl"><input type="text" class="songt" id="st1" maxlength="80" placeholder="Song 1 title" aria-label="Song 1 title"><div class="kbox" data-k="1"><span class="kcap">Key</span><input type="text" class="skey" id="sk1" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 1 key"></div></div><div class="sdet" data-k="1"><div><div class="sdin"><input type="text" class="sart" id="sa1" maxlength="60" placeholder="Original artist" aria-label="Song 1 original artist"></div></div></div><div class="oc" data-k="1"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><div class="chips" data-k="1"><label class="chip me"><input type="checkbox" name="sw1" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw1" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw1" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw1" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw1" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw1" value="Keys"><span>Keys</span></label></div></div>
+            <div class="songrow"><span class="snb">2</span><div class="stl"><input type="text" class="songt" id="st2" maxlength="80" placeholder="Song 2 title" aria-label="Song 2 title"><div class="kbox" data-k="2"><span class="kcap">Key</span><input type="text" class="skey" id="sk2" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 2 key"></div></div><div class="sdet" data-k="2"><div><div class="sdin"><input type="text" class="sart" id="sa2" maxlength="60" placeholder="Original artist" aria-label="Song 2 original artist"></div></div></div><div class="oc" data-k="2"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><button type="button" class="samep" data-k="2" hidden></button><div class="chips" data-k="2"><label class="chip me"><input type="checkbox" name="sw2" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw2" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw2" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw2" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw2" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw2" value="Keys"><span>Keys</span></label></div></div>
+            <div class="songrow"><span class="snb">3</span><div class="stl"><input type="text" class="songt" id="st3" maxlength="80" placeholder="Song 3 title" aria-label="Song 3 title"><div class="kbox" data-k="3"><span class="kcap">Key</span><input type="text" class="skey" id="sk3" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 3 key"></div></div><div class="sdet" data-k="3"><div><div class="sdin"><input type="text" class="sart" id="sa3" maxlength="60" placeholder="Original artist" aria-label="Song 3 original artist"></div></div></div><div class="oc" data-k="3"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who joins you on this one?</p><button type="button" class="samep" data-k="3" hidden></button><div class="chips" data-k="3"><label class="chip me"><input type="checkbox" name="sw3" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="sw3" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw3" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw3" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw3" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw3" value="Keys"><span>Keys</span></label></div></div>
           </div>
           <div id="wantBox">
           <p class="q" id="wantQ">Want a full band, or just certain players?</p>
           <div class="boxes" id="want">
             <label class="check full"><input type="checkbox" name="want" value="Any" checked><span class="clbl"><b>Full band!</b><small>Whoever's available</small></span></label>
             <label class="check"><input type="checkbox" name="want" value="Backing vocals"> Backing vocals</label>
-            <label class="check"><input type="checkbox" name="want" value="Guitar"> Guitar</label>
+            <label class="check bv2" hidden><input type="checkbox" name="want" value="2nd backing vocals"> 2nd backing vocals</label>
+            <label class="check"><input type="checkbox" name="want" value="Acoustic guitar"> Acoustic guitar</label>
+            <label class="check"><input type="checkbox" name="want" value="Electric guitar"> Electric guitar</label>
+            <label class="check"><input type="checkbox" name="want" value="Bass"> Bass</label>
             <label class="check"><input type="checkbox" name="want" value="Drums"> Drums</label>
+            <label class="check"><input type="checkbox" name="want" value="Keys"> Keys</label>
           </div>
           </div>
         </div></div></div>
@@ -822,6 +826,55 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
 .reveal.open{grid-template-rows:1fr;opacity:1}
 .reveal > div{overflow:hidden;padding:2px}
 .hint{margin:6px 2px 0;font-size:15px;color:var(--muted)}
+
+/* ---- pass 6: readable in a dark bar ---- */
+:root{--muted:#d4c8b4;--line:#4a4036}
+.sub,.slot .handle,.slot .songline,.slot .what,.slot .sby,.slot .swant,.pastlabel{color:#d9cdb9}
+#signup input::placeholder{color:#c9bba4;font-weight:600;opacity:1}
+#signup .songt::placeholder,#signup .sart::placeholder{text-transform:uppercase;letter-spacing:.06em;font-size:16px;font-weight:700}
+#signup .kbox .kcap{font-size:12px;top:5px}
+#signup .skey.unsure{color:#d9ccb8;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:15px!important}
+#signup .songrow .cq,.hint,#signup legend.bigq small{color:#e2d6c2;font-weight:700}
+#signup .tray .q.upto{font-size:23px;font-weight:800;color:var(--ink);margin:6px 0 2px}
+#signup .dirs{margin:0 0 14px;font-size:17px;line-height:1.4;color:#e2d6c2;font-weight:500}
+#signup .dirs b{color:var(--accent)}
+/* numbered song cards */
+#signup .songrow{position:relative;padding-top:24px}
+#signup .songrow:first-of-type{margin-top:22px}
+.snb{position:absolute;top:-17px;left:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;
+  color:var(--accent-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));box-shadow:0 0 0 3px var(--bg),0 0 18px color-mix(in srgb,var(--accent) 55%,transparent)}
+/* same players as song N */
+.samep{display:block;width:100%;font:inherit;font-size:18px;font-weight:800;min-height:52px;border-radius:14px;cursor:pointer;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border:2px dashed color-mix(in srgb,var(--accent) 60%,transparent);transition:background .2s,color .2s,border-color .2s}
+.samep.sel{color:var(--accent-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent));border:2px solid var(--accent)}
+.popin{animation:popin .38s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+/* sign-up card at the end of the list */
+.signcta{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 6px;padding:18px 18px;border-radius:18px;cursor:pointer;font:inherit;text-align:left;color:var(--accent-ink);
+  border:1px solid color-mix(in srgb,var(--accent) 70%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 72%,#fff),var(--accent) 50%,color-mix(in srgb,var(--accent) 85%,#000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -12px color-mix(in srgb,var(--accent) 75%,transparent),0 0 36px -6px color-mix(in srgb,var(--accent) 45%,transparent);
+  animation:ctaglow 2.8s ease-in-out infinite;position:relative;overflow:hidden}
+.signcta::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:sheen 3.2s ease-in-out infinite}
+.signcta:active{transform:scale(.98)}
+.ctan{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900;background:rgba(0,0,0,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ctat{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.ctat b{font-size:23px;font-weight:900}
+.ctat small{font-size:17px;font-weight:700;opacity:.85}
+.ctap{flex:none;font-size:34px;font-weight:300;line-height:1}
+@keyframes ctaglow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -12px color-mix(in srgb,var(--accent) 75%,transparent)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 40px -8px color-mix(in srgb,var(--accent) 95%,transparent),0 0 40px color-mix(in srgb,var(--accent) 50%,transparent)}}
+@media (prefers-reduced-motion:reduce){.signcta,.signcta::after,.popin{animation:none}}
+
+/* pass 6b: tidy song cards */
+#signup .songrow .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#signup .songrow .chip{display:block}
+#signup .songrow .chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:76px;padding:10px 8px;border-radius:16px;font-size:17px;text-align:center;line-height:1.15}
+#signup .songrow .chip span svg{width:26px;height:26px}
+#signup .songrow .chip.me span{min-height:54px}
+#signup .songrow .chip.me{grid-column:1/-1}
+#signup .songrow + .songrow{margin-top:52px}
+#signup .songrow + .songrow::before{top:-30px}
+#signup .songt.req::placeholder{color:var(--accent)}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1052,7 +1105,7 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
   var cur={},step=1;
   var gearBox=$("gear");
   GEAR.forEach(function(g){var l=el("label","check"),i=el("input");i.type="checkbox";i.name="gear";i.value=g;l.appendChild(i);l.appendChild(el("span","clbl",g));gearBox.appendChild(l)});
-  var PICKICON={"Vocal":"mic","2nd vocal":"mic","Acoustic guitar":"guitar","2nd acoustic guitar":"guitar","Electric guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Track playback":"wave","Other":"sparkle","Backing vocals":"mic","Guitar":"guitar","Any":"band"};
+  var PICKICON={"2nd backing vocals":"mic","Vocal":"mic","2nd vocal":"mic","Acoustic guitar":"guitar","2nd acoustic guitar":"guitar","Electric guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Track playback":"wave","Other":"sparkle","Backing vocals":"mic","Guitar":"guitar","Any":"band"};
   function iconSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>'}
   [].forEach.call(document.querySelectorAll("#gear label.check,#want label.check"),function(l){var i=l.querySelector("input"),k=PICKICON[i.value];if(!k||!ICONS[k])return;var s=el("span","cico");s.innerHTML=iconSvg(k);l.insertBefore(s,i.nextSibling);l.classList.add("hasico")});
   [].forEach.call(document.querySelectorAll("#songsBox .chip"),function(l){var i=l.querySelector("input"),sp=l.querySelector("span"),k=PICKICON[i.value];if(!k||!ICONS[k]||!sp)return;sp.innerHTML=iconSvg(k)+'<i>'+sp.textContent+'</i>'});
@@ -1098,6 +1151,7 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
       if(v==="Me")boxes.forEach(function(x){if(x!==e.target)x.checked=false});
       else{boxes.forEach(function(x){if(x.value==="Me")x.checked=false;if(v==="Any"&&x.value!=="Any")x.checked=false;if(v!=="Any"&&x.value==="Any")x.checked=false})}
     }
+    bv2(row);
     if(!boxes.some(function(x){return x.checked}))boxes.forEach(function(x){if(x.value==="Me")x.checked=true});
     updateDet();
   });
@@ -1105,6 +1159,7 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
     var boxes=[].slice.call(document.querySelectorAll("input[name=want]"));
     if(e.target.value==="Any"&&e.target.checked)boxes.forEach(function(x){if(x.value!=="Any")x.checked=false});
     else if(e.target.checked)boxes.forEach(function(x){if(x.value==="Any")x.checked=false});
+    bv2($("want"));
     if(!boxes.some(function(x){return x.checked}))boxes.forEach(function(x){if(x.value==="Any")x.checked=true});
   });
   function fmtPhone(v){
@@ -1172,13 +1227,22 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
   }
 
   // list
+  function signCta(n){
+    var b=el("button","signcta");b.type="button";
+    var num=el("span","ctan","#"+n);var t=el("span","ctat");
+    t.appendChild(el("b","",n===1?"Be the first!":"Sign up to perform"));
+    t.appendChild(el("small","",n===1?"Sign up to perform":"You'll be #"+n+" on the list"));
+    var plus=el("span","ctap","+");
+    b.appendChild(num);b.appendChild(t);b.appendChild(plus);b.onclick=function(){openSign()};return b;
+  }
   function render(){
     var w=waiting(),slots=$("slots");slots.textContent="";
-    if(!w.length){slots.appendChild(el("div","empty",finished().length?"Nobody waiting. Grab the next slot!":"The list is empty. Grab the first slot."));$("count").textContent=finished().length?"Nobody waiting right now.":"Nobody yet. Be the first!"}
+    if(!w.length){$("count").textContent=finished().length?"Nobody waiting right now.":"Nobody yet. Be the first!"}
     else{
       $("count").textContent=w.length+(w.length===1?" act":" acts")+" on the list";
       w.forEach(function(p,i){slots.appendChild(slotEl(p,String(i+1)))});
     }
+    slots.appendChild(signCta(w.length+1));
     var f=finished();
     if(f.length){slots.appendChild(el("div","pastlabel","Already played"));f.forEach(function(p){slots.appendChild(slotEl(p,"\u2713"))})}
     renderHost();renderTV();
@@ -1189,7 +1253,7 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
   function setMyName(v){try{localStorage.setItem(MEKEY,v)}catch(e){}}
   function mine(){try{return JSON.parse(localStorage.getItem(MINEKEY)||"{}")||{}}catch(e){return {}}}
   function setMine(m){try{localStorage.setItem(MINEKEY,JSON.stringify(m))}catch(e){}}
-  var INSTICON={"Guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Backing vocals":"mic","Vocals":"mic","Any":"join"};
+  var INSTICON={"Acoustic guitar":"guitar","Electric guitar":"electric","2nd backing vocals":"mic","Guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Backing vocals":"mic","Vocals":"mic","Any":"join"};
   var ANYINST=["Guitar","Bass","Keys","Drums","Vocals","Other"];
   var ANYMAX=4;
   function pkey(p){return p.id||String(p.at||"")}
@@ -1352,7 +1416,7 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
     var tl=tvTiles(p);if(tl.length){[].forEach.call(ic.querySelectorAll(".needs span.plus"),function(x){x.remove()});box.appendChild(tvTileRow(tl))}
     tvFit(box);
   }
-  var INSTCOLOR={"Drums":"#ff5d6c","Bass":"#b388ff","Guitar":"#7fe08a","Keys":"#3fe0d0","Backing vocals":"#ff7ac6","Vocals":"#ff7ac6","Any":"#f3ece0"};
+  var INSTCOLOR={"Acoustic guitar":"#7fe08a","Electric guitar":"#5ec8ff","2nd backing vocals":"#ff7ac6","Drums":"#ff5d6c","Bass":"#b388ff","Guitar":"#7fe08a","Keys":"#3fe0d0","Backing vocals":"#ff7ac6","Vocals":"#ff7ac6","Any":"#f3ece0"};
   function tvTileRow(tl){var wl=el("div","tvwants");tl.forEach(function(t){var d=el("div","tvtile"+(t.who?" got":""));if(t.who)d.style.setProperty("--ic",INSTCOLOR[t.inst]||INSTCOLOR.Any);var i=el("span","sico");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[t.inst]||"join"]+'</svg>';d.appendChild(i);var x=el("span","stx");x.appendChild(el("b","",t.who||"Wanted"));if(!t.who&&t.inst==="Any")x.appendChild(el("small","","Any player"));d.appendChild(x);wl.appendChild(d)});return wl}
   // The on-stage act: centered like the main event, tab on top, name big with their own icons beside it, players in one line under it.
   var tvWasLive;
@@ -1421,9 +1485,33 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
     [].forEach.call(document.querySelectorAll("#songsBox .chips"),function(row){var b=[].slice.call(row.querySelectorAll("input"));if(!b.some(function(x){return x.checked}))b.forEach(function(x){if(x.value==="Me")x.checked=true})});
     var w=[].slice.call(document.querySelectorAll("input[name=want]"));if(!w.some(function(x){return x.checked}))w.forEach(function(x){if(x.value==="Any")x.checked=true});
     [].forEach.call(document.querySelectorAll(".skey"),function(i){if(!i.value.trim()){i.value="Unsure"}i.classList.toggle("unsure",i.value==="Unsure")});
+    [].forEach.call(document.querySelectorAll("#songsBox .chips"),bv2);bv2($("want"));
     updateDet();if(typeof syncChecks==="function")syncChecks();
   }
   function playersOn(k){return [].slice.call(document.querySelectorAll("input[name=sw"+k+"]:checked")).some(function(x){return x.value!=="Me"})}
+  function bv2(box){
+    var bv=box.querySelector('input[value="Backing vocals"]'),l=box.querySelector(".bv2");if(!bv||!l)return;
+    var on=bv.checked;if(!on){var i=l.querySelector("input");if(i.checked)i.checked=false}
+    if(l.hidden===on){l.hidden=!on;if(on){l.classList.remove("popin");void l.offsetWidth;l.classList.add("popin")}}
+  }
+  function picks(k){return [].slice.call(document.querySelectorAll("input[name=sw"+k+"]:checked")).map(function(x){return x.value}).filter(function(v){return v!=="Me"}).sort()}
+  function updateSame(){
+    for(var k=2;k<=3;k++){
+      var b=document.querySelector('.samep[data-k="'+k+'"]');if(!b)continue;var src=0;
+      for(var j=k-1;j>=1;j--)if(picks(j).length){src=j;break}
+      if(!src){b.hidden=true;continue}
+      var match=picks(k).join("|")===picks(src).join("|");
+      if(b.hidden){b.hidden=false;b.classList.remove("popin");void b.offsetWidth;b.classList.add("popin")}
+      b.dataset.src=src;b.classList.toggle("sel",match);b.textContent=(match?"\u2713 ":"")+"Same players as song "+src;
+    }
+  }
+  $("songsBox").addEventListener("click",function(e){
+    var b=e.target.closest(".samep");if(!b)return;var k=b.dataset.k,src=picks(b.dataset.src),row=document.querySelector('.chips[data-k="'+k+'"]');
+    var boxes=[].slice.call(row.querySelectorAll("input"));
+    if(b.classList.contains("sel"))boxes.forEach(function(x){x.checked=x.value==="Me"});
+    else boxes.forEach(function(x){x.checked=src.indexOf(x.value)>-1});
+    bv2(row);updateDet();if(typeof syncChecks==="function")syncChecks();touched=true;guide();
+  });
   function updateDet(){
     var same=$("allSame").checked,allOn=[].slice.call(document.querySelectorAll("input[name=swall]:checked")).some(function(x){return x.value!=="Me"});
     for(var k=1;k<=3;k++){
@@ -1431,10 +1519,10 @@ label.check.hasico.on::before{position:absolute;top:8px;right:10px;margin:0}
       if(!d||!kb)continue;var was=kb.classList.contains("open");
       var orig=!!document.querySelector('.oc[data-k="'+k+'"] [data-oc="orig"].sel');
       kb.classList.toggle("open",on);d.classList.toggle("open",on&&!orig);
-      t.placeholder="Song "+k+" title"+(on&&!same?" (needed)":"");t.classList.toggle("req",on&&!same);
+      t.placeholder="Song "+k+" title";t.classList.toggle("req",on&&!same);
       if(on&&!was&&!t.value.trim()&&!same)setTimeout(function(x){return function(){attn(x)}}(t),260);
     }
-    guide();
+    updateSame();guide();
   }
   document.addEventListener("focusin",function(e){var i=e.target;if(i.classList&&i.classList.contains("skey")&&i.value==="Unsure"){i.value="";i.classList.remove("unsure")}});
   document.addEventListener("focusout",function(e){var i=e.target;if(i.classList&&i.classList.contains("skey")&&!i.value.trim()){i.value="Unsure";i.classList.add("unsure")}});
