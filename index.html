@@ -224,7 +224,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
   <div class="step" data-step="1">
     <p class="stepnum">Step 1</p>
     <h2>What are you doing tonight?</h2>
-    <div class="tiles" id="cats">
+    <div class="tiles bigchoice" id="cats">
       <button type="button" class="tile" data-cat="music" data-icon="guitar"><b>Musical performance</b><small>Play your own songs or covers</small></button>
       <button type="button" class="tile kara" data-cat="vocal" data-icon="livekaraoke"><b>Live karaoke</b><small>Pick a song and sing it</small></button>
     </div>
@@ -240,7 +240,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="artist" maxlength="80" placeholder="Darius Rucker">
     </div>
     <fieldset id="dGear" hidden>
-      <legend>What do you need on stage? <small>check all that apply</small></legend>
+      <legend>What do you need on stage? <small>tap all that apply</small></legend>
       <div class="boxes" id="gear"></div>
       <div id="dOther" hidden><label for="otherGear">Other: what do you need?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
@@ -262,12 +262,12 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
             <div class="songrow"><span class="sn">Song 3</span><input type="text" class="songt" id="st3" maxlength="80" placeholder="Title (optional)"><div class="chips" data-k="3"><label class="chip"><input type="checkbox" name="sw3" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="sw3" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw3" value="Any"><span>Any</span></label></div></div>
           </div>
           <div id="wantBox">
-          <p class="q">What would you like?</p>
+          <p class="q" id="wantQ">Tap everyone you'd like up there with you.</p>
           <div class="boxes" id="want">
             <label class="check"><input type="checkbox" name="want" value="Backing vocals"> Backing vocals</label>
             <label class="check"><input type="checkbox" name="want" value="Guitar"> Guitar</label>
             <label class="check"><input type="checkbox" name="want" value="Drums"> Drums</label>
-            <label class="check"><input type="checkbox" name="want" value="Any"> Any</label>
+            <label class="check"><input type="checkbox" name="want" value="Any"> Whoever's here</label>
           </div>
           </div>
         </div></div></div>
@@ -627,6 +627,34 @@ input[type=text],input[type=tel],.socrow select{font-size:19px;padding:14px}
 .slot.kara .tag,.slot.kara .what{color:#ff9bd2}
 .slot.kara{box-shadow:inset 3px 0 0 #ff7ac6}
 .slot.kara .jam{background:#ff7ac6;color:#2a0718;box-shadow:0 0 14px rgba(255,122,198,.35)}
+
+/* ---- Step 1: two big choices ---- */
+#cats.bigchoice{display:grid;grid-template-rows:1fr 1fr;gap:18px;min-height:calc(100vh - 210px);min-height:calc(100dvh - 210px);margin-top:18px}
+#cats.bigchoice .tile{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:24px 20px;border-radius:22px;border-width:2px}
+#cats.bigchoice .tile .ico{width:96px;height:96px;border-radius:26px}
+#cats.bigchoice .tile .ico svg{width:58px;height:58px}
+#cats.bigchoice .tile b{font-size:30px}
+#cats.bigchoice .tile small{font-size:19px}
+#cats.bigchoice .tile[data-cat="music"]{background:linear-gradient(160deg,rgba(242,177,52,.16),rgba(226,115,92,.08) 60%,var(--bg));border-color:rgba(242,177,52,.55);box-shadow:0 0 26px rgba(242,177,52,.12)}
+#cats.bigchoice .tile[data-cat="music"] .ico{background:rgba(242,177,52,.14);box-shadow:0 0 22px rgba(242,177,52,.25)}
+#cats.bigchoice .tile[data-cat="music"] b{color:#ffe0a3}
+#cats.bigchoice .tile:active{transform:scale(.98)}
+
+/* ---- Karaoke band picker shows right away ---- */
+#dJam legend,#dGear legend{margin-top:16px;margin-bottom:6px}
+#jams.bandonly .tray{margin:0}
+#jams.bandonly .tray .in{border-top:1px solid var(--accent);border-radius:14px}
+
+/* ---- Every checkbox becomes a big tap target ---- */
+.boxes{gap:10px}
+label.check{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;min-height:58px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s,box-shadow .15s}
+label.check input{flex:none;margin:0;width:24px;height:24px;accent-color:var(--accent)}
+label.check:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--bg));box-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+label.check:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#songsBox > label.check,#dJam ~ label.check,.step > label.check{margin:12px 0}
+.tray .in{padding:10px 14px 14px}
+.chip span{padding:12px 18px;font-size:17px;border-width:2px}
+.chips{gap:10px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -679,7 +707,7 @@ input[type=text],input[type=tel],.socrow select{font-size:19px;padding:14px}
   };
   var JAMTXT={
     music:{q:"Can other performers join you?",open:["Yes, jump in","Anyone's welcome to play along","join"],no:["No, just us","We've got it covered","lock"]},
-    vocal:{q:"What do you want to sing with?",open:["Live band","Musicians play it with you","join"],no:["Backing track","Sing over the recording","spot"]}
+    vocal:{q:"Who do you want in your band?",open:["Live band","Musicians play it with you","join"],no:["Live band","Musicians play it with you","join"]}
   };
   function setTile(b,t){
     b.querySelector("b").textContent=t[0];b.querySelector("small").textContent=t[1];
@@ -688,9 +716,10 @@ input[type=text],input[type=tel],.socrow select{font-size:19px;padding:14px}
   function setJamMode(vocal){
     var m=JAMTXT[vocal?"vocal":"music"],box=$("jams");
     var open=box.querySelector('[data-jam="open"]'),no=box.querySelector('[data-jam="no"]'),any=box.querySelector('[data-jam="any"]');
-    $("jamQ").textContent=m.q;$("wantBox").hidden=!vocal;$("songsBox").hidden=vocal;setTile(open,m.open);setTile(no,m.no);any.hidden=vocal;
+    $("jamQ").textContent=m.q;$("wantBox").hidden=!vocal;$("songsBox").hidden=vocal;setTile(open,m.open);setTile(no,m.no);
+    open.hidden=no.hidden=vocal;any.hidden=vocal;$("jams").classList.toggle("bandonly",vocal);
     no.style.order="3";open.style.order="1";$("tray").style.order="2";any.style.order="4";
-    if(vocal&&cur.jam==="any")cur.jam="";
+    if(vocal){cur.jam="open";$("tray").classList.add("open")}
   }
   function clearJam(){[].forEach.call($("jams").querySelectorAll(".tile.sel"),function(t){t.classList.remove("sel")});$("tray").classList.remove("open");
     [].forEach.call(document.querySelectorAll("input[name=want]"),function(i){i.checked=false})}
@@ -931,7 +960,7 @@ input[type=text],input[type=tel],.socrow select{font-size:19px;padding:14px}
         cur.want=u.indexOf("Any")>-1?["Any"]:u;
       }else{
         cur.want=cur.jam==="open"?[].slice.call(document.querySelectorAll("input[name=want]:checked")).map(function(x){return x.value}):[];
-        if(cur.jam==="open"&&!cur.want.length)return err("Pick what you'd like others to bring.");
+        if(cur.jam==="open"&&!cur.want.length)return err(cur.cat==="vocal"?"Tap who you'd like in your band.":"Pick what you'd like others to bring.");
       }
       if(!c.jam)cur.jam="";
       return go(4);
