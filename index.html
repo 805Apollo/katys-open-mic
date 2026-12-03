@@ -234,7 +234,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="artist" maxlength="80" placeholder="Artist">
     </div>
     <fieldset id="dGear" hidden>
-      <legend class="bigq">What do you need on stage? <small>Tap all that apply</small></legend>
+      <legend class="bigq">What will you be using on stage? <small>Your own setup for your set. Tap all that apply.</small></legend>
       <div class="boxes" id="gear"></div>
       <div id="dOther" hidden><label for="otherGear">Other: what do you need?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
@@ -279,12 +279,19 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <div class="recap" id="recap"></div>
     <p class="stepnum">Step 2 of 3</p>
     <h2>Who are you?</h2>
-    <label for="names" id="namesLabel" class="vh">Your name(s)</label>
+    <label for="names" id="namesLabel" class="vh">Your name</label>
     <input type="text" id="names" maxlength="80" placeholder="Sam Rivera, or Sam &amp; Jo" autocomplete="name">
     <button type="button" class="addsoc" id="addStage">+ Add a stage or band name</button>
     <div id="stageWrap" hidden>
       <label for="stagename" class="vh">Stage or group name</label>
       <input type="text" id="stagename" maxlength="80" placeholder="Stage or band name (optional)">
+    </div>
+    <button type="button" class="addsoc" id="addBand" hidden>+ I'm in a band</button>
+    <div id="bandWrap" class="bandwrap" hidden>
+      <div class="bandhd"><b id="bandQ">Which band are you with?</b><button type="button" class="bandx" id="bandX">Not in a band</button></div>
+      <div class="bandlist" id="bandList"></div>
+      <div id="bandNewWrap" hidden><label for="bandname" class="vh">Band or group name</label><input type="text" id="bandname" maxlength="80" placeholder="Band or group name" autocomplete="off"></div>
+      <div class="banddup" id="bandDup" hidden></div>
     </div>
     <label class="check quiet" id="okLbl" hidden><input type="checkbox" id="ok"> Text me when I'm up next</label>
     <div class="reveal" id="phoneWrap" hidden><div><label for="phone" class="vh">Phone number</label>
@@ -293,7 +300,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <div id="socRows"></div>
     <button type="button" class="addsoc" id="addSoc">+ Add a social handle to promote</button>
     <fieldset id="dPlays" class="plays">
-      <legend class="bigq">What can you play tonight? <small>Optional. Lets other performers know who to invite up.</small></legend>
+      <legend class="bigq">What can you play tonight? <small>Optional. Instruments you could play with <b>other</b> acts if they invite you up. Your own setup comes next.</small></legend>
       <div class="boxes" id="playsBox">
       <label class="check"><input type="checkbox" name="plays" value="Vocals"> Vocals</label>
       <label class="check"><input type="checkbox" name="plays" value="Acoustic guitar"> Acoustic guitar</label>
@@ -308,8 +315,8 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
 
   <div class="step done" data-step="5" hidden>
     <div class="big" id="spot">#1</div>
-    <h2>You're on the list!</h2>
-    <p class="sub" style="margin-top:6px">We'll text you when you're up next. Come see Apollo then to get ready.</p>
+    <h2 id="doneH">You're on the list!</h2>
+    <p class="sub" id="doneSub" style="margin-top:6px">Keep an eye on the list. Come see Apollo when you're up next.</p>
   </div>
 
   <p class="msg" id="msg" role="status"></p>
@@ -946,6 +953,33 @@ header::before{top:-40px}
 /* step 2 */
 #signup .plays{margin-top:10px}
 #addStage{margin-top:12px}
+
+/* ---- pass 9: bands ---- */
+#signup .plays legend small b{color:var(--ink)}
+#addBand{margin-top:12px}
+.bandwrap{margin-top:14px;padding:14px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,transparent),rgba(255,255,255,.02))}
+.bandhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bandhd b{font-size:20px;font-weight:800}
+.bandx{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:#d9cdb9;text-decoration:underline;cursor:pointer;padding:6px}
+.bandlist{display:grid;gap:10px;margin-bottom:10px}
+.bandopt{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px;justify-content:center;padding:12px 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--ink)}
+.bandopt b{font-size:20px;font-weight:800}.bandopt small{font-size:15px;color:#d9cdb9}
+.bandopt.new{border-style:dashed;color:var(--accent);font-size:19px;font-weight:800;align-items:center}
+.bandopt.sel{border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));color:var(--accent-ink)}
+.bandopt.sel small{color:var(--accent-ink)}
+#signup #bandNewWrap input{margin-top:0}
+.banddup{margin-top:12px;display:grid;gap:10px}
+.banddup p{margin:0;font-size:18px}
+.banddup button{font:inherit;font-size:18px;font-weight:800;min-height:56px;border-radius:14px;cursor:pointer;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--ink)}
+.banddup .dupyes{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* band card */
+.slot .bandtag{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;color:var(--accent-ink);background:var(--accent)}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.members .mem{display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:15px;font-weight:700}
+.members .mi{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 16%,transparent)}
+.members .mi svg{width:15px;height:15px}
+.addmem{font:inherit;display:block;width:100%;white-space:nowrap;margin-top:10px;font-size:15px;font-weight:800;padding:10px 6px;border-radius:12px;cursor:pointer;color:var(--accent);background:transparent;border:1.5px dashed color-mix(in srgb,var(--accent) 70%,transparent)}
+#host select.merge{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.2)}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1206,8 +1240,8 @@ header::before{top:-40px}
       r.appendChild(ic);r.appendChild(t);r.appendChild(c);
       var one=SINGLE[cur.cat];
       var hasStage=!!$("stagename").value.trim();$("stageWrap").hidden=cur.cat==="vocal"||!hasStage;$("addStage").hidden=cur.cat==="vocal"||hasStage;
-      $("namesLabel").textContent=one?"Name or stage name":"Your name(s)";
-      $("names").placeholder=cur.cat==="vocal"?"Your name or stage name":"Your name(s)";
+      $("namesLabel").textContent=one?"Name or stage name":"Your name";
+      $("names").placeholder=cur.cat==="vocal"?"Your name or stage name":"Your name";
     }
   }
   [].forEach.call($("cats").querySelectorAll(".tile"),function(b){b.onclick=function(){
@@ -1250,7 +1284,7 @@ header::before{top:-40px}
       if(oi>-1){if(!ot)return err("Tell us what else you need.");cur.gear[oi]="Other: "+ot}
       cur.what=c.what?$("what").value.trim():"";
       if(c.song&&(!cur.song||!cur.artist))return err("Add the song title and artist.");
-      if(c.gear&&!cur.gear.length)return err("Check what you need on stage.");
+      if(c.gear&&!cur.gear.length)return err("Tap what you'll be using on stage.");
       if(c.what&&!cur.what)return err("Tell us what your act is.");
       cur.songs=[];
       if(c.jam&&cur.cat!=="vocal"){
@@ -1289,8 +1323,9 @@ header::before{top:-40px}
       if(LIVE&&(!fs||!uid))return err("Still connecting to the list. Give it a second and tap again.");
       var p={cat:cur.cat,song:cur.song,artist:cur.artist,gear:cur.gear,what:cur.what,jam:cur.jam,want:cur.want,songs:cur.songs||[],allSame:!!cur.allSame,
         names:names,stage:SINGLE[cur.cat]?"":$("stagename").value.trim(),phone:phone,socials:readSocials(),plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),ok:$("ok").checked,status:"waiting",at:Date.now()};
+      if(cur.bandNew){var bn=$("bandname").value.trim();p.band=true;p.stage=bn;p.members=[{name:names.slice(0,60),gear:cur.gear||[],plays:p.plays,socials:p.socials,tok:Math.random().toString(36).slice(2),at:p.at}]}
       setMyName(names.slice(0,40));
-      list.push(p);save();render();
+      list.push(p);save();if(p.band)markBand(p);render();
       $("spot").textContent="#"+waiting().length;
       return go(5);
     }
@@ -1347,7 +1382,7 @@ header::before{top:-40px}
     var open=[],got=[];
     g.want.forEach(function(i){var c=claimsOf(p,g.sk+"|"+i);
       if(i==="Any"){if(c.length)got.push(c.map(function(x){return x.inst?x.name+" on "+x.inst.toLowerCase():x.name}).join(" & ")+(c.some(function(x){return x.inst})?"":" joining"));if(c.length<ANYMAX)open.push("anyone")}
-      else if(c.length)got.push(c[0].name+" on "+i.toLowerCase());else open.push(i.toLowerCase())});
+      else if(c.length)got.push(c[0].name+" on "+i.toLowerCase());else if(!covered(p,i))open.push(i.toLowerCase())});
     var s=got.join(" · ");if(open.length)s+=(s?" · ":"")+"wants "+open.join(", ");return s;
   }
   function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -1387,7 +1422,7 @@ header::before{top:-40px}
       c.forEach(function(x){var ins=i==="Any"?x.inst||"":i;if(isMine(p,k,x))btn("mine","You","Joining \u00B7 tap to undo",function(){tapSpot(p,k,label)},x.inst);else btn("taken",x.name,"Joining",null,x.inst)});
       var full=i==="Any"?c.length>=ANYMAX:c.length>=1;
       var meIn=c.some(function(x){return isMine(p,k,x)});
-      if(!full&&!meIn)btn("open",i==="Any"?"Join in":i,past?"":"Tap to join",function(){tapSpot(p,k,label)});
+      if(!full&&!meIn&&!covered(p,i))btn("open",i==="Any"?"Join in":i,past?"":"Tap to join",function(){tapSpot(p,k,label)});
     });
     return w;
   }
@@ -1443,7 +1478,7 @@ header::before{top:-40px}
       if(p.status==="stage")top.appendChild(el("span","onair",p.live?"Live":"On stage"));
       else top.appendChild(el("span","meta",p.status==="next"?"Texted":"Waiting"));
       r.appendChild(top);
-      r.appendChild(el("div","meta",(p.stage?p.names+" · ":"")+detail(p)+(JAM[p.jam]?" · "+jamLabel(p):"")+(p.plays&&p.plays.length?" · Plays "+p.plays.join(", ").toLowerCase():"")));
+      r.appendChild(el("div","meta",(p.stage?p.names+" · ":"")+detail(p)+(JAM[p.jam]?" · "+jamLabel(p):"")+(p.plays&&p.plays.length?" · Plays "+p.plays.join(", ").toLowerCase():"")+(p.members&&p.members.length?" · Band: "+p.members.map(function(m){return m.name+(m.gear&&m.gear.length?" ("+m.gear.join(", ").toLowerCase()+")":"")}).join(", "):"")));
       r.appendChild(el("div","meta",p.phone+(p.ok?"":" · no texts")));
       var a=el("div","acts");
       if(p.ok){var t=el("a","text","Text up next");t.href=smsHref(p);t.onclick=function(){if(p.status!=="stage")p.status="next";save();setTimeout(render,300)};a.appendChild(t)}
@@ -1452,6 +1487,9 @@ header::before{top:-40px}
       st.onclick=function(){if(on)return;list.forEach(function(q){if(q.status==="stage")finish(q)});p.status="stage";p.live=false;save();render()};a.appendChild(st);
       if(on){var lv=el("button",p.live?"golive on":"golive",p.live?"Back to setup":"Go LIVE");lv.onclick=function(){p.live=!p.live;save();render()};a.appendChild(lv)}
       var dn=el("button","","Done");dn.onclick=function(){finish(p);save();render()};a.appendChild(dn);
+      var others=w.filter(function(q){return q!==p&&q.band});
+      if(others.length){var ms=el("select","merge");ms.setAttribute("aria-label","Merge");ms.appendChild(new Option(p.band?"Merge into band…":"Move into a band…",""));others.forEach(function(q){ms.appendChild(new Option(billing(q),pkey(q)))});
+        ms.onchange=function(){var q=others.filter(function(x){return pkey(x)===ms.value})[0];if(q)mergeInto(p,q)};a.appendChild(ms)}
       if(i>0){var up=el("button","","Move up");up.onclick=function(){var ix=list.indexOf(p),prev=list.indexOf(w[i-1]);list.splice(ix,1);list.splice(prev,0,p);save();render()};a.appendChild(up)}
       r.appendChild(a);h.appendChild(r);
     });
@@ -1479,7 +1517,7 @@ header::before{top:-40px}
   function tvTiles(p){
     var got=[],seen={},open=[],claimedInst={};
     spotGroups(p).forEach(function(g){g.want.forEach(function(i){claimsOf(p,g.sk+"|"+i).forEach(function(c){var ins=i==="Any"?(c.inst||"Any"):i;claimedInst[ins]=1;var id=c.name+"|"+ins;if(!seen[id]){seen[id]=1;got.push({who:c.name,inst:ins})}})})});
-    spotGroups(p).forEach(function(g){g.want.forEach(function(i){var c=claimsOf(p,g.sk+"|"+i),full=i==="Any"?c.length>=ANYMAX:c.length>=1;if(!full&&!claimedInst[i]&&open.indexOf(i)<0)open.push(i)})});
+    spotGroups(p).forEach(function(g){g.want.forEach(function(i){var c=claimsOf(p,g.sk+"|"+i),full=i==="Any"?c.length>=ANYMAX:c.length>=1;if(!full&&!claimedInst[i]&&!covered(p,i)&&open.indexOf(i)<0)open.push(i)})});
     open.sort(function(a,b){return (a==="Any")-(b==="Any")});
     return got.concat(open.map(function(i){return {inst:i}}));
   }
@@ -1669,6 +1707,138 @@ header::before{top:-40px}
   [].forEach.call(document.querySelectorAll("#playsBox label.check"),function(l){var i=l.querySelector("input"),k=PICKICON[i.value];if(!k||!ICONS[k]||l.querySelector(".cico"))return;var s=el("span","cico");s.innerHTML=iconSvg(k);l.insertBefore(s,i.nextSibling);l.classList.add("hasico")});
   $("addStage").addEventListener("click",function(){$("addStage").hidden=true;var w=$("stageWrap");w.hidden=false;w.classList.add("popin");try{$("stagename").focus()}catch(x){}});
   var _rs8=reset;reset=function(){_rs8();[].forEach.call(document.querySelectorAll("input[name=plays]"),function(i){i.checked=false});$("stageWrap").hidden=true;$("addStage").hidden=false;if(typeof syncChecks==="function")syncChecks()};
+
+  // ---- bands: one lineup spot per band; each member signs up from their own phone ----
+  var BANDKEY="openmic-bands";
+  var GEARCOVER={"Acoustic guitar":"Acoustic guitar","2nd acoustic guitar":"Acoustic guitar","Electric guitar":"Electric guitar","Bass":"Bass","Keys":"Keys","Drums":"Drums"};
+  function myBands(){try{return JSON.parse(localStorage.getItem(BANDKEY)||"{}")||{}}catch(e){return {}}}
+  function markBand(p){var m=myBands();m[pkey(p)]=1;try{localStorage.setItem(BANDKEY,JSON.stringify(m))}catch(e){}}
+  function bandGear(p){var g=[];(p.members||[]).forEach(function(m){(m.gear||[]).forEach(function(x){if(g.indexOf(x)<0)g.push(x)})});return g}
+  function coverSet(gear){var s={};(gear||[]).forEach(function(x){var c=GEARCOVER[x];if(c){s[c]=1;if(c==="Acoustic guitar"||c==="Electric guitar")s.Guitar=1}});return s}
+  function covered(p,i){return !!(p&&p.band&&coverSet(bandGear(p))[i])}
+  function bands(){return waiting().filter(function(p){return p.band})}
+  function bandBy(id){return list.filter(function(p){return pkey(p)===id})[0]}
+  function memberSend(p,m){
+    if(!LIVE){p.members=(p.members||[]).concat([m]);save();render();return Promise.resolve()}
+    if(!fs||!p.id){toast("Still connecting. Try again in a moment.");return Promise.reject()}
+    var obj=clean(m);p.members=(p.members||[]).concat([obj]);render();
+    return acts.doc(p.id).update({members:FV.arrayUnion(obj)}).catch(function(e){console.error(e);p.members=p.members.filter(function(x){return x!==obj});render();toast("Couldn’t join the band. Try again.");throw e});
+  }
+  function bnorm(s){return String(s||"").toLowerCase().replace(/^the\s+/,"").replace(/[^a-z0-9]/g,"")}
+  function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var d=[];for(var i=0;i<=a.length;i++){d[i]=[i];for(var j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
+  function dupOf(name){var n=bnorm(name);if(!n)return null;return bands().filter(function(p){var o=bnorm(p.stage);return o===n||(n.length>=5&&lev(o,n)<=1)})[0]||null}
+  function mergeInto(src,dst){
+    var add=src.band?(src.members||[]):[{name:src.names,gear:src.gear||[],plays:src.plays||[],socials:src.socials||[],tok:Math.random().toString(36).slice(2),at:src.at||Date.now()}];
+    dst.members=(dst.members||[]).concat(add);var ix=list.indexOf(src);if(ix>-1)list.splice(ix,1);save();render();toast((src.band?src.stage:src.names)+" merged into "+billing(dst)+".");
+  }
+  // the act's kit is everyone's setup combined
+  var _needs9=needs;needs=function(p){if(p&&p.band&&p.members&&p.members.length){var q={};for(var k in p)q[k]=p[k];q.gear=bandGear(p);return _needs9(q)}return _needs9(p)};
+
+  // step 2 UI
+  function bandUI(){
+    var music=cur.cat==="music",on=music&&!!cur.bandMode;
+    $("addBand").hidden=!music||on;$("bandWrap").hidden=!on;
+    if(on){$("addStage").hidden=true;$("stageWrap").hidden=true}
+    if(!on)return;
+    var bl=$("bandList"),bs=bands();bl.textContent="";
+    bs.forEach(function(p){var b=el("button","bandopt"+(cur.bandJoin===pkey(p)?" sel":""));b.type="button";b.dataset.id=pkey(p);
+      b.appendChild(el("b","",p.stage));var names=(p.members||[]).map(function(m){return m.name});if(names.length)b.appendChild(el("small","","with "+names.join(", ")));bl.appendChild(b)});
+    if(bs.length){var nb=el("button","bandopt new"+(cur.bandNew?" sel":""),"+ New band");nb.type="button";nb.dataset.id="";bl.appendChild(nb)}
+    bl.hidden=!bs.length;if(!bs.length)cur.bandNew=true;
+    $("bandQ").textContent=bs.length?"Which band are you with?":"What's your band called?";
+    $("bandNewWrap").hidden=!cur.bandNew;
+  }
+  function bandPick(id){cur.bandJoin=id||null;cur.bandNew=!id;cur.dupOk=false;$("bandDup").hidden=true;bandUI();if(!id)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30);touched=true;guide()}
+  $("addBand").addEventListener("click",function(){cur.bandMode=true;cur.bandJoin=null;cur.bandNew=false;bandUI();var w=$("bandWrap");w.classList.remove("popin");void w.offsetWidth;w.classList.add("popin");if(cur.bandNew)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30)});
+  $("bandX").addEventListener("click",function(){cur.bandMode=false;cur.bandJoin=null;cur.bandNew=false;$("bandDup").hidden=true;bandUI();var hs=!!$("stagename").value.trim();$("stageWrap").hidden=!hs;$("addStage").hidden=hs});
+  $("bandList").addEventListener("click",function(e){var b=e.target.closest(".bandopt");if(b)bandPick(b.dataset.id)});
+  $("bandname").addEventListener("input",function(){cur.dupOk=false;$("bandDup").hidden=true});
+  $("bandDup").addEventListener("click",function(e){var y=e.target.closest(".dupyes"),n=e.target.closest(".dupno");
+    if(y)bandPick(y.dataset.id);if(n){cur.dupOk=true;$("bandDup").hidden=true;$("next").onclick()}});
+
+  // step 3 for bands
+  var CHIPTXT=null;
+  function chipText(band){
+    if(!CHIPTXT){var me=document.querySelector("#songsBox .songrow .chip.me i"),ad=document.querySelector("#songsBox .addp i");CHIPTXT=[me?me.textContent:"Just me",ad?ad.textContent:"Add players",document.querySelector("#songsBox .dirs").innerHTML]}
+    [].forEach.call(document.querySelectorAll("#songsBox .songrow .chip.me i"),function(i){i.textContent=band?"Band members only":CHIPTXT[0]});
+    [].forEach.call(document.querySelectorAll("#songsBox .addp i"),function(i){i.textContent=band?"Players welcome":CHIPTXT[1]});
+    document.querySelector("#songsBox .dirs").innerHTML=band?"Leave a song on <b>Band members only</b>, or tap <b>Players welcome</b> to invite people up with you.":CHIPTXT[2];
+  }
+  function bandCover(){
+    var on=!!cur.bandNew&&step===3,cs=on?coverSet([].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value})):{};
+    [].forEach.call(document.querySelectorAll("#songsBox .songrow .chip:not(.me):not(.bv2)"),function(l){var i=l.querySelector("input"),hide=!!cs[i.value];if(hide&&i.checked){i.checked=false}l.hidden=hide;l.classList.toggle("covered",hide)});
+    [].forEach.call(document.querySelectorAll("#songsBox .chips"),function(row){if(!row.querySelector("input:checked")){var me=row.querySelector('input[value="Me"]');if(me)me.checked=true;var sr=row.closest(".songrow");if(sr)sr.classList.remove("players")}});
+    if(on){updateDet();if(typeof syncChecks==="function")syncChecks()}
+  }
+  $("gear").addEventListener("change",bandCover);
+
+  function joinBand(){
+    var p=bandBy(cur.bandJoin);if(!p)return err("That band isn't on the list anymore. Go back and pick again.");
+    var gear=[].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value});
+    var oi=gear.indexOf("Other"),ot=$("otherGear").value.trim();if(oi>-1){if(!ot)return err("Tell us what else you need.");gear[oi]="Other: "+ot}
+    if(!gear.length){attn($("gear"),true);return err("Tap what you'll be using on stage.")}
+    var names=$("names").value.trim();if(!names){go(4);return err("Add your name.")}
+    if(LIVE_JOIN_CHECK())return err("Still connecting to the list. Give it a second and tap again.");
+    var m={name:names.slice(0,60),gear:gear,plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),socials:readSocials(),tok:Math.random().toString(36).slice(2),at:Date.now()};
+    setMyName(names.slice(0,40));$("next").disabled=true;
+    memberSend(p,m).then(function(){$("next").disabled=false;markBand(p);$("spot").textContent="#"+(waiting().indexOf(p)+1);go(5)}).catch(function(){$("next").disabled=false});
+  }
+  function LIVE_JOIN_CHECK(){return LIVE&&(!fs||!uid)}
+
+  var _next9=$("next").onclick;
+  $("next").onclick=function(){
+    if(step===4&&cur.cat==="music"&&cur.bandMode&&$("names").value.trim()){
+      if(!cur.bandJoin&&!cur.bandNew)return err("Pick your band, or tap New band.");
+      if(cur.bandNew){
+        var bn=$("bandname").value.trim();if(!bn){attn($("bandname"),true);return err("Add your band's name.")}
+        var d=dupOf(bn);
+        if(d&&!cur.dupOk){var bx=$("bandDup");bx.textContent="";bx.appendChild(el("p","","Did you mean "));bx.firstChild.appendChild(el("b","",d.stage));bx.firstChild.appendChild(document.createTextNode("? It's already on tonight's list."));
+          var y=el("button","dupyes","Yes, join "+d.stage);y.type="button";y.dataset.id=pkey(d);var n=el("button","dupno","No, it's a different band");n.type="button";bx.appendChild(y);bx.appendChild(n);
+          bx.hidden=false;bx.classList.remove("popin");void bx.offsetWidth;bx.classList.add("popin");bx.scrollIntoView({behavior:"smooth",block:"center"});return err("")}
+      }
+      return go(3);
+    }
+    if(step===3&&cur.bandJoin)return joinBand();
+    return _next9.apply(this,arguments);
+  };
+
+  var _go9=go;go=function(n){
+    _go9(n);
+    var sg=$("signup");try{sg.scrollTop=0;sg.scrollTo&&sg.scrollTo(0,0)}catch(x){}
+    if(n===4)bandUI();
+    var joining=!!cur.bandJoin&&cur.cat==="music"&&cur.bandMode,newBand=!!cur.bandNew&&cur.cat==="music"&&cur.bandMode;
+    if(n===3){
+      var jb=joining?bandBy(cur.bandJoin):null;
+      $("detH").hidden=!joining;$("detH").textContent=joining?"Joining "+(jb?jb.stage:"your band"):"A few details";
+      if(joining){$("dJam").hidden=true;$("next").textContent="Join the band"}
+      chipText(newBand);bandCover();
+    }
+    if(n===4&&cur.cat==="music"&&cur.bandMode)$("next").textContent="Next";
+    if(n===5){
+      var b=joining?bandBy(cur.bandJoin):null;
+      $("doneH").textContent=joining?"You're in!":"You're on the list!";
+      $("doneSub").textContent=joining?"You're playing with "+(b?b.stage:"your band")+". Come see Apollo when you're up.":
+        newBand?"Bandmates can join "+$("bandname").value.trim()+" from their own phones: tap Sign up, then “I'm in a band.” No phone? Use “Sign up a band member” on your card.":
+        "Keep an eye on the list. Come see Apollo when you're up next.";
+    }
+  };
+  var _rs9=reset;reset=function(){_rs9();$("bandDup").hidden=true;$("bandWrap").hidden=true;$("addBand").hidden=true;$("bandList").textContent="";$("next").disabled=false;chipText(false);
+    [].forEach.call(document.querySelectorAll("#songsBox .chip.covered"),function(l){l.hidden=false;l.classList.remove("covered")})};
+
+  // list: band card shows members and lets this phone add a bandmate who has no phone
+  function memberEl(m){var r=el("span","mem");r.appendChild(el("span","mn",m.name));(m.gear||[]).forEach(function(g){var k=String(g).indexOf("Other")===0?"Other":g,ic=PICKICON[k]||"sparkle",c=el("span","mi");c.style.setProperty("--ic",COLORS[k]||"#f2b134");c.title=g;c.innerHTML=iconSvg(ic);r.appendChild(c)});return r}
+  function addMember(p){
+    openSign();var t=$("cats").querySelector('[data-cat="music"]');cur={cat:"music",bandMode:true,bandJoin:pkey(p),bandNew:false};clearJam();if(t)select($("cats"),t);$("signup").classList.remove("karamode");go(4);
+    setTimeout(function(){try{$("names").focus()}catch(x){}},60);
+  }
+  var _slot9=slotEl;slotEl=function(p,num){
+    var s=_slot9(p,num);if(!p.band)return s;
+    s.classList.add("band");var b=s.querySelector(".body"),who=s.querySelector(".who"),cp=s.querySelector(".canplay");if(cp)cp.remove();
+    var tag=el("span","bandtag","Band");if(who)b.insertBefore(tag,who);
+    var ms=el("div","members");(p.members||[]).forEach(function(m){ms.appendChild(memberEl(m))});if(who&&who.nextSibling)b.insertBefore(ms,who.nextSibling);else b.appendChild(ms);
+    if(p.status!=="done"&&myBands()[pkey(p)]){var a=el("button","addmem","+ Sign up a band member");a.type="button";a.onclick=function(e){e.stopPropagation();addMember(p)};b.insertBefore(a,ms.nextSibling)}
+    return s;
+  };
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
@@ -1679,7 +1849,7 @@ header::before{top:-40px}
   function stageFill(p){
     $("stgLabel").textContent=p?"Now on stage":"Open Mic Night";
     var nm=$("stgName");nm.textContent=p?billing(p):"Hosted by Apollo";
-    var sub=p&&p.stage&&p.names&&p.stage!==p.names?p.names:p?"":"Every Thursday · 9 PM to midnight";$("stgSub").textContent=sub;
+    var sub=p&&p.band&&p.members&&p.members.length?p.members.map(function(m){return m.name}).join(" · "):p&&p.stage&&p.names&&p.stage!==p.names?p.names:p?"":"Every Thursday · 9 PM to midnight";$("stgSub").textContent=sub;
     var so=$("stgSoc");so.textContent="";
     if(p)socialsOf(p).slice(0,3).forEach(function(x){var k=NETS[x.net]?x.net:"x",pill=el("div","stgpill");pill.setAttribute("aria-label",(k==="x"?"":NETS[k]+" ")+x.h);
       var i=el("span");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NETICON[k]+'</svg>';pill.appendChild(i.firstChild);pill.appendChild(el("span","",x.h));so.appendChild(pill)});
@@ -1690,7 +1860,7 @@ header::before{top:-40px}
   function renderStage(){
     if(!document.body.classList.contains("stagemode"))return;
     var now=null;waiting().forEach(function(p){if(!now&&p.status==="stage")now=p});
-    var key=now?stab([pkey(now),billing(now),now.names,now.stage,socialsOf(now)]):"none";
+    var key=now?stab([pkey(now),billing(now),now.names,now.stage,socialsOf(now),now.members||[]]):"none";
     if(key===stgKey)return;var first=stgKey===null;stgKey=key;
     var t=$("stgtxt");if(first){stageFill(now);return}
     t.classList.add("out");setTimeout(function(){stageFill(now);t.classList.remove("out")},600);

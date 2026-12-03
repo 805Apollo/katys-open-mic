@@ -23,10 +23,11 @@ service cloud.firestore {
         && !('live' in request.resource.data && request.resource.data.live == true)
       );
 
-      // Guests can only join or leave player spots. Everything else is the host's.
+      // Guests can only join or leave player spots, or add themselves to a band. Everything else is the host's.
       allow update: if isHost() || (
         signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claims'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claims', 'members'])
+        && request.resource.data.get('members', []).size() >= resource.data.get('members', []).size()
       );
 
       allow delete: if isHost();
