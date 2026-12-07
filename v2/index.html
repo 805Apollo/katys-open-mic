@@ -1054,6 +1054,17 @@ header::before{top:-40px}
 #slots .jampanel .cslab{font-size:17px}
 #slots .jampanel .csmeta{font-size:14px;color:#b8ab95}
 #slots .jampanel .csrow{border-top-color:rgba(255,255,255,.06)}
+
+/* ---- v2: status tab + name centered on the number ---- */
+#slots .slot.v2card{position:relative}
+#slots .slot.v2card.hasstab{margin-top:26px}
+#slots .slot.v2card > .stab{position:absolute;top:0;left:16px;transform:translateY(-50%);margin:0}
+#slots .slot.v2card > .tag.stab{background:#2a2216;box-shadow:0 0 0 3px #0e0c0a}
+#slots .slot.v2card > .onair.stab{font-size:13px;padding:4px 10px;box-shadow:0 0 0 3px #0e0c0a,0 0 14px rgba(224,72,59,.6)}
+#slots .slot.v2card > .n{align-self:start;margin-top:0}
+#slots .slot.v2card .who{min-height:40px}
+#slots .slot.v2card.stage{border-color:var(--accent);box-shadow:inset 0 0 22px rgba(242,177,52,.3),0 0 0 1px var(--accent),0 0 22px rgba(242,177,52,.28)}
+#slots .slot.v2card.stage > .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -2059,6 +2070,17 @@ header::before{top:-40px}
       t.appendChild(el("span","","Live karaoke"));if(who&&who.nextSibling)who.parentNode.insertBefore(t,who.nextSibling);else if(who)who.parentNode.appendChild(t)}
     return s;
   };
+
+  // ---- v2: status tab on the card edge ----
+  var _slot14=slotEl;slotEl=function(p,num){
+    var s=_slot14(p,num);
+    [].forEach.call(s.querySelectorAll(".body > .onair,.body > .tag"),function(x){x.classList.add("stab");s.appendChild(x)});
+    if(s.querySelector(":scope > .stab"))s.classList.add("hasstab");
+    return s;
+  };
+  // demo/test acts: whoever is on stage comes first, then up next
+  var _sample14=sample;sample=function(){var l=_sample14(),r={stage:0,next:1};return l.map(function(x,i){return [x,i]}).sort(function(a,b){var ra=a[0].status in r?r[a[0].status]:2,rb=b[0].status in r?r[b[0].status]:2;return ra-rb||a[1]-b[1]}).map(function(x){return x[0]})};
+  if(/[?&]demo\b/.test(location.search))list=sample();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
