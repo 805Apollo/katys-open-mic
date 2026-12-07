@@ -997,6 +997,30 @@ header::before{top:-40px}
 .cardspots .spot.open{box-shadow:0 0 0 1.5px rgba(242,177,52,.7),0 0 18px rgba(242,177,52,.35);animation:spotglow 2.4s ease-in-out infinite}
 @keyframes spotglow{0%,100%{box-shadow:0 0 0 1.5px rgba(242,177,52,.55),0 0 10px rgba(242,177,52,.2)}50%{box-shadow:0 0 0 1.5px rgba(242,177,52,.95),0 0 24px rgba(242,177,52,.5)}}
 @media (prefers-reduced-motion:reduce){.cardspots .spot.open{animation:none}}
+
+/* v2: lineup card layout */
+.slot.v2card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start;padding:16px}
+.slot.v2card > .n{width:40px;height:40px;font-size:18px;margin-top:2px}
+.slot.v2card > .jampanel,.slot.v2card > .stray{grid-column:1 / -1}
+.slot.v2card .setup{display:flex;align-items:center;gap:10px;margin-top:8px}
+.slot.v2card .setup .setl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8ab95}
+.slot.v2card .setup .needs{display:flex!important;flex-wrap:wrap;gap:6px}
+.slot.v2card .setup .needs span{width:28px;height:28px;border-radius:8px}
+.slot.v2card .setup .needs svg{width:17px;height:17px}
+.slot.v2card .setup .needs span{color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent)}
+.slot.v2card .gearrow{margin-top:8px}
+.jampanel{margin-top:14px;padding:12px 12px 4px;border-radius:14px;border:1px solid rgba(242,177,52,.35);background:linear-gradient(180deg,rgba(242,177,52,.09),rgba(242,177,52,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.jampanel.kara{border-color:rgba(255,122,198,.4);background:linear-gradient(180deg,rgba(255,122,198,.1),rgba(255,122,198,.02))}
+.jphead{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--accent)}
+.jampanel.kara .jphead{color:#ff7ac6}
+.jphead svg{width:18px;height:18px;flex:none}
+.jphead span{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.jphead small{margin-left:auto;font-size:13px;font-weight:600;color:#b8ab95}
+.jampanel .csrow{display:grid;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.jampanel .csrow:first-of-type{border-top:0;padding-top:0}
+.jampanel .cslab{font-size:16px;font-weight:800;color:var(--ink)}
+.jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jampanel .spot{width:100%;min-height:52px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1936,7 +1960,7 @@ header::before{top:-40px}
     var tray=s.querySelector(".stray");
     if(tray){
       [].forEach.call(tray.querySelectorAll(".spots"),function(x){x.remove()});
-      [].forEach.call(tray.querySelectorAll(".srow"),function(r){var t=r.querySelector(".stitle");if(t&&(t.textContent==="Their set"||t.textContent==="Every song")&&!r.querySelector(".sby"))r.remove()});
+      [].forEach.call(tray.querySelectorAll(".srow"),function(r){var t=r.querySelector(".stitle");if(t&&!r.querySelector(".sby")&&!r.querySelector(".octag"))r.remove()});
       if(!tray.querySelector(".srow")){tray.remove();var ch=s.querySelector(".chev");if(ch)ch.remove();s.classList.remove("tappable","open");s.removeAttribute("role");s.removeAttribute("tabindex");s.removeAttribute("aria-expanded");s.onclick=null;s.onkeydown=null}
     }
     var box=el("div","cardspots");
@@ -1947,6 +1971,36 @@ header::before{top:-40px}
     });
     var anchor=s.querySelector(".body .gearrow");
     if(anchor&&anchor.nextSibling)b.insertBefore(box,anchor.nextSibling);else b.appendChild(box);
+    return s;
+  };
+
+  // ---- v2: card layout ----
+  var _slot12=slotEl;slotEl=function(p,num){
+    var s=_slot12(p,num);s.classList.add("v2card");
+    var b=s.querySelector(".body"),kit=s.querySelector(":scope > .kit");
+    // what they bring sits under the name, labelled, instead of floating on the right
+    if(kit){var nd=kit.querySelector(".needs");kit.remove();
+      if(nd)[].forEach.call(nd.querySelectorAll(".plus"),function(x){x.remove()}); // wanted players live in the panel below
+      if(nd)[].forEach.call(nd.children,function(x){var t=String(x.title),c=COLORS[t]||(/vocal|mic/i.test(t)?COLORS.Vocal:COLORS[t.replace(/^Other.*/,"Other")]);if(c)x.style.setProperty("--ic",c)});
+      if(p.members&&p.members.length)nd=null; // a band shows each member's gear instead
+      if(nd&&nd.children.length){var row=el("div","setup");row.appendChild(el("span","setl","Setup"));row.appendChild(nd);
+        var after=b.querySelector(".members")||b.querySelector(".handle")||b.querySelector(".who");
+        if(after&&after.nextSibling)b.insertBefore(row,after.nextSibling);else b.appendChild(row)}}
+    var cs=b.querySelector(".cardspots");
+    if(cs){
+      // the panel replaces the "Open to jam" pill and spans the whole card
+      var gr=b.querySelector(".gearrow");if(gr)gr.remove();
+      var panel=el("div","jampanel"+(p.cat==="vocal"?" kara":""));
+      var hd=el("div","jphead");hd.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+      hd.appendChild(el("span","",p.cat==="vocal"?"Join the band":"Players wanted"));
+      hd.appendChild(el("small","",p.status==="done"?"":"Tap a spot to join"));
+      panel.appendChild(hd);
+      [].forEach.call(cs.querySelectorAll(".csrow"),function(r){panel.appendChild(r)});
+      if(!panel.querySelector(".spot.open")){var sm=hd.querySelector("small");if(sm)sm.textContent="All spots filled"}
+      cs.remove();
+      var tray=s.querySelector(":scope > .stray");
+      if(tray)s.insertBefore(panel,tray);else s.appendChild(panel);
+    }
     return s;
   };
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
