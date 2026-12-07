@@ -1021,7 +1021,11 @@ header::before{top:-40px}
 .jphead small{margin-left:auto;font-size:13px;font-weight:600;color:#b8ab95}
 .jampanel .csrow{display:grid;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
 .jampanel .csrow:first-of-type{border-top:0;padding-top:0}
-.jampanel .cslab{font-size:16px;font-weight:800;color:var(--ink)}
+.jampanel .cshead{display:grid;gap:3px}
+.jampanel .cspos{justify-self:start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#120f0b;background:var(--accent);border-radius:999px;padding:3px 9px}
+.jampanel.kara .cspos{background:#ff7ac6}
+.jampanel .cslab{font-size:18px;font-weight:800;color:var(--ink)}
+.jampanel .csmeta{font-size:15px;font-weight:600;color:#d9cdb9}
 .jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .jampanel .spot{width:100%;min-height:52px}
 
@@ -1115,10 +1119,10 @@ header::before{top:-40px}
     {cat:"vocal",names:"Dana Cruz",song:"Jolene",artist:"Dolly Parton",jam:"open",want:["Guitar","Backing vocals"],claims:{"1|Guitar":[{name:"Kevin"}]},phone:"(910) 555-0102",socials:[],status:"next"},
     {cat:"music",names:"Tyler & Bree Okafor",stage:"Salt Marsh Duo",gear:["Vocal","2nd vocal","Acoustic guitar","2nd acoustic guitar"],jam:"any",phone:"(910) 555-0103",socials:[{net:"fb",h:"Salt Marsh Duo"}],status:"waiting"},
     {cat:"vocal",names:"Big Lou",song:"Folsom Prison Blues",artist:"Johnny Cash",jam:"open",want:["Guitar"],claims:{"1|Guitar":[{name:"Marcus"}]},phone:"(910) 555-0104",socials:[{net:"yt",h:"@bigloutunes"}],status:"waiting"},
-    {cat:"music",names:"Ray Duvall, Kim Ng, Pete Shaw",stage:"The Low Tide Band",gear:["Vocal","Electric guitar","Drums","Other: bass amp"],jam:"open",want:["Backing vocals","Drums"],songs:[{n:1,title:"Sweet Home Alabama",want:[]},{n:2,title:"",want:[]},{n:3,title:"Mustang Sally",want:["Backing vocals","Drums"]}].filter(function(x){return x.title||x.want.length}),claims:{"3|Drums":[{name:"Rico"}]},phone:"(910) 555-0105",socials:[{net:"ig",h:"@lowtideband"}],status:"waiting"},
+    {cat:"music",names:"Ray Duvall, Kim Ng, Pete Shaw",stage:"The Low Tide Band",gear:["Vocal","Electric guitar","Drums","Other: bass amp"],jam:"open",want:["Backing vocals","Drums"],songs:[{n:1,title:"Sweet Home Alabama",want:[],oc:"cover",artist:"Lynyrd Skynyrd"},{n:2,title:"",want:[]},{n:3,title:"Mustang Sally",want:["Backing vocals","Drums"],oc:"cover",artist:"Wilson Pickett",key:"C"}].filter(function(x){return x.title||x.want.length}),claims:{"3|Drums":[{name:"Rico"}]},phone:"(910) 555-0105",socials:[{net:"ig",h:"@lowtideband"}],status:"waiting"},
     {cat:"music",names:"Nia Brooks",gear:["Vocal","Acoustic guitar"],jam:"no",want:[],phone:"(910) 555-0106",socials:[],status:"waiting"},
-    {cat:"music",names:"Cole Avery",stage:"Cole Avery & Friends",gear:["Vocal","Electric guitar"],jam:"open",allSame:false,songs:[{n:1,title:"Brown Eyed Girl",want:["Guitar","Drums","Backing vocals"]},{n:2,title:"Hey Jude",want:["Any"]},{n:3,title:"",want:["Drums"]}],want:["Guitar","Drums","Backing vocals","Any"],claims:{"1|Drums":[{name:"Rico"}],"2|Any":[{name:"Jo",inst:"Bass"},{name:"Benny",inst:"Keys"}]},phone:"(910) 555-0109",socials:[{net:"ig",h:"@coleaverymusic"},{net:"tt",h:"@coleavery"}],status:"stage",live:false},
-    {cat:"music",names:"Maya Lin",gear:["Vocal","Acoustic guitar"],jam:"open",allSame:true,songs:[{n:1,title:"Valerie",want:["Guitar","Drums","Backing vocals"]},{n:2,title:"Proud Mary",want:["Guitar","Drums","Backing vocals"]},{n:3,title:"Superstition",want:["Guitar","Drums","Backing vocals"]}],want:["Guitar","Drums","Backing vocals"],claims:{"all|Guitar":[{name:"Dev"}]},phone:"(910) 555-0110",socials:[],status:"waiting"},
+    {cat:"music",names:"Cole Avery",stage:"Cole Avery & Friends",gear:["Vocal","Electric guitar"],jam:"open",allSame:false,songs:[{n:1,title:"Brown Eyed Girl",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Van Morrison",key:"G"},{n:2,title:"Hey Jude",want:["Any"],oc:"cover",artist:"The Beatles",key:"F"},{n:3,title:"Salt Marsh Blues",want:["Drums"],oc:"orig",key:"E"}],want:["Guitar","Drums","Backing vocals","Any"],claims:{"1|Drums":[{name:"Rico"}],"2|Any":[{name:"Jo",inst:"Bass"},{name:"Benny",inst:"Keys"}]},phone:"(910) 555-0109",socials:[{net:"ig",h:"@coleaverymusic"},{net:"tt",h:"@coleavery"}],status:"stage",live:false},
+    {cat:"music",names:"Maya Lin",gear:["Vocal","Acoustic guitar"],jam:"open",allSame:true,songs:[{n:1,title:"Valerie",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Amy Winehouse",key:"Eb"},{n:2,title:"Proud Mary",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Creedence Clearwater Revival",key:"D"},{n:3,title:"Superstition",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Stevie Wonder",key:"Unsure"}],want:["Guitar","Drums","Backing vocals"],claims:{"all|Guitar":[{name:"Dev"}]},phone:"(910) 555-0110",socials:[],status:"waiting"},
     {cat:"vocal",names:"Jess Harlow",song:"Wagon Wheel",artist:"Darius Rucker",jam:"no",phone:"(910) 555-0107",socials:[{net:"ig",h:"@jessharlow"}],status:"waiting"},
     {cat:"music",names:"Sam Rivera",gear:["Vocal","Track playback"],jam:"no",phone:"(910) 555-0108",socials:[],status:"waiting"}
   ].map(function(p,i){p.ok=true;p.at=t+i;p.gear=p.gear||[];p.want=p.want||[];p.stage=p.stage||"";return p})}
@@ -1555,7 +1559,7 @@ header::before{top:-40px}
   var host=$("host");
   $("hostToggle").onclick=function(){var me=this;if(LIVE&&!isHost){if(!window.firebase)return;hostSignIn().then(function(ok){if(ok){host.hidden=false;me.textContent="Hide host view";host.scrollIntoView({behavior:"smooth"})}});return}host.hidden=!host.hidden;this.textContent=host.hidden?"Host view":"Hide host view";if(!host.hidden)host.scrollIntoView({behavior:"smooth"})};
   [].forEach.call(document.querySelectorAll(".tile[data-icon]"),function(b){decorate(b,b.dataset.icon)});
-  if(/[?&]demo\b/.test(location.search)){var db_=el("div","demobar","Demo with sample acts \u00B7 nothing is saved \u00B7 reload to reset");document.body.insertBefore(db_,document.body.firstChild)}
+  if(/[?&]demo\b/.test(location.search)){var db_=el("div","demobar","Demo \u00B7 nothing is saved \u00B7 reload to reset");document.body.insertBefore(db_,document.body.firstChild)}
   function openSign(){reset();go(1);$("signup").hidden=false;$("signup").scrollTop=0;document.body.classList.add("locked");try{history.pushState({sign:1},"")}catch(e){}}
   function hideSign(){var was=step;$("signup").hidden=true;document.body.classList.remove("locked");if(was===5)$("list").scrollIntoView({behavior:"smooth"})}
   function closeSign(){if(history.state&&history.state.sign){try{history.back();return}catch(e){}}hideSign()}
@@ -1976,7 +1980,16 @@ header::before{top:-40px}
     groups.forEach(function(g){
       var song=(p.songs||[]).filter(function(x){return String(x.n)===g.sk})[0];
       var t=g.sk==="all"?"Every song":song?(song.title?"“"+song.title+"”":"Song "+song.n):p.song?"“"+p.song+"”":"Their set";
-      var r=el("div","csrow");r.appendChild(el("div","cslab",t));r.appendChild(spotsEl(p,g));box.appendChild(r);
+      var r=el("div","csrow"),hd=el("div","cshead");
+      // when in the set, who it's by, what key: what a player needs to get ready
+      var total=(p.songs||[]).reduce(function(m,x){return Math.max(m,x.n||0)},0),pos=g.sk==="all"?(total>1?"All "+total+" songs":"Their set"):song&&total?"Song "+song.n+" of "+total:"";
+      if(pos)hd.appendChild(el("span","cspos",pos));
+      hd.appendChild(el("div","cslab",t));
+      var by=song?song.artist:p.song?p.artist:"",oc=song&&song.oc?(song.oc==="orig"?"Original":"Cover"):"",ky=song&&song.key&&song.key!=="Unsure"?"Key of "+song.key:song&&song.key==="Unsure"?"Key: not sure yet":"";
+      var meta=[oc==="Original"?"Original by "+billing(p):by?"by "+by:"",ky].filter(Boolean);
+      if(oc==="Cover"&&!by)meta.unshift("Cover");
+      if(meta.length)hd.appendChild(el("div","csmeta",meta.join(" · ")));
+      r.appendChild(hd);r.appendChild(spotsEl(p,g));box.appendChild(r);
     });
     var anchor=s.querySelector(".body .gearrow");
     if(anchor&&anchor.nextSibling)b.insertBefore(box,anchor.nextSibling);else b.appendChild(box);
