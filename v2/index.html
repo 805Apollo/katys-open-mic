@@ -1092,6 +1092,18 @@ header::before{top:-40px}
 .nsi .sico svg{width:17px;height:17px}
 .nsi.sel{background:color-mix(in srgb,var(--ic,#f2b134) 22%,#1b1814);color:var(--ink);border-color:var(--ic,var(--accent));box-shadow:0 0 16px color-mix(in srgb,var(--ic,#f2b134) 45%,transparent)}
 .nsi.sel .sico{background:var(--ic,var(--accent));color:#120f0b;border-color:var(--ic,var(--accent))}
+
+/* ---- v2: one instrument-button system ---- */
+#slots .who .needs.inl span,#slots .spot .sico,.nsi .sico{width:30px;height:30px;flex:none;box-sizing:border-box;border-radius:8px;display:grid;place-items:center;color:var(--ic,#f2b134);background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 38%,transparent)}
+#slots .who .needs.inl svg,#slots .spot .sico svg,.nsi .sico svg{width:18px;height:18px}
+#slots .jampanel .spot,.nsi{min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;border-radius:12px;font:inherit;text-align:left}
+#slots .jampanel .spot .stx b,.nsi{font-size:16px;font-weight:800;line-height:1.15}
+/* unpicked choice in the sheet: neutral, like a spot before anyone takes it */
+.nsi{color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:none}
+/* picked choice = exactly what your spot will look like on the card */
+.nsi.sel,#slots .jampanel .spot.taken,#slots .jampanel .spot.mine{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 22%,transparent),color-mix(in srgb,var(--ic) 6%,transparent));border:1px solid color-mix(in srgb,var(--ic) 65%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 30%,transparent)}
+.nsi.sel .sico{color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,transparent);border-color:color-mix(in srgb,var(--ic) 38%,transparent)}
+#slots .jampanel .spot.mine{border-color:var(--ic)}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -2043,7 +2055,7 @@ header::before{top:-40px}
   function tidySpots(w,p,g){
     var open=[],mine=[],taken=[];
     [].forEach.call(w.querySelectorAll(".spot"),function(b){var sm=b.querySelector(".stx small");
-      if(b.classList.contains("open")){if(sm)sm.remove();open.push(b)}
+      if(b.classList.contains("open")){if(sm)sm.remove();var lb=(b.querySelector(".stx b")||{}).textContent||"";b.style.setProperty("--ic",COLORS[lb]||COLORS.Other);open.push(b)}
       else if(b.classList.contains("mine")){if(sm)sm.textContent="Tap to undo";mine.push(b)}
       else{if(sm)sm.remove();b.classList.add("dim");taken.push(b)}});
     if(p&&g&&p.cat==="vocal"&&p.status!=="done"){
