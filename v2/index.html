@@ -1085,6 +1085,13 @@ header::before{top:-40px}
 
 /* v2: karaoke label inline with the singer */
 #slots .slot.v2card .who .acttype{margin:0;font-size:14px}
+
+/* v2: join sheet continuity with the lineup */
+.nscard > p{display:none}
+.nsi .sico{width:28px;height:28px;border-radius:8px;color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent);box-sizing:border-box}
+.nsi .sico svg{width:17px;height:17px}
+.nsi.sel{background:color-mix(in srgb,var(--ic,#f2b134) 22%,#1b1814);color:var(--ink);border-color:var(--ic,var(--accent));box-shadow:0 0 16px color-mix(in srgb,var(--ic,#f2b134) 45%,transparent)}
+.nsi.sel .sico{background:var(--ic,var(--accent));color:#120f0b;border-color:var(--ic,var(--accent))}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1508,7 +1515,7 @@ header::before{top:-40px}
       sh.onclick=function(e){if(e.target===sh)sh.classList.remove("on")};$("nsCancel").onclick=function(){sh.classList.remove("on")}}
     var pick="",ib=$("nsInst");ib.textContent="";ib.hidden=!needInst;
     sh.querySelector("b").textContent=needInst?"What are you playing?":"Who\u2019s joining?";
-    if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
+    if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";b.style.setProperty("--ic",COLORS[i]||COLORS.Other);var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
     sh.querySelector("form").onsubmit=function(e){e.preventDefault();var v=$("nsName").value.trim();if(!v){$("nsName").focus();return}if(needInst&&!pick){ib.classList.add("shake");setTimeout(function(){ib.classList.remove("shake")},400);return}setMyName(v);sh.classList.remove("on");then(v,pick)};
     $("nsName").value=myName();sh.classList.add("on");setTimeout(function(){try{$("nsName").focus()}catch(e){}},50);
   }
