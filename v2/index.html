@@ -1115,6 +1115,12 @@ header::before{top:-40px}
 /* every choice carries its color; the picked one lights up */
 .nsi{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 18%,transparent),color-mix(in srgb,var(--ic) 5%,transparent));border:1px solid color-mix(in srgb,var(--ic) 45%,transparent);box-shadow:none;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
 .nsi.sel{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 34%,transparent),color-mix(in srgb,var(--ic) 12%,transparent));border:2px solid var(--ic);box-shadow:0 0 22px color-mix(in srgb,var(--ic) 50%,transparent)}
+
+/* ---- v2: nothing stretches wider than it needs to ---- */
+.nscard input#nsName{display:block;width:min(100%,280px);margin-top:14px}
+.nsinst{grid-template-columns:repeat(2,minmax(0,220px))!important;justify-content:start}
+.nsacts{justify-content:flex-end}
+.nsacts button{flex:none;min-width:120px;padding:12px 22px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1537,7 +1543,7 @@ header::before{top:-40px}
     if(!sh){sh=el("div","namesheet");sh.id="nameSheet";sh.innerHTML='<form class="nscard"><b>Who’s joining?</b><p>Your name shows on the spot so the performer knows who’s coming up.</p><input id="nsName" maxlength="40" autocomplete="given-name" placeholder="Your name"><div class="nsinst" id="nsInst"></div><div class="nsacts"><button type="button" id="nsCancel">Cancel</button><button type="submit" class="go">Join</button></div></form>';document.body.appendChild(sh);
       sh.onclick=function(e){if(e.target===sh)sh.classList.remove("on")};$("nsCancel").onclick=function(){sh.classList.remove("on")}}
     var pick="",ib=$("nsInst");ib.textContent="";ib.hidden=!needInst;
-    sh.querySelector("b").textContent=needInst?"What are you playing?":"Who\u2019s joining?";
+    sh.querySelector("b").textContent=needInst?"Add your name and instrument to join in!":"Add your name to join in!";
     if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";b.style.setProperty("--ic",COLORS[i]||COLORS.Other);var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
     sh.querySelector("form").onsubmit=function(e){e.preventDefault();var v=$("nsName").value.trim();if(!v){$("nsName").focus();return}if(needInst&&!pick){ib.classList.add("shake");setTimeout(function(){ib.classList.remove("shake")},400);return}setMyName(v);sh.classList.remove("on");then(v,pick)};
     $("nsName").value=myName();sh.classList.add("on");setTimeout(function(){try{$("nsName").focus()}catch(e){}},50);
