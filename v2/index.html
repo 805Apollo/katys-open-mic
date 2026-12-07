@@ -1082,6 +1082,9 @@ header::before{top:-40px}
 #slots .jampanel .spot{min-height:48px;padding:6px 10px 6px 6px}
 #slots .jampanel .spot .stx b{font-size:16px}
 #slots .jampanel .spot.dim{opacity:.5;box-shadow:none;animation:none}
+
+/* v2: karaoke label inline with the singer */
+#slots .slot.v2card .who .acttype{margin:0;font-size:14px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1168,9 +1171,9 @@ header::before{top:-40px}
   // Test acts for the preview only (555-01xx numbers are reserved fakes)
   function sample(){var t=Date.now();return [
     {cat:"music",names:"Marcus Bell",stage:"",gear:["Vocal","Acoustic guitar"],jam:"no",phone:"(910) 555-0101",socials:[{net:"ig",h:"@marcusbellmusic"}],status:"waiting"},
-    {cat:"vocal",names:"Dana Cruz",song:"Jolene",artist:"Dolly Parton",jam:"open",want:["Guitar","Backing vocals"],claims:{"1|Guitar":[{name:"Kevin"}]},phone:"(910) 555-0102",socials:[],status:"next"},
+    {cat:"vocal",names:"Dana Cruz",song:"Jolene",artist:"Dolly Parton",jam:"open",want:["Any"],claims:{"1|Any":[{name:"Kevin",inst:"Acoustic guitar"}]},phone:"(910) 555-0102",socials:[],status:"next"},
     {cat:"music",names:"Tyler & Bree Okafor",stage:"Salt Marsh Duo",gear:["Vocal","2nd vocal","Acoustic guitar","2nd acoustic guitar"],jam:"any",phone:"(910) 555-0103",socials:[{net:"fb",h:"Salt Marsh Duo"}],status:"waiting"},
-    {cat:"vocal",names:"Big Lou",song:"Folsom Prison Blues",artist:"Johnny Cash",jam:"open",want:["Guitar"],claims:{"1|Guitar":[{name:"Marcus"}]},phone:"(910) 555-0104",socials:[{net:"yt",h:"@bigloutunes"}],status:"waiting"},
+    {cat:"vocal",names:"Big Lou",song:"Folsom Prison Blues",artist:"Johnny Cash",jam:"open",want:["Any"],claims:{"1|Any":[{name:"Marcus",inst:"Electric guitar"},{name:"Rico",inst:"Drums"}]},phone:"(910) 555-0104",socials:[{net:"yt",h:"@bigloutunes"}],status:"waiting"},
     {cat:"music",names:"Ray Duvall, Kim Ng, Pete Shaw",stage:"The Low Tide Band",gear:["Vocal","Electric guitar","Drums","Other: bass amp"],jam:"open",want:["Backing vocals","Drums"],songs:[{n:1,title:"Sweet Home Alabama",want:[],oc:"cover",artist:"Lynyrd Skynyrd"},{n:2,title:"",want:[]},{n:3,title:"Mustang Sally",want:["Backing vocals","Drums"],oc:"cover",artist:"Wilson Pickett",key:"C"}].filter(function(x){return x.title||x.want.length}),claims:{"3|Drums":[{name:"Rico"}]},phone:"(910) 555-0105",socials:[{net:"ig",h:"@lowtideband"}],status:"waiting"},
     {cat:"music",names:"Nia Brooks",gear:["Vocal","Acoustic guitar"],jam:"no",want:[],phone:"(910) 555-0106",socials:[],status:"waiting"},
     {cat:"music",names:"Cole Avery",stage:"Cole Avery & Friends",gear:["Vocal","Electric guitar"],jam:"open",allSame:false,songs:[{n:1,title:"Brown Eyed Girl",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Van Morrison",key:"G"},{n:2,title:"Hey Jude",want:["Any"],oc:"cover",artist:"The Beatles",key:"F"},{n:3,title:"Salt Marsh Blues",want:["Drums"],oc:"orig",key:"E"}],want:["Guitar","Drums","Backing vocals","Any"],claims:{"1|Drums":[{name:"Rico"}],"2|Any":[{name:"Jo",inst:"Bass"},{name:"Benny",inst:"Keys"}]},phone:"(910) 555-0109",socials:[{net:"ig",h:"@coleaverymusic"},{net:"tt",h:"@coleavery"}],status:"stage",live:false},
@@ -1473,7 +1476,7 @@ header::before{top:-40px}
   function mine(){try{return JSON.parse(localStorage.getItem(MINEKEY)||"{}")||{}}catch(e){return {}}}
   function setMine(m){try{localStorage.setItem(MINEKEY,JSON.stringify(m))}catch(e){}}
   var INSTICON={"Vocals":"mic","Acoustic guitar":"guitar","Electric guitar":"electric","2nd backing vocals":"mic","Guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Backing vocals":"mic","Vocals":"mic","Any":"join"};
-  var ANYINST=["Guitar","Bass","Keys","Drums","Vocals","Other"];
+  var ANYINST=["Backing vocals","Acoustic guitar","Electric guitar","Bass","Drums","Keys","Other"];
   var ANYMAX=4;
   function pkey(p){return p.id||String(p.at||"")}
   function spotGroups(p){
@@ -1499,13 +1502,13 @@ header::before{top:-40px}
   }
   function isMine(p,k,c){var m=mine()[pkey(p)+"|"+k];return !!m&&c.name===m.name}
   function toast(t){var x=$("toast");if(!x){x=el("div","toast");x.id="toast";document.body.appendChild(x)}x.textContent=t;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("on")},2600)}
-  function askName(then,needInst){
+  function askName(then,needInst,instList){
     var sh=$("nameSheet");
     if(!sh){sh=el("div","namesheet");sh.id="nameSheet";sh.innerHTML='<form class="nscard"><b>Who’s joining?</b><p>Your name shows on the spot so the performer knows who’s coming up.</p><input id="nsName" maxlength="40" autocomplete="given-name" placeholder="Your name"><div class="nsinst" id="nsInst"></div><div class="nsacts"><button type="button" id="nsCancel">Cancel</button><button type="submit" class="go">Join</button></div></form>';document.body.appendChild(sh);
       sh.onclick=function(e){if(e.target===sh)sh.classList.remove("on")};$("nsCancel").onclick=function(){sh.classList.remove("on")}}
     var pick="",ib=$("nsInst");ib.textContent="";ib.hidden=!needInst;
     sh.querySelector("b").textContent=needInst?"What are you playing?":"Who\u2019s joining?";
-    if(needInst)ANYINST.forEach(function(i){var b=el("button","nsi");b.type="button";var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
+    if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
     sh.querySelector("form").onsubmit=function(e){e.preventDefault();var v=$("nsName").value.trim();if(!v){$("nsName").focus();return}if(needInst&&!pick){ib.classList.add("shake");setTimeout(function(){ib.classList.remove("shake")},400);return}setMyName(v);sh.classList.remove("on");then(v,pick)};
     $("nsName").value=myName();sh.classList.add("on");setTimeout(function(){try{$("nsName").focus()}catch(e){}},50);
   }
@@ -2015,12 +2018,35 @@ header::before{top:-40px}
   })();
 
   // ---- v2: the set, once, on the card ----
-  function tidySpots(w){
+  var KARAMAX=8;
+  function karaOptions(p,g){
+    var opts=[],anyOpen=false;
+    g.want.forEach(function(i){var k=g.sk+"|"+i,c=claimsOf(p,k);if(i==="Any"){if(c.length<KARAMAX)anyOpen=true}else if(!c.length&&!covered(p,i))opts.push({inst:i,k:k})});
+    // one each of bass, drums and keys; guitars and vocals can double up
+    var have={};g.want.forEach(function(i){claimsOf(p,g.sk+"|"+i).forEach(function(c){have[i==="Any"?c.inst:i]=1})});
+    if(anyOpen)ANYINST.forEach(function(i){if(/^(Bass|Drums|Keys)$/.test(i)&&(have[i]||covered(p,i)))return;if(!opts.some(function(o){return o.inst===i}))opts.push({inst:i,k:g.sk+"|Any",any:true})});
+    return opts;
+  }
+  function karaJoin(p,g){
+    var opts=karaOptions(p,g);if(!opts.length)return;
+    askName(function(name,pick){var o=opts.filter(function(x){return x.inst===pick})[0];if(!o)return;
+      claimSend(p,o.k,name,false,"",o.any?pick:undefined).then(function(tok){var mm=mine();mm[pkey(p)+"|"+o.k]={name:name,tok:tok};setMine(mm);render();toast("You’re on "+pick.toLowerCase()+". Tap your spot to undo.")}).catch(function(){});
+    },true,opts.map(function(o){return o.inst}));
+  }
+  function tidySpots(w,p,g){
     var open=[],mine=[],taken=[];
     [].forEach.call(w.querySelectorAll(".spot"),function(b){var sm=b.querySelector(".stx small");
       if(b.classList.contains("open")){if(sm)sm.remove();open.push(b)}
       else if(b.classList.contains("mine")){if(sm)sm.textContent="Tap to undo";mine.push(b)}
       else{if(sm)sm.remove();b.classList.add("dim");taken.push(b)}});
+    if(p&&g&&p.cat==="vocal"&&p.status!=="done"){
+      // karaoke: one button; the instrument is picked after tapping it
+      open.forEach(function(b){b.remove()});open=[];
+      if(karaOptions(p,g).length){var j=el("button","spot open joinin");j.type="button";
+        var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS.join+'</svg>';j.appendChild(ic);
+        var tx=el("span","stx");tx.appendChild(el("b","","Join in"));j.appendChild(tx);
+        j.onclick=function(e){e.stopPropagation();karaJoin(p,g)};open=[j]}
+    }
     open.concat(mine,taken).forEach(function(b){w.appendChild(b)});
     return w;
   }
@@ -2048,7 +2074,7 @@ header::before{top:-40px}
       var meta=[r.oc!=="orig"&&r.artist?r.artist:"",r.key&&r.key!=="Unsure"?"Key "+r.key:""].filter(Boolean);
       if(meta.length)tx.appendChild(el("div","csmeta",meta.join(" · ")));
       hd.appendChild(tx);row.appendChild(hd);
-      if(r.g)row.appendChild(tidySpots(spotsEl(p,r.g)));
+      if(r.g)row.appendChild(tidySpots(spotsEl(p,r.g),p,r.g));
       box.appendChild(row);
     });
     b.appendChild(box);
@@ -2086,7 +2112,7 @@ header::before{top:-40px}
     var s=_slot13(p,num);
     if(p.cat==="vocal"){var who=s.querySelector(".body .who");var t=el("div","acttype");var nd=who&&who.querySelector(".needs");if(nd)nd.remove(); // the label already says mic
       t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
-      t.appendChild(el("span","","Live karaoke"));if(who&&who.nextSibling)who.parentNode.insertBefore(t,who.nextSibling);else if(who)who.parentNode.appendChild(t)}
+      t.appendChild(el("span","","Live karaoke"));if(who)who.appendChild(t)}
     return s;
   };
 
