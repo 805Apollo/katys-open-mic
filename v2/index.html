@@ -1024,6 +1024,8 @@ header::before{top:-40px}
 .jampanel .cslab{font-size:16px;font-weight:800;color:var(--ink)}
 .jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .jampanel .spot{width:100%;min-height:52px}
+
+.demobar{position:sticky;top:0;z-index:40;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;background:rgba(242,177,52,.92);color:#120f0b}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1039,6 +1041,8 @@ header::before{top:-40px}
 <script>
 (function(){
   var KEY="openmic-preview-list-v15";
+  // ?demo: a practice copy filled with sample acts; nothing leaves this phone and a reload starts fresh
+  if(/[?&]demo\b/.test(location.search)){KEY+="-demo";try{localStorage.removeItem(KEY)}catch(e){}}
   var CATS={
     music:{label:"Musical performance",gear:true,jam:true},
     vocal:{label:"Live karaoke",song:true,jam:true},
@@ -1118,7 +1122,8 @@ header::before{top:-40px}
     {cat:"vocal",names:"Jess Harlow",song:"Wagon Wheel",artist:"Darius Rucker",jam:"no",phone:"(910) 555-0107",socials:[{net:"ig",h:"@jessharlow"}],status:"waiting"},
     {cat:"music",names:"Sam Rivera",gear:["Vocal","Track playback"],jam:"no",phone:"(910) 555-0108",socials:[],status:"waiting"}
   ].map(function(p,i){p.ok=true;p.at=t+i;p.gear=p.gear||[];p.want=p.want||[];p.stage=p.stage||"";return p})}
-  var LIVE=!!window.OM_FIREBASE;
+  var DEMO=/[?&]demo\b/.test(location.search);
+  var LIVE=!!window.OM_FIREBASE&&!DEMO;
   var list=[];if(!LIVE){try{var raw=localStorage.getItem(KEY);list=raw?JSON.parse(raw):sample()}catch(e){list=sample()}}
   function save(){if(LIVE)return pushLive();try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
 
@@ -1550,6 +1555,7 @@ header::before{top:-40px}
   var host=$("host");
   $("hostToggle").onclick=function(){var me=this;if(LIVE&&!isHost){if(!window.firebase)return;hostSignIn().then(function(ok){if(ok){host.hidden=false;me.textContent="Hide host view";host.scrollIntoView({behavior:"smooth"})}});return}host.hidden=!host.hidden;this.textContent=host.hidden?"Host view":"Hide host view";if(!host.hidden)host.scrollIntoView({behavior:"smooth"})};
   [].forEach.call(document.querySelectorAll(".tile[data-icon]"),function(b){decorate(b,b.dataset.icon)});
+  if(/[?&]demo\b/.test(location.search)){var db_=el("div","demobar","Demo with sample acts \u00B7 nothing is saved \u00B7 reload to reset");document.body.insertBefore(db_,document.body.firstChild)}
   function openSign(){reset();go(1);$("signup").hidden=false;$("signup").scrollTop=0;document.body.classList.add("locked");try{history.pushState({sign:1},"")}catch(e){}}
   function hideSign(){var was=step;$("signup").hidden=true;document.body.classList.remove("locked");if(was===5)$("list").scrollIntoView({behavior:"smooth"})}
   function closeSign(){if(history.state&&history.state.sign){try{history.back();return}catch(e){}}hideSign()}
