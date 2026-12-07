@@ -281,14 +281,14 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <h2>Who are you?</h2>
     <label for="names" id="namesLabel" class="vh">Your name</label>
     <input type="text" id="names" maxlength="80" placeholder="Sam Rivera, or Sam &amp; Jo" autocomplete="name">
-    <button type="button" class="addsoc" id="addStage">+ Add a stage or band name</button>
+    <button type="button" class="addsoc" id="addStage">+ Add a stage name</button>
     <div id="stageWrap" hidden>
       <label for="stagename" class="vh">Stage or group name</label>
-      <input type="text" id="stagename" maxlength="80" placeholder="Stage or band name (optional)">
+      <input type="text" id="stagename" maxlength="80" placeholder="Stage name (optional)">
     </div>
-    <button type="button" class="addsoc" id="addBand" hidden>+ I'm in a band</button>
+    <button type="button" class="addsoc" id="addBand" hidden>+ Signing up with my band tonight</button>
     <div id="bandWrap" class="bandwrap" hidden>
-      <div class="bandhd"><b id="bandQ">Which band are you with?</b><button type="button" class="bandx" id="bandX">Not in a band</button></div>
+      <div class="bandhd"><b id="bandQ">Which band are you playing with tonight?</b><button type="button" class="bandx" id="bandX">Just me</button></div>
       <div class="bandlist" id="bandList"></div>
       <div id="bandNewWrap" hidden><label for="bandname" class="vh">Band or group name</label><input type="text" id="bandname" maxlength="80" placeholder="Band or group name" autocomplete="off"></div>
       <div class="banddup" id="bandDup" hidden></div>
@@ -984,6 +984,10 @@ header::before{top:-40px}
 /* v2: room to scroll a field above the keyboard */
 #signup.kbroom{padding-bottom:calc(60vh + env(safe-area-inset-bottom))}
 .namesheet{transition:opacity .2s ease,padding-bottom .15s ease}
+
+/* v2: the progress bars already show the step */
+#signup .stepnum{display:none!important}
+#signup [data-step="4"] #dGear{margin-top:22px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1036,7 +1040,7 @@ header::before{top:-40px}
     lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/>'
   };
   var JAMTXT={
-    music:{q:"Your songs",open:["Yes, jump in","Anyone's welcome to play along","join"],no:["No, just us","We've got it covered","lock"]},
+    music:{q:"Your set",open:["Yes, jump in","Anyone's welcome to play along","join"],no:["No, just us","We've got it covered","lock"]},
     vocal:{q:"Who do you want in your band?",open:["Live band","Musicians play it with you","join"],no:["Live band","Musicians play it with you","join"]}
   };
   function setTile(b,t){
@@ -1749,7 +1753,7 @@ header::before{top:-40px}
       b.appendChild(el("b","",p.stage));var names=(p.members||[]).map(function(m){return m.name});if(names.length)b.appendChild(el("small","","with "+names.join(", ")));bl.appendChild(b)});
     if(bs.length){var nb=el("button","bandopt new"+(cur.bandNew?" sel":""),"+ New band");nb.type="button";nb.dataset.id="";bl.appendChild(nb)}
     bl.hidden=!bs.length;if(!bs.length)cur.bandNew=true;
-    $("bandQ").textContent=bs.length?"Which band are you with?":"What's your band called?";
+    $("bandQ").textContent=bs.length?"Which band are you playing with tonight?":"What's your band called?";
     $("bandNewWrap").hidden=!cur.bandNew;
   }
   function bandPick(id){cur.bandJoin=id||null;cur.bandNew=!id;cur.dupOk=false;$("bandDup").hidden=true;bandUI();if(!id)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30);touched=true;guide()}
@@ -1822,7 +1826,7 @@ header::before{top:-40px}
       var b=joining?bandBy(cur.bandJoin):null;
       $("doneH").textContent=joining?"You're in!":"You're on the list!";
       $("doneSub").textContent=joining?"You're playing with "+(b?b.stage:"your band")+". Come see Apollo when you're up.":
-        newBand?"Bandmates can join "+$("bandname").value.trim()+" from their own phones: tap Sign up, then “I'm in a band.” No phone? Use “Sign up a band member” on your card.":
+        newBand?"Bandmates can join "+$("bandname").value.trim()+" from their own phones: tap Sign up, then “Signing up with my band tonight.” No phone? Use “Sign up a band member” on your card.":
         "Keep an eye on the list. Come see Apollo when you're up next.";
     }
   };
@@ -1874,6 +1878,42 @@ header::before{top:-40px}
       };
       vv.addEventListener("resize",onVV);vv.addEventListener("scroll",onVV);
     }
+  })();
+
+  // ---- v2: "What will you be using on stage?" lives on step 2 with the name ----
+  (function(){
+    var g=$("dGear");$("addSoc").parentNode.insertBefore(g,$("addSoc").nextSibling);
+    function gearPicked(){return [].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value})}
+    var _go10=go;go=function(n){
+      _go10(n);
+      if(n===4){
+        var c=CATS[cur.cat]||{};$("dGear").hidden=!c.gear;
+        var joining=!!cur.bandJoin&&cur.cat==="music"&&cur.bandMode;
+        $("next").textContent=joining?"Join the band":"Next";
+      }
+    };
+    var _next10=$("next").onclick;
+    $("next").onclick=function(){
+      if(step===4){
+        var c=CATS[cur.cat]||{};
+        if(!$("names").value.trim())return _next10.apply(this,arguments);
+        // band questions first: they sit right under the name
+        if(cur.cat==="music"&&cur.bandMode){var bn=$("bandname").value.trim();if((!cur.bandJoin&&!cur.bandNew)||(cur.bandNew&&(!bn||(!cur.dupOk&&dupOf(bn)))))return _next10.apply(this,arguments)}
+        if(c.gear){
+          var gp=gearPicked();
+          if(!gp.length){attn($("gear"),true);try{$("dGear").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}return err("Tap what you'll be using on stage.")}
+          if(gp.indexOf("Other")>-1&&!$("otherGear").value.trim()){attn($("otherGear"),true);return err("Tell us what else you need.")}
+        }
+        // a bandmate joining an act on the list is done after this step
+        if(cur.bandMode&&cur.bandJoin&&cur.cat==="music")return joinBand();
+      }
+      return _next10.apply(this,arguments);
+    };
+    // the band picker can change whether this is the last step
+    function nextLabel(){if(step===4)$("next").textContent=cur.bandMode&&cur.bandJoin?"Join the band":"Next"}
+    $("bandList").addEventListener("click",function(){setTimeout(nextLabel,0)});
+    $("bandX").addEventListener("click",function(){setTimeout(nextLabel,0)});
+    $("bandDup").addEventListener("click",function(){setTimeout(nextLabel,0)});
   })();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
