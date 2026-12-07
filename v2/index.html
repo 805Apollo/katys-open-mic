@@ -1154,6 +1154,10 @@ body:not(.tvmode) .tvexit{display:none!important}
 #slots .jampanel .cslab{line-height:24px}
 #slots .jampanel .csnum{margin-top:0}
 #slots .jampanel .csorig{line-height:16px;vertical-align:middle}
+
+/* v2: your spot glows briefly after it moves into place */
+#slots .spot.justin{animation:justin 1.4s ease-out 1}
+@keyframes justin{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ic,#f2b134) 70%,transparent),0 0 26px color-mix(in srgb,var(--ic,#f2b134) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent,0 0 14px color-mix(in srgb,var(--ic,#f2b134) 30%,transparent)}}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1591,7 +1595,7 @@ body:not(.tvmode) .tvexit{display:none!important}
     var w=el("div","spots"),past=p.status==="done";
     g.want.forEach(function(i){
       var k=g.sk+"|"+i,c=claimsOf(p,k),label=i==="Any"?"this song":i.toLowerCase();
-      function btn(cls,big,small,click,inst){var b=el("button","spot "+cls);b.type="button";if(cls!=="open")b.style.setProperty("--ic",COLORS[inst||i]||COLORS.Any);
+      function btn(cls,big,small,click,inst){var b=el("button","spot "+cls);b.type="button";b.dataset.fk=pkey(p)+"|"+k+(i==="Any"?"|"+(cls==="open"?"open":cls==="mine"?"mine":big):"");if(cls!=="open")b.style.setProperty("--ic",COLORS[inst||i]||COLORS.Any);
         var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[inst||i]||"join"]+'</svg>';b.appendChild(ic);
         var t=el("span","stx");t.appendChild(el("b","",big));if(small)t.appendChild(el("small","",small));b.appendChild(t);
         if(click&&!past)b.onclick=function(e){e.stopPropagation();click()};else{b.disabled=true;b.onclick=function(e){e.stopPropagation()}}
@@ -2039,7 +2043,7 @@ body:not(.tvmode) .tvexit{display:none!important}
       settle(t);
     });
     document.addEventListener("focusout",function(){
-      setTimeout(function(){var a=document.activeElement;if(typing(a))return;cur=null;sg.classList.remove("kbroom");var sh=$("nameSheet");if(sh)sh.style.paddingBottom=""},120);
+      setTimeout(function(){var a=document.activeElement;if(typing(a))return;cur=null;var sh=$("nameSheet");if(sh)sh.style.paddingBottom=""},120);
     });
     if(vv){
       var onVV=function(){
@@ -2205,8 +2209,7 @@ body:not(.tvmode) .tvexit{display:none!important}
     as.parentNode.insertBefore(ab,as.nextSibling);ab.parentNode.insertBefore(bw,ab.nextSibling);bw.parentNode.insertBefore(dg,bw.nextSibling);
     socBtn=function(){var n=sr.children.length;as.hidden=n>=3;as.textContent=n?"+ Another handle":"+ Social handle to promote"};socBtn();
     // a social row left empty folds back into the dashed button
-    sr.addEventListener("focusout",function(e){var i=e.target;if(i.tagName!=="INPUT")return;var row=i.closest(".socrow");
-      setTimeout(function(){if(!row||!row.parentNode)return;if(row.contains(document.activeElement))return;if(!i.value.trim()){row.remove();socBtn()}},150)});
+
     // header: "Sign up to perform" plus the act they picked, with Change
     var hb=document.querySelector(".sheetbar b");
     function head(n){
@@ -2229,6 +2232,46 @@ body:not(.tvmode) .tvexit{display:none!important}
     document.addEventListener("keydown",function(e){var i=e.target;if(e.key!=="Enter"||i.tagName!=="INPUT")return;if(!sg.contains(i)&&i.id!=="nsName")return;e.preventDefault();i.blur()},true);
     // close button: shut right away, then tidy the history entry
     $("closeSign").onclick=function(e){e.preventDefault();hideSign();if(history.state&&history.state.sign){try{history.back()}catch(x){}}};
+  })();
+
+  // ---- v2: motion so changes are easy to follow ----
+  (function(){
+    var FROM=null,POS={},last=0;
+    // the instrument picked in the sheet flies into its new spot
+    document.addEventListener("submit",function(e){if(!e.target.closest||!e.target.closest("#nameSheet"))return;var s=document.querySelector("#nsInst .nsi.sel");FROM=s?s.getBoundingClientRect():null;if(FROM)setTimeout(function(){FROM=null},1500)},true);
+    // position of a spot inside its own card (ignores the whole list shifting, and transforms)
+    function rel(b){var x=0,y=0,e=b,card=b.closest(".slot");while(e&&e!==card){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x:x,y:y}}
+    function snap(){if(Date.now()-last<700)return;POS={};[].forEach.call(document.querySelectorAll("#slots .spot[data-fk]"),function(b){POS[b.dataset.fk]=rel(b)})}
+    function play(){
+      last=Date.now();
+      var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+      [].forEach.call(document.querySelectorAll("#slots .spot[data-fk]"),function(b){
+        var mine=b.classList.contains("mine"),p0=POS[b.dataset.fk];
+        if(!p0&&mine&&FROM){ // new spot: fly in from the sheet button
+          if(reduce){b.classList.add("justin");return}
+          var r1=b.getBoundingClientRect(),dx=FROM.left-r1.left,dy=FROM.top-r1.top,sx=FROM.width/Math.max(1,r1.width),sy=FROM.height/Math.max(1,r1.height);
+          b.style.zIndex="5";b.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"});
+          setTimeout(function(){b.style.zIndex=""},720);b.classList.add("justin");return}
+        if(!p0)return;
+        var p1=rel(b),ddx=p0.x-p1.x,ddy=p0.y-p1.y;
+        if(Math.abs(ddx)<1&&Math.abs(ddy)<1)return;
+        if(!reduce)b.animate([{transform:"translate("+ddx+"px,"+ddy+"px)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+        if(mine)b.classList.add("justin");
+      });
+    }
+    var _render16=render;render=function(){snap();_render16();play()};
+    // iOS: after the keyboard closes inside the sign-up sheet, taps can land below the finger until the page scroll is reset
+    document.addEventListener("focusout",function(){setTimeout(function(){if($("signup").hidden)return;if(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0)}},60)},true);
+    if(window.visualViewport)visualViewport.addEventListener("resize",function(){if(!$("signup").hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&window.scrollY)window.scrollTo(0,0)});
+    // an empty social row folds back only after the tap that left it has landed
+    var sr=$("socRows");
+    sr.addEventListener("focusout",function(e){var i=e.target;if(i.tagName!=="INPUT")return;var row=i.closest(".socrow");
+      function fold(){if(!row||!row.parentNode||row.contains(document.activeElement)||i.value.trim())return;row.remove();socBtn()}
+      var done=false,go1=function(){if(done)return;done=true;document.removeEventListener("click",go1,true);setTimeout(fold,0)};
+      document.addEventListener("click",go1,true);setTimeout(go1,900)},true);
+    // close/finish clears the keyboard padding
+    var _hide16=hideSign;hideSign=function(){$("signup").classList.remove("kbroom");_hide16()};
+    var _go16=go;go=function(n){$("signup").classList.remove("kbroom");_go16(n)};
   })();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
