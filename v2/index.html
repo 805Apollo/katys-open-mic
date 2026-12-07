@@ -1002,7 +1002,10 @@ header::before{top:-40px}
 .slot.v2card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start;padding:16px}
 .slot.v2card > .n{width:40px;height:40px;font-size:18px;margin-top:2px}
 .slot.v2card > .jampanel,.slot.v2card > .stray{grid-column:1 / -1}
-.slot.v2card .setup{display:flex;align-items:center;gap:10px;margin-top:8px}
+.slot.v2card .who{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px}
+.slot.v2card .who .needs.inl{display:inline-flex!important;flex-wrap:wrap;gap:6px}
+.slot.v2card .who .needs.inl span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent)}
+.slot.v2card .who .needs.inl svg{width:17px;height:17px}
 .slot.v2card .setup .setl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8ab95}
 .slot.v2card .setup .needs{display:flex!important;flex-wrap:wrap;gap:6px}
 .slot.v2card .setup .needs span{width:28px;height:28px;border-radius:8px}
@@ -1985,9 +1988,8 @@ header::before{top:-40px}
       if(nd)[].forEach.call(nd.querySelectorAll(".plus"),function(x){x.remove()}); // wanted players live in the panel below
       if(nd)[].forEach.call(nd.children,function(x){var t=String(x.title),c=COLORS[t]||(/vocal|mic/i.test(t)?COLORS.Vocal:COLORS[t.replace(/^Other.*/,"Other")]);if(c)x.style.setProperty("--ic",c)});
       if(p.members&&p.members.length)nd=null; // a band shows each member's gear instead
-      if(nd&&nd.children.length){var row=el("div","setup");row.appendChild(el("span","setl","Setup"));row.appendChild(nd);
-        var after=b.querySelector(".members")||b.querySelector(".handle")||b.querySelector(".who");
-        if(after&&after.nextSibling)b.insertBefore(row,after.nextSibling);else b.appendChild(row)}}
+      // their gear sits right after their name: that's what they're playing
+      if(nd&&nd.children.length){var who=b.querySelector(".who");nd.classList.add("inl");if(who){var ch=who.querySelector(".chev");who.insertBefore(nd,ch||null)}else b.appendChild(nd)}}
     var cs=b.querySelector(".cardspots");
     if(cs){
       // the panel replaces the "Open to jam" pill and spans the whole card
