@@ -1104,6 +1104,17 @@ header::before{top:-40px}
 .nsi.sel,#slots .jampanel .spot.taken,#slots .jampanel .spot.mine{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 22%,transparent),color-mix(in srgb,var(--ic) 6%,transparent));border:1px solid color-mix(in srgb,var(--ic) 65%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 30%,transparent)}
 .nsi.sel .sico{color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,transparent);border-color:color-mix(in srgb,var(--ic) 38%,transparent)}
 #slots .jampanel .spot.mine{border-color:var(--ic)}
+
+/* ---- v2: sheet choices = spot buttons ---- */
+.nsinst{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.nsinst[hidden]{display:none!important}
+#slots .jampanel .spot,.nsi{min-height:56px;width:100%;padding:8px 12px 8px 10px;gap:12px}
+#slots .jampanel .spot .stx b,.nsi{font-size:17px}
+#slots .jampanel .spot .sico,.nsi .sico{width:34px;height:34px;border-radius:9px}
+#slots .jampanel .spot .sico svg,.nsi .sico svg{width:20px;height:20px}
+/* every choice carries its color; the picked one lights up */
+.nsi{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 18%,transparent),color-mix(in srgb,var(--ic) 5%,transparent));border:1px solid color-mix(in srgb,var(--ic) 45%,transparent);box-shadow:none;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.nsi.sel{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 34%,transparent),color-mix(in srgb,var(--ic) 12%,transparent));border:2px solid var(--ic);box-shadow:0 0 22px color-mix(in srgb,var(--ic) 50%,transparent)}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
