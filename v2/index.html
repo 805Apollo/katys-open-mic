@@ -988,6 +988,15 @@ header::before{top:-40px}
 /* v2: the progress bars already show the step */
 #signup .stepnum{display:none!important}
 #signup [data-step="4"] #dGear{margin-top:22px}
+
+/* v2: spots on the card */
+.cardspots{display:grid;gap:10px;margin-top:10px}
+.cardspots .csrow{display:grid;gap:6px}
+.cardspots .cslab{font-size:15px;font-weight:800;color:#e9dcc4;letter-spacing:.01em}
+.cardspots .spots{margin:0}
+.cardspots .spot.open{box-shadow:0 0 0 1.5px rgba(242,177,52,.7),0 0 18px rgba(242,177,52,.35);animation:spotglow 2.4s ease-in-out infinite}
+@keyframes spotglow{0%,100%{box-shadow:0 0 0 1.5px rgba(242,177,52,.55),0 0 10px rgba(242,177,52,.2)}50%{box-shadow:0 0 0 1.5px rgba(242,177,52,.95),0 0 24px rgba(242,177,52,.5)}}
+@media (prefers-reduced-motion:reduce){.cardspots .spot.open{animation:none}}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1915,6 +1924,31 @@ header::before{top:-40px}
     $("bandX").addEventListener("click",function(){setTimeout(nextLabel,0)});
     $("bandDup").addEventListener("click",function(){setTimeout(nextLabel,0)});
   })();
+
+  // ---- v2: player spots on the card itself ----
+  var _slot11=slotEl;slotEl=function(p,num){
+    var s=_slot11(p,num);if(p.status==="done")return s;
+    var groups=spotGroups(p);if(!groups.length)return s;
+    var b=s.querySelector(".body");
+    // the buttons replace the "wants bass" text and the copies inside the expanding tray
+    [].forEach.call(s.querySelectorAll(".gearrow .wants"),function(x){x.remove()});
+    [].forEach.call(b.querySelectorAll(":scope > .songs"),function(x){x.remove()});
+    var tray=s.querySelector(".stray");
+    if(tray){
+      [].forEach.call(tray.querySelectorAll(".spots"),function(x){x.remove()});
+      [].forEach.call(tray.querySelectorAll(".srow"),function(r){var t=r.querySelector(".stitle");if(t&&(t.textContent==="Their set"||t.textContent==="Every song")&&!r.querySelector(".sby"))r.remove()});
+      if(!tray.querySelector(".srow")){tray.remove();var ch=s.querySelector(".chev");if(ch)ch.remove();s.classList.remove("tappable","open");s.removeAttribute("role");s.removeAttribute("tabindex");s.removeAttribute("aria-expanded");s.onclick=null;s.onkeydown=null}
+    }
+    var box=el("div","cardspots");
+    groups.forEach(function(g){
+      var song=(p.songs||[]).filter(function(x){return String(x.n)===g.sk})[0];
+      var t=g.sk==="all"?"Every song":song?(song.title?"“"+song.title+"”":"Song "+song.n):p.song?"“"+p.song+"”":"Their set";
+      var r=el("div","csrow");r.appendChild(el("div","cslab",t));r.appendChild(spotsEl(p,g));box.appendChild(r);
+    });
+    var anchor=s.querySelector(".body .gearrow");
+    if(anchor&&anchor.nextSibling)b.insertBefore(box,anchor.nextSibling);else b.appendChild(box);
+    return s;
+  };
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
