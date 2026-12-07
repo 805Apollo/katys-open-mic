@@ -980,6 +980,10 @@ header::before{top:-40px}
 
 /* v2: "What can you play tonight?" removed; hide old answers */
 .canplay{display:none!important}
+
+/* v2: room to scroll a field above the keyboard */
+#signup.kbroom{padding-bottom:calc(60vh + env(safe-area-inset-bottom))}
+.namesheet{transition:opacity .2s ease,padding-bottom .15s ease}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1839,6 +1843,38 @@ header::before{top:-40px}
     if(p.status!=="done"&&myBands()[pkey(p)]){var a=el("button","addmem","+ Sign up a band member");a.type="button";a.onclick=function(e){e.stopPropagation();addMember(p)};b.insertBefore(a,ms.nextSibling)}
     return s;
   };
+
+  // ---- keep the focused field above the on-screen keyboard ----
+  (function(){
+    var sg=$("signup"),vv=window.visualViewport,cur=null,TYPING=/^(INPUT|TEXTAREA|SELECT)$/;
+    function typing(el){return el&&TYPING.test(el.tagName)&&el.type!=="checkbox"&&el.type!=="radio"&&el.type!=="button"}
+    // the part of the page the keyboard leaves visible, in page (layout) coordinates
+    function visible(){if(vv)return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height};return {top:0,bottom:window.innerHeight}}
+    function kbHeight(){if(!vv)return 0;var full=document.documentElement.clientHeight||window.innerHeight;return Math.max(0,full-vv.height-vv.offsetTop)}
+    function reveal(el){
+      if(!el||document.activeElement!==el)return;
+      var v=visible(),headPad=sg.contains(el)?96:24,top=v.top+headPad,bottom=v.bottom-20,r=el.getBoundingClientRect();
+      if(r.top>=top&&r.bottom<=bottom)return;
+      var want=top+Math.max(0,(bottom-top-r.height)*.3),dy=r.top-want;
+      if(sg.contains(el)){sg.scrollTop+=dy}else{try{el.scrollIntoView({block:"center"})}catch(x){}}
+    }
+    function settle(el){[0,80,250,500,800].forEach(function(d){setTimeout(function(){reveal(el)},d)})}
+    document.addEventListener("focusin",function(e){
+      var t=e.target;if(!typing(t))return;cur=t;
+      if(sg.contains(t))sg.classList.add("kbroom");
+      settle(t);
+    });
+    document.addEventListener("focusout",function(){
+      setTimeout(function(){var a=document.activeElement;if(typing(a))return;cur=null;sg.classList.remove("kbroom");var sh=$("nameSheet");if(sh)sh.style.paddingBottom=""},120);
+    });
+    if(vv){
+      var onVV=function(){
+        var sh=$("nameSheet");if(sh)sh.style.paddingBottom=sh.classList.contains("on")?kbHeight()+"px":"";
+        if(cur)reveal(cur);
+      };
+      vv.addEventListener("resize",onVV);vv.addEventListener("scroll",onVV);
+    }
+  })();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
