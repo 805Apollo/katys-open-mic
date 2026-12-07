@@ -1718,7 +1718,7 @@ header::before{top:-40px}
 
   // ---- bands: one lineup spot per band; each member signs up from their own phone ----
   var BANDKEY="openmic-bands";
-  var GEARCOVER={"Acoustic guitar":"Acoustic guitar","2nd acoustic guitar":"Acoustic guitar","Electric guitar":"Electric guitar","Bass":"Bass","Keys":"Keys","Drums":"Drums"};
+  var GEARCOVER={"Bass":"Bass","Keys":"Keys","Drums":"Drums"}; // guitars stay open: a band can still use a second guitarist
   function myBands(){try{return JSON.parse(localStorage.getItem(BANDKEY)||"{}")||{}}catch(e){return {}}}
   function markBand(p){var m=myBands();m[pkey(p)]=1;try{localStorage.setItem(BANDKEY,JSON.stringify(m))}catch(e){}}
   function bandGear(p){var g=[];(p.members||[]).forEach(function(m){(m.gear||[]).forEach(function(x){if(g.indexOf(x)<0)g.push(x)})});return g}
