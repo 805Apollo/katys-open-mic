@@ -1977,6 +1977,8 @@ header::before{top:-40px}
   // ---- v2: card layout ----
   var _slot12=slotEl;slotEl=function(p,num){
     var s=_slot12(p,num);s.classList.add("v2card");
+    // socials only on the TVs: easier to read off the big screen while typing into Instagram
+    [].forEach.call(s.querySelectorAll(".socials"),function(x){x.remove()});
     var b=s.querySelector(".body"),kit=s.querySelector(":scope > .kit");
     // what they bring sits under the name, labelled, instead of floating on the right
     if(kit){var nd=kit.querySelector(".needs");kit.remove();
