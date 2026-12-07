@@ -1156,8 +1156,24 @@ body:not(.tvmode) .tvexit{display:none!important}
 #slots .jampanel .csorig{line-height:16px;vertical-align:middle}
 
 /* v2: your spot glows briefly after it moves into place */
-#slots .spot.justin{animation:justin 1.4s ease-out 1}
+#slots .spot.justin{animation:justin 2.2s ease-out .35s 1 both}
 @keyframes justin{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ic,#f2b134) 70%,transparent),0 0 26px color-mix(in srgb,var(--ic,#f2b134) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent,0 0 14px color-mix(in srgb,var(--ic,#f2b134) 30%,transparent)}}
+
+/* ---- v2: join sheet layout pass ---- */
+.nscard{padding:26px 20px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.nscard > b{display:block;font-size:22px;line-height:1.25;text-wrap:balance;max-width:300px;margin:0 auto}
+.nscard input#nsName{width:min(100%,260px);margin:18px auto 0;text-align:center}
+/* instrument buttons: the exact size of the spots on the lineup */
+#slots .jampanel .spots{grid-template-columns:repeat(2,minmax(0,128px))!important;gap:10px}
+.nsinst{grid-template-columns:repeat(2,128px)!important;justify-content:center!important;gap:10px!important;margin:20px auto 0!important}
+#slots .jampanel .spot,.nsi{width:100%!important;max-width:128px;min-height:60px!important;padding:8px 10px 8px 8px!important;gap:10px!important;text-align:left}
+#slots .jampanel .spot .stx b,.nsi{font-size:16px!important;line-height:1.15}
+/* actions centered under everything, equal width */
+.nsacts{justify-content:center!important;gap:10px;margin-top:22px}
+.nsacts button{flex:none;width:128px;min-width:0;padding:13px 0}
+
+#slots .jampanel,#slots .jampanel.kara{padding-left:10px;padding-right:10px}
+#slots .jampanel .csrow:has(.csnum) .spots{margin-left:32px}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -2250,12 +2266,12 @@ body:not(.tvmode) .tvexit{display:none!important}
         if(!p0&&mine&&FROM){ // new spot: fly in from the sheet button
           if(reduce){b.classList.add("justin");return}
           var r1=b.getBoundingClientRect(),dx=FROM.left-r1.left,dy=FROM.top-r1.top,sx=FROM.width/Math.max(1,r1.width),sy=FROM.height/Math.max(1,r1.height);
-          b.style.zIndex="5";b.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"});
-          setTimeout(function(){b.style.zIndex=""},720);b.classList.add("justin");return}
+          b.style.zIndex="5";b.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:1150,easing:"cubic-bezier(.25,.8,.25,1)"});
+          setTimeout(function(){b.style.zIndex=""},1200);b.classList.add("justin");return}
         if(!p0)return;
         var p1=rel(b),ddx=p0.x-p1.x,ddy=p0.y-p1.y;
         if(Math.abs(ddx)<1&&Math.abs(ddy)<1)return;
-        if(!reduce)b.animate([{transform:"translate("+ddx+"px,"+ddy+"px)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+        if(!reduce)b.animate([{transform:"translate("+ddx+"px,"+ddy+"px)"},{transform:"none"}],{duration:950,easing:"cubic-bezier(.25,.8,.25,1)"});
         if(mine)b.classList.add("justin");
       });
     }
