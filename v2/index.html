@@ -2072,7 +2072,7 @@ header::before{top:-40px}
   function tidySpots(w,p,g){
     var open=[],mine=[],taken=[];
     [].forEach.call(w.querySelectorAll(".spot"),function(b){var sm=b.querySelector(".stx small");
-      if(b.classList.contains("open")){if(sm)sm.remove();var lb=(b.querySelector(".stx b")||{}).textContent||"";b.style.setProperty("--ic",COLORS[lb]||COLORS.Other);open.push(b)}
+      if(b.classList.contains("open")){if(sm)sm.remove();b.style.setProperty("--ic","#f2b134");open.push(b) /* amber = waiting to be filled; instrument color = filled */}
       else if(b.classList.contains("mine")){if(sm)sm.textContent="Tap to undo";mine.push(b)}
       else{if(sm)sm.remove();b.classList.add("dim");taken.push(b)}});
     if(p&&g&&p.cat==="vocal"&&p.status!=="done"){
