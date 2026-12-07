@@ -1065,6 +1065,23 @@ header::before{top:-40px}
 #slots .slot.v2card .who{min-height:40px}
 #slots .slot.v2card.stage{border-color:var(--accent);box-shadow:inset 0 0 22px rgba(242,177,52,.3),0 0 0 1px var(--accent),0 0 22px rgba(242,177,52,.28)}
 #slots .slot.v2card.stage > .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---- v2: song list ---- */
+#slots .jampanel,#slots .jampanel.kara{padding:12px 12px 4px}
+#slots .jampanel .csrow{display:grid;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+#slots .jampanel .csrow:first-child{border-top:0;padding-top:2px}
+#slots .jampanel .cshead{display:flex;align-items:flex-start;gap:10px}
+#slots .jampanel .csnum{flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--accent);border:1.5px solid rgba(242,177,52,.6);margin-top:2px}
+#slots .jampanel.kara .csnum{color:#ff9bd2;border-color:rgba(255,155,210,.6)}
+#slots .jampanel .cstxt{display:grid;gap:2px;min-width:0}
+#slots .jampanel .cslab{font-size:17px;font-weight:800;line-height:1.3}
+#slots .jampanel .csorig{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;color:#8fe3a0;border:1px solid rgba(143,227,160,.45)}
+#slots .jampanel .csmeta{font-size:14px;color:#b8ab95}
+#slots .jampanel .csrow:has(.csnum) .spots{margin-left:34px}
+#slots .jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+#slots .jampanel .spot{min-height:48px;padding:6px 10px 6px 6px}
+#slots .jampanel .spot .stx b{font-size:16px}
+#slots .jampanel .spot.dim{opacity:.5;box-shadow:none;animation:none}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -1997,37 +2014,44 @@ header::before{top:-40px}
     $("bandDup").addEventListener("click",function(){setTimeout(nextLabel,0)});
   })();
 
-  // ---- v2: player spots on the card itself ----
+  // ---- v2: the set, once, on the card ----
+  function tidySpots(w){
+    var open=[],mine=[],taken=[];
+    [].forEach.call(w.querySelectorAll(".spot"),function(b){var sm=b.querySelector(".stx small");
+      if(b.classList.contains("open")){if(sm)sm.remove();open.push(b)}
+      else if(b.classList.contains("mine")){if(sm)sm.textContent="Tap to undo";mine.push(b)}
+      else{if(sm)sm.remove();b.classList.add("dim");taken.push(b)}});
+    open.concat(mine,taken).forEach(function(b){w.appendChild(b)});
+    return w;
+  }
   var _slot11=slotEl;slotEl=function(p,num){
-    var s=_slot11(p,num);if(p.status==="done")return s;
-    var groups=spotGroups(p);if(!groups.length)return s;
-    var b=s.querySelector(".body");
-    // the buttons replace the "wants bass" text and the copies inside the expanding tray
+    var s=_slot11(p,num),b=s.querySelector(".body");
     [].forEach.call(s.querySelectorAll(".gearrow .wants"),function(x){x.remove()});
     [].forEach.call(b.querySelectorAll(":scope > .songs"),function(x){x.remove()});
-    var tray=s.querySelector(".stray");
-    if(tray){
-      [].forEach.call(tray.querySelectorAll(".spots"),function(x){x.remove()});
-      [].forEach.call(tray.querySelectorAll(".srow"),function(r){var t=r.querySelector(".stitle");if(t&&!r.querySelector(".sby")&&!r.querySelector(".octag"))r.remove()});
-      if(!tray.querySelector(".srow")){tray.remove();var ch=s.querySelector(".chev");if(ch)ch.remove();s.classList.remove("tappable","open");s.removeAttribute("role");s.removeAttribute("tabindex");s.removeAttribute("aria-expanded");s.onclick=null;s.onkeydown=null}
-    }
+    // the songs used to be listed twice: here and in a dropdown. Keep one list, on the card.
+    var tray=s.querySelector(".stray");if(tray)tray.remove();var ch=s.querySelector(".chev");if(ch)ch.remove();
+    s.classList.remove("tappable","open");s.removeAttribute("role");s.removeAttribute("tabindex");s.removeAttribute("aria-expanded");s.onclick=null;s.onkeydown=null;
+    var groups=p.status==="done"?[]:spotGroups(p),gmap={};groups.forEach(function(g){gmap[g.sk]=g});
+    var songs=(p.songs||[]).slice().sort(function(a,b){return a.n-b.n}),rows=[];
+    if(gmap.all)rows.push({label:"Every song",g:gmap.all});
+    if(p.song)rows.push({title:p.song,artist:p.artist,g:!songs.length?gmap["1"]:null});
+    songs.forEach(function(x){var g=gmap.all?null:gmap[String(x.n)];if(!x.title&&!g)return;rows.push({n:x.n,title:x.title,artist:x.artist,key:x.key,oc:x.oc,g:g})});
+    if(!songs.length&&!p.song&&gmap["1"])rows.push({label:"Their set",g:gmap["1"]});
+    if(!rows.length)return s;
     var box=el("div","cardspots");
-    groups.forEach(function(g){
-      var song=(p.songs||[]).filter(function(x){return String(x.n)===g.sk})[0];
-      var t=g.sk==="all"?"Every song":song?(song.title?"“"+song.title+"”":"Song "+song.n):p.song?"“"+p.song+"”":"Their set";
-      var r=el("div","csrow"),hd=el("div","cshead");
-      // when in the set, who it's by, what key: what a player needs to get ready
-      var total=(p.songs||[]).reduce(function(m,x){return Math.max(m,x.n||0)},0),pos=g.sk==="all"?(total>1?"All "+total+" songs":"Their set"):song&&total?"Song "+song.n+" of "+total:"";
-      if(pos)hd.appendChild(el("span","cspos",pos));
-      hd.appendChild(el("div","cslab",t));
-      var by=song?song.artist:p.song?p.artist:"",oc=song&&song.oc?(song.oc==="orig"?"Original":"Cover"):"",ky=song&&song.key&&song.key!=="Unsure"?"Key of "+song.key:song&&song.key==="Unsure"?"Key: not sure yet":"";
-      var meta=[oc==="Original"?"Original by "+billing(p):by?"by "+by:"",ky].filter(Boolean);
-      if(oc==="Cover"&&!by)meta.unshift("Cover");
-      if(meta.length)hd.appendChild(el("div","csmeta",meta.join(" · ")));
-      r.appendChild(hd);r.appendChild(spotsEl(p,g));box.appendChild(r);
+    rows.forEach(function(r){
+      var row=el("div","csrow"+(r.g?" wants":"")),hd=el("div","cshead");
+      if(r.n)hd.appendChild(el("span","csnum",String(r.n)));
+      var tx=el("div","cstxt"),tl=el("div","cslab",r.label||(r.title?"“"+r.title+"”":"Song "+r.n));
+      if(r.oc==="orig")tl.appendChild(el("span","csorig","Original"));
+      tx.appendChild(tl);
+      var meta=[r.oc!=="orig"&&r.artist?r.artist:"",r.key&&r.key!=="Unsure"?"Key "+r.key:""].filter(Boolean);
+      if(meta.length)tx.appendChild(el("div","csmeta",meta.join(" · ")));
+      hd.appendChild(tx);row.appendChild(hd);
+      if(r.g)row.appendChild(tidySpots(spotsEl(p,r.g)));
+      box.appendChild(row);
     });
-    var anchor=s.querySelector(".body .gearrow");
-    if(anchor&&anchor.nextSibling)b.insertBefore(box,anchor.nextSibling);else b.appendChild(box);
+    b.appendChild(box);
     return s;
   };
 
@@ -2049,12 +2073,7 @@ header::before{top:-40px}
       // the panel replaces the "Open to jam" pill and spans the whole card
       var gr=b.querySelector(".gearrow");if(gr)gr.remove();
       var panel=el("div","jampanel"+(p.cat==="vocal"?" kara":""));
-      var hd=el("div","jphead");hd.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-      hd.appendChild(el("span","",p.cat==="vocal"?"Join the band":"Players wanted"));
-      hd.appendChild(el("small","",p.status==="done"?"":"Tap a spot to join"));
-      panel.appendChild(hd);
       [].forEach.call(cs.querySelectorAll(".csrow"),function(r){panel.appendChild(r)});
-      if(!panel.querySelector(".spot.open")){var sm=hd.querySelector("small");if(sm)sm.textContent="All spots filled"}
       cs.remove();
       var tray=s.querySelector(":scope > .stray");
       if(tray)s.insertBefore(panel,tray);else s.appendChild(panel);
