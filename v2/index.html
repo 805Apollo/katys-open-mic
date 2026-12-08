@@ -1297,18 +1297,68 @@ body.tvmode #tv.v3{grid-template-columns:19vw minmax(0,1fr);grid-template-rows:m
 #tv.v3 .tvcard.now .tvside .needs span.ictile{width:3.4em!important;height:3.4em!important}
 #tv.v3 .tvcard.now .tvside .needs span.ictile svg{width:2em;height:2em}
 #tv.v3 .tvcard.row .tvname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== v2 lineup TV: quiet typographic layout ===== */
+body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;padding:0!important;gap:0!important;font-size:1vw;background:radial-gradient(80vw 60vw at 45% 30%,#24160f 0%,#120c0a 55%,#0b0809 100%)}
+#tv.l3 .l3old{display:none!important}
+#tv.l3 .l3bar{display:flex;flex-direction:column;align-items:center;text-align:center;padding:3.4vw 2vw 3vw;gap:2vw;background:linear-gradient(170deg,#f6c25a 0%,#f2b134 38%,#e48a2c 100%);color:#1c120a;box-shadow:inset -.25vw 0 0 rgba(255,236,190,.35),0 0 4vw rgba(242,140,40,.25)}
+#tv.l3 .l3brand{display:flex;flex-direction:column;align-items:center;gap:1vw}
+#tv.l3 .l3brand img{width:4.4vw;height:auto;filter:brightness(0) saturate(100%) opacity(.82)}
+#tv.l3 .l3brand b{font-size:2.3em;font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+#tv.l3 .l3how{display:grid;gap:.3em;margin-top:auto}
+#tv.l3 .l3how b{font-size:1.75em;font-weight:900}
+#tv.l3 .l3how span{font-size:1.2em;font-weight:600;opacity:.75}
+#tv.l3 .l3qr{width:12.5vw;height:12.5vw;border-radius:1vw;padding:.6vw;background:#fff8ea;box-shadow:0 .5vw 1.6vw rgba(80,35,0,.35);margin-bottom:auto}
+#tv.l3 .l3main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:3.4vw 3.6vw 3vw;min-height:0}
+#tv.l3 .l3mid{display:flex;flex-direction:column;gap:2.4vw;min-height:0}
+#tv.l3 .l3tag{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;font-size:1em;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ff6a5c}
+#tv.l3 .l3tag::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor;box-shadow:0 0 .8em currentColor}
+#tv.l3 .l3tag.next{color:#f2b134}
+#tv.l3 .l3tag.next::before{box-shadow:none}
+#tv.l3 .l3now{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.4vw;padding:2.6vw 2.8vw;border-radius:1.6vw;background:linear-gradient(160deg,rgba(255,110,80,.08),rgba(255,255,255,.015) 60%);border:1px solid rgba(255,120,95,.28);box-shadow:0 0 3vw rgba(255,80,60,.07);position:relative}
+#tv.l3 .l3now>.l3tag{position:absolute;top:2.4vw;left:2.8vw}
+#tv.l3 .l3namerow{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em}
+#tv.l3 .l3now .l3name{font-size:3.6em;font-weight:900;line-height:1.05;letter-spacing:-.01em;color:#fbf3e6}
+#tv.l3 .l3fr{font-family:"Yellowtail","Brush Script MT",cursive;font-size:2.2em;color:#f2b134;margin-top:-.5em;line-height:1}
+#tv.l3 .l3own{display:inline-flex;gap:.45em}
+#tv.l3 .l3ic{--c:#f3ece0;display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:.55em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);position:relative;flex:none}
+#tv.l3 .l3ic svg{width:1.3em;height:1.3em}
+#tv.l3 .l3ic.open{border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+#tv.l3 .l3ic.open::after{content:"+";position:absolute;top:-.45em;right:-.45em;width:1em;height:1em;border-radius:50%;background:#f2b134;color:#1c120a;font-size:.8em;font-weight:900;display:grid;place-items:center;line-height:1}
+#tv.l3 .l3pl{display:flex;flex-wrap:wrap;gap:.7em 1.6em;align-items:center}
+#tv.l3 .l3p{display:inline-flex;align-items:center;gap:.55em}
+#tv.l3 .l3p b{font-size:1.3em;font-weight:700;color:#efe5d6}
+#tv.l3 .l3p.open b{color:#f2b134}
+#tv.l3 .l3soc{display:flex;gap:1.6em;font-size:1.05em;color:var(--muted);flex-wrap:wrap}
+#tv.l3 .l3soc a,#tv.l3 .l3soc span{color:inherit}
+#tv.l3 .l3soc svg{width:1.1em;height:1.1em;vertical-align:-.15em}
+#tv.l3 .l3now .tvempty{font-size:1.6em;color:var(--muted);text-align:center}
+#tv.l3 .l3now .tvempty.cd b{font-size:3em}
+#tv.l3 .l3now .tvempty.cd small{font-size:.6em}
+#tv.l3 .l3up{flex:none;display:flex;flex-direction:column;gap:1vw;padding:0 2.8vw}
+#tv.l3 .l3up .l3name{font-size:2.2em;font-weight:800;color:#f6efe4}
+#tv.l3 .l3up .l3p b{font-size:1.1em}
+#tv.l3 .l3list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-top:.4vw}
+#tv.l3 .l3row{display:flex;align-items:center;gap:1.1em;padding:1.05vw .2vw;border-bottom:1px solid rgba(255,240,220,.08)}
+#tv.l3 .l3row:first-child{border-top:1px solid rgba(255,240,220,.08)}
+#tv.l3 .l3num{width:1.6em;font-size:1.2em;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;flex:none}
+#tv.l3 .l3rname{font-size:1.55em;font-weight:800;color:#f2eadc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tv.l3 .l3row .l3ic{width:1.8em;height:1.8em}
+#tv.l3 .l3row .l3ic svg{width:1.1em;height:1.1em}
+#tv.l3 .l3row .l3pl{margin-left:auto;flex:none;gap:.6em}
+#tv.l3 .l3more{padding:1.2vw .2vw;font-size:1.15em;color:var(--muted);font-weight:600}
 </style>
-<section id="tv" class="v3" aria-live="polite">
-  <div class="tvside3">
-  <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
-    <div class="tvhow"><b>Scan to sign up</b><span>or join someone's song</span></div>
-    <img class="tvqr" src="img/qr.png" alt="QR code to sign up">
+<section id="tv" class="l3" aria-live="polite">
+  <aside class="l3bar">
+    <div class="l3brand"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><b>The Lineup</b></div>
+    <div class="l3how"><b>Scan to sign up</b><span>or join someone's song</span></div>
+    <img class="l3qr" src="img/qr.png" alt="QR code to sign up">
+  </aside>
+  <div class="l3main">
+    <div class="l3mid"><div class="l3now" id="tvNow"></div><div class="l3up" id="tv3Up"></div></div>
+    <ol class="l3list" id="tv3Q"></ol>
   </div>
-  <div class="tvmain">
-    <div class="tvcol mid"><div class="tvcard now" id="tvNow"></div><div class="tvfoot" id="tvFoot"></div><div class="tvup" id="tvUp"></div></div>
-    <div class="tvcol right"><div class="tvq" id="tvQ"></div></div>
-    <div class="tvlist"><div class="tvlisthead"><span>Tonight's list</span><small id="tvCount"></small></div><ol id="tvRows"></ol><div class="tvmore" id="tvMore"></div></div>
-  </div>
+  <div class="l3old" hidden><div class="tvcard now" id="tvNowOld"></div><div id="tvFoot"></div><div id="tvQ"></div><ol id="tvRows"></ol><small id="tvCount"></small><div id="tvMore"></div></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
 </section>
 <button type="button" class="tvexit" id="tvExit">Exit TV view</button>
@@ -1889,7 +1939,7 @@ body.tvmode #tv.v3{grid-template-columns:19vw minmax(0,1fr);grid-template-rows:m
     var w=waiting(),now=null,next=null;
     for(var i=0;i<w.length;i++){if(w[i].status==="stage"){now=w[i];break}}
     for(var j=0;j<w.length;j++){if(w[j]!==now){next=w[j];break}}
-    tvNowCard($("tvNow"),now);
+    tvNowCard($("tvNowOld")||$("tvNow"),now);
     var nb=$("tvNow").getBoundingClientRect(),tb=$("tv").getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
     var q=$("tvQ"),up=$("tvUp")||q,rest=w.filter(function(p){return p!==now});q.textContent="";if(up!==q)up.textContent="";
     if(!rest.length){var e=el("div","tvcard next row");up.appendChild(e);tvCard(e,null,"next")}
@@ -2444,6 +2494,37 @@ body.tvmode #tv.v3{grid-template-columns:19vw minmax(0,1fr);grid-template-rows:m
         var st=r.querySelector(".top > .meta");if(st&&/^(Texted|Waiting|Done)$/.test(st.textContent))st.remove();
       })};
   })();
+  // ===== v2 lineup TV: quiet typographic layout (bar | on stage + up next | the rest) =====
+  function l3svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.join||"")+'</svg>'}
+  function l3ic(k,c,open){var s=el("span","l3ic"+(open?" open":""));s.style.setProperty("--c",open?"#f2b134":c);s.innerHTML=l3svg(k);return s}
+  function l3own(p){var d=el("span","l3own");needs(p).forEach(function(n){if(!n[2])d.appendChild(l3ic(n[0],COLORS[n[1]]||INSTCOLOR[n[1]]||({mic:"#ff7ac6",track:"#f2b134",karaoke:"#f2b134",livekaraoke:"#ff7ac6"})[n[0]]||"#f3ece0"))});return d}
+  function l3players(p,withNames){var d=el("div","l3pl");tvTiles(p).forEach(function(t){var k=INSTICON[t.inst]||"join",c=COLORS[t.inst]||INSTCOLOR[t.inst]||COLORS.Other;
+      if(!withNames){if(!t.who)d.appendChild(l3ic(k,c,true));return}
+      var x=el("span","l3p"+(t.who?"":" open"));x.appendChild(l3ic(k,c,!t.who));x.appendChild(el("b","",t.who||(t.inst==="Any"?"Join in":t.inst)));d.appendChild(x)});return d}
+  function l3act(box,p,big){
+    var nm=billing(p),fr=big&&/^(.+?)\s*(?:&|\+|and)\s*(?:friends|frens)\.?$/i.exec(nm),joined=tvTiles(p).some(function(t){return t.who});if(fr)nm=fr[1];
+    var h=el("div","l3namerow");var n=el("div","l3name",nm);h.appendChild(n);h.appendChild(l3own(p));box.appendChild(h);
+    if(big&&(fr||joined))box.appendChild(el("div","l3fr","& Friends"));
+    var pl=l3players(p,true);if(pl.children.length)box.appendChild(pl);
+  }
+  function renderTV3(){
+    var tv=$("tv");if(!tv||!tv.classList.contains("l3")||!document.body.classList.contains("tvmode"))return;
+    var w=waiting(),now=null;for(var i=0;i<w.length;i++)if(w[i].status==="stage"){now=w[i];break}
+    var rest=w.filter(function(p){return p!==now});
+    var box=$("tvNow");box.textContent="";box.classList.toggle("empty",!now);
+    box.appendChild(el("span","l3tag","On stage"));
+    if(!now)box.appendChild(el("div","tvempty","Starting soon"));
+    else{l3act(box,now,true);var so=socialEl(now,"l3soc");if(so)box.appendChild(so)}
+    var up=$("tv3Up");up.textContent="";up.hidden=!rest.length;
+    if(rest.length){up.appendChild(el("span","l3tag next","Up next"));l3act(up,rest[0],false)}
+    var q=$("tv3Q");q.textContent="";
+    rest.slice(1).forEach(function(p,i){var li=el("li","l3row");li.appendChild(el("span","l3num",String(i+3)));li.appendChild(el("span","l3rname",billing(p)));li.appendChild(l3own(p));var o=l3players(p,false);if(o.children.length)li.appendChild(o);q.appendChild(li)});
+    var more=0;while(q.children.length&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.lastChild);more++}
+    if(more){if(q.lastChild){q.removeChild(q.lastChild);more++}q.appendChild(el("li","l3more","+ "+more+" more"))}
+    var nb=box.getBoundingClientRect(),tb=tv.getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
+    if(typeof cdTick==="function")try{cdTick()}catch(e){}
+  }
+  var _rtv3=renderTV;renderTV=function(){var r=_rtv3.apply(this,arguments);renderTV3();return r};
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
