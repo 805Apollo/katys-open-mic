@@ -1237,6 +1237,25 @@ body:not(.tvmode) .tvexit{display:none!important}
 #host .hrow .top > .onair{display:none}
 /* done screen: one centered button */
 #signup.isdone .nav{justify-content:center}
+
+/* ---- v2: on-stage TV card: calmer glow, boxed tiles, more room ---- */
+#tv .tvcard.now{padding:3.4em 4vw 2.6em;gap:1.8em;margin-top:2em}
+#tv .tvcard.now .tvhero{gap:2.6em}
+/* the act's own instruments: tiles, gentle glow */
+#tv .tvcard.now .tvside .needs span.ictile{width:5.2em!important;height:5.2em!important;border-radius:1.2em!important;filter:none!important;box-shadow:0 0 .8vw color-mix(in srgb,var(--ic) 22%,transparent)!important}
+#tv .tvcard.now .tvside .needs span.ictile svg{width:3em;height:3em}
+#tv .needs span.ictile{box-shadow:0 0 .5vw color-mix(in srgb,var(--ic) 18%,transparent)!important}
+/* players and open spots: same boxed tile as the rows below, smaller than before */
+#tv .tvcard.now .tvwants{gap:1em;justify-content:center}
+#tv .tvtile{background:rgba(255,255,255,.03)!important;border:1px solid rgba(242,177,52,.55)!important;box-shadow:0 0 .6vw rgba(242,177,52,.15)!important;padding:.5em 1.1em .5em .55em!important;gap:.6em!important;border-radius:1em!important}
+#tv .tvtile.got{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 20%,transparent),color-mix(in srgb,var(--ic) 6%,transparent))!important;border-color:color-mix(in srgb,var(--ic) 60%,transparent)!important;box-shadow:0 0 .6vw color-mix(in srgb,var(--ic) 18%,transparent)!important}
+#tv .tvtile .sico{width:2.6em!important;height:2.6em!important;border-radius:.6em!important;filter:none!important;background:color-mix(in srgb,var(--ic,#f2b134) 16%,transparent)!important;color:var(--ic,#f2b134)!important}
+#tv .tvtile .sico svg{width:1.6em!important;height:1.6em!important}
+#tv .tvtile .stx b{font-size:1.6em!important;text-shadow:none!important}
+#tv .tvtile.open .stx b{color:var(--accent)!important}
+#tv .tvcard.now .tvtile .stx b{font-size:1.9em!important}
+#tv .tvcard.now .tvtile .sico{width:3em!important;height:3em!important}
+#tv .tvcard.now .tvtile .sico svg{width:1.8em!important;height:1.8em!important}
 </style>
 <section id="tv" aria-live="polite">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
@@ -2199,6 +2218,9 @@ body:not(.tvmode) .tvexit{display:none!important}
         var tx=el("span","stx");tx.appendChild(el("b","","Join in"));j.appendChild(tx);
         j.onclick=function(e){e.stopPropagation();karaJoin(p,g)};open=[j]}
     }
+    // a generic "Join in" covers every open instrument
+    var gen=open.filter(function(b){return /\|Any\|open$/.test(b.dataset.fk||"")||b.classList.contains("joinin")});
+    if(gen.length)open.forEach(function(b){if(gen.indexOf(b)<0)b.remove()}),open=gen;
     open.concat(mine,taken).forEach(function(b){w.appendChild(b)});
     return w;
   }
@@ -2358,6 +2380,7 @@ body:not(.tvmode) .tvexit{display:none!important}
     // instrument icons next to names on the TVs use the same color tiles as phones
     function tint(root){[].forEach.call(root.querySelectorAll(".needs span"),function(x){if(x.classList.contains("plus"))return;var t=String(x.title||x.getAttribute("aria-label")||""),c=COLORS[t]||(/vocal|mic/i.test(t)?COLORS.Vocal:/acoustic/i.test(t)?COLORS["Acoustic guitar"]:/electric|guitar/i.test(t)?COLORS["Electric guitar"]:COLORS[t.replace(/^Other.*/,"Other")]);if(c){x.style.setProperty("--ic",c);x.classList.add("ictile")}})}
     var _go17=go;go=function(n){_go17(n);$("signup").classList.toggle("isdone",n===5)};
+    var _tvt17=tvTiles;tvTiles=function(p){var t=_tvt17(p);return t.some(function(x){return !x.who&&x.inst==="Any"})?t.filter(function(x){return x.who||x.inst==="Any"}):t};
     var _tv17=renderTV;renderTV=function(){_tv17();var t=$("tv");if(t)tint(t)};
     // the TV redraws parts of itself on timers too: tint whatever appears
     var tvEl=$("tv"),busy=false;if(tvEl&&window.MutationObserver)new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){tint(tvEl);busy=false})}).observe(tvEl,{childList:true,subtree:true});
