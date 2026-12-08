@@ -1389,6 +1389,26 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #tv.l3 .l3rl{fill:none;stroke:rgba(242,177,52,.55);stroke-width:2}
 #tv.l3 .l3rt{stroke:rgba(242,177,52,.45);stroke-width:2;stroke-dasharray:3 4}
 #tv.l3 .l3rn{fill:#f2b134;filter:drop-shadow(0 0 6px rgba(242,177,52,.7))}
+
+/* v2 phone list: condensed cards */
+.v2card.condable{cursor:pointer}
+.v2card.cond .jampanel{display:none}
+.v2card.condable{position:relative}
+.v2card.condable>.body>.who{padding-right:30px}
+.v2card .crow{display:flex;align-items:center;gap:8px;width:100%;flex-basis:100%;margin-top:6px}
+.v2card .crow .needs.inl{margin:0}
+.v2card .crow .cmini{margin-left:auto}
+.v2card.condable>.cchev{position:absolute;right:12px;top:50%;margin-top:-13px}
+.v2card.condable:not(.cond)>.cchev{top:25px;margin-top:0}
+.v2card .cmini{display:inline-flex;gap:8px}
+.v2card .cmic{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#f2b134;background:rgba(242,177,52,.1);border:1px dashed rgba(242,177,52,.6)}
+.v2card .cmic .sico{display:contents}
+.v2card .cmic svg{width:18px;height:18px}
+.v2card .cmic::after{content:"+";position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#f2b134;color:#1c120a;font-size:12px;font-weight:900;line-height:14px;text-align:center}
+.v2card:not(.cond) .cmini{display:none}
+.v2card .cchev{display:grid;place-items:center;width:26px;height:26px;color:var(--muted);transition:transform .3s ease}
+.v2card .cchev svg{width:20px;height:20px}
+.v2card:not(.cond) .cchev{transform:rotate(180deg)}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -2586,6 +2606,22 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     ys.forEach(function(y){mk("circle",{cx:x,cy:y,r:.35*vw,class:"l3rn"})});
   }
   var _rtv3=renderTV;renderTV=function(){var r=_rtv3.apply(this,arguments);renderTV3();return r};
+  // ===== v2 phone list: cards start condensed (name + icons + amber open spots); tap a card to see its songs =====
+  var CONDOPEN={};
+  var _slotC=slotEl;slotEl=function(p,num){
+    var c=_slotC.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card"))return c;
+    var jp=c.querySelector(".jampanel");if(!jp)return c;
+    var who=c.querySelector(".body .who"),id=p&&p.id;c.classList.add("condable");if(!CONDOPEN[id])c.classList.add("cond");
+    var mini=el("span","cmini"),seen={};
+    [].forEach.call(jp.querySelectorAll(".spot.open"),function(b){var k=(b.textContent||"").trim();if(seen[k])return;seen[k]=1;
+      if(mini.children.length>=4)return;var ic=b.querySelector(".sico");if(!ic)return;var t=el("span","cmic");t.appendChild(ic.cloneNode(true));mini.appendChild(t)});
+    var ch=el("span","cchev");ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    if(who){var row=el("div","crow"),nd=who.querySelector(".needs.inl");if(nd)row.appendChild(nd);if(mini.children.length)row.appendChild(mini);if(row.children.length)who.appendChild(row)}
+    c.appendChild(ch);
+    c.addEventListener("click",function(e){if(e.target.closest("button,a,input,select,textarea,.spot"))return;
+      CONDOPEN[id]=!CONDOPEN[id];c.classList.toggle("cond",!CONDOPEN[id])});
+    return c;
+  };
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
