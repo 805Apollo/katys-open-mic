@@ -1347,6 +1347,30 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #tv.l3 .l3row .l3ic svg{width:1.1em;height:1.1em}
 #tv.l3 .l3row .l3pl{margin-left:auto;flex:none;gap:.6em}
 #tv.l3 .l3more{padding:1.2vw .2vw;font-size:1.15em;color:var(--muted);font-weight:600}
+
+/* v2 TV: up next gets its own share of the column; karaoke players-needed cue */
+#tv.l3 .l3mid{gap:1.8vw}
+#tv.l3 .l3now{flex:1.75 1 0}
+#tv.l3 .l3up{flex:1 1 0;justify-content:center;padding:1.8vw 2.8vw;border-radius:1.6vw;background:linear-gradient(160deg,rgba(242,177,52,.06),rgba(255,255,255,.01) 60%);border:1px solid rgba(242,177,52,.18);gap:1.2vw;min-height:0}
+#tv.l3 .l3up .l3name{font-size:2.6em}
+#tv.l3 .l3up .l3p b{font-size:1.2em}
+#tv.l3 .l3how small{font-size:1em;font-weight:600;opacity:.7;line-height:1.35;margin-top:.5em;max-width:15em;justify-self:center}
+#tv.l3 .l3need{font-size:1.1em;font-weight:800;color:#f2b134;white-space:nowrap;letter-spacing:.02em}
+#tv.l3 .l3row .l3need{font-size:1em;margin-right:.2em}
+#tv.l3 .l3pl .l3need{align-self:center}
+
+#tv.l3 .l3row{flex-wrap:wrap;row-gap:.6vw}
+#tv.l3 .l3rname{flex:0 1 auto;max-width:100%}
+#tv.l3 .l3row .l3pl{flex-wrap:nowrap}
+#tv.l3 .l3grp{display:inline-flex;align-items:center;gap:.7em}
+#tv.l3 .l3grp .l3need{margin-right:.3em}
+
+#tv.l3 .l3right{display:flex;flex-direction:column;min-height:0;gap:1vw}
+#tv.l3 .l3right .l3list{flex:1}
+#tv.l3 .l3lhead{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.2em;padding:0 .2vw}
+#tv.l3 .l3lhead[hidden]{display:flex!important;visibility:hidden}
+#tv.l3 .l3lhead b{font-size:1.05em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f2b134}
+#tv.l3 .l3lhead span{font-size:1em;font-weight:600;color:var(--muted)}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -1356,7 +1380,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   </aside>
   <div class="l3main">
     <div class="l3mid"><div class="l3now" id="tvNow"></div><div class="l3up" id="tv3Up"></div></div>
-    <ol class="l3list" id="tv3Q"></ol>
+    <div class="l3right"><div class="l3lhead" id="tv3Head"><b>Players needed</b><span>Check the app for song details</span></div><ol class="l3list" id="tv3Q"></ol></div>
   </div>
   <div class="l3old" hidden><div class="tvcard now" id="tvNowOld"></div><div id="tvFoot"></div><div id="tvQ"></div><ol id="tvRows"></ol><small id="tvCount"></small><div id="tvMore"></div></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
@@ -2498,9 +2522,16 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   function l3svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.join||"")+'</svg>'}
   function l3ic(k,c,open){var s=el("span","l3ic"+(open?" open":""));s.style.setProperty("--c",open?"#f2b134":c);s.innerHTML=l3svg(k);return s}
   function l3own(p){var d=el("span","l3own");needs(p).forEach(function(n){if(!n[2])d.appendChild(l3ic(n[0],COLORS[n[1]]||INSTCOLOR[n[1]]||({mic:"#ff7ac6",track:"#f2b134",karaoke:"#f2b134",livekaraoke:"#ff7ac6"})[n[0]]||"#f3ece0"))});return d}
-  function l3players(p,withNames){var d=el("div","l3pl");tvTiles(p).forEach(function(t){var k=INSTICON[t.inst]||"join",c=COLORS[t.inst]||INSTCOLOR[t.inst]||COLORS.Other;
-      if(!withNames){if(!t.who)d.appendChild(l3ic(k,c,true));return}
-      var x=el("span","l3p"+(t.who?"":" open"));x.appendChild(l3ic(k,c,!t.who));x.appendChild(el("b","",t.who||(t.inst==="Any"?"Join in":t.inst)));d.appendChild(x)});return d}
+  function l3tiles(p){var t=tvTiles(p);if(p.cat!=="vocal")return {t:t,need:false};
+    var spec=p.want&&p.want.length&&p.want.indexOf("Any")<0,got=t.filter(function(x){return x.who});
+    function has(re){return got.some(function(x){return re.test(x.inst||"")})}
+    var g=has(/guitar/i),b=has(/^bass$/i),d=has(/^drums$/i);
+    if(!spec){t=got.slice();if(!g)t.push({inst:"Guitar"});if(!b)t.push({inst:"Bass"});if(!d)t.push({inst:"Drums"})}
+    return {t:t,need:!(g&&b&&d)&&t.some(function(x){return !x.who})}}
+  function l3players(p,withNames){var d=el("div","l3pl"),L=l3tiles(p),first=true,grp=null;L.t.forEach(function(t){
+      if(withNames&&L.need&&!t.who&&first){first=false;grp=el("span","l3grp");grp.appendChild(el("span","l3need","Players Needed!"));d.appendChild(grp)}var k=INSTICON[t.inst]||"join",c=COLORS[t.inst]||INSTCOLOR[t.inst]||COLORS.Other;
+      if(!withNames){if(!t.who)(grp||d).appendChild(l3ic(k,c,true));return}
+      if(!t.who&&L.need){grp.appendChild(l3ic(k,c,true));return}var x=el("span","l3p"+(t.who?"":" open"));x.appendChild(l3ic(k,c,!t.who));x.appendChild(el("b","",t.who||(t.inst==="Any"?"Join in":t.inst)));d.appendChild(x)});return d}
   function l3act(box,p,big){
     var nm=billing(p),fr=big&&/^(.+?)\s*(?:&|\+|and)\s*(?:friends|frens)\.?$/i.exec(nm),joined=tvTiles(p).some(function(t){return t.who});if(fr)nm=fr[1];
     var h=el("div","l3namerow");var n=el("div","l3name",nm);h.appendChild(n);h.appendChild(l3own(p));box.appendChild(h);
@@ -2519,6 +2550,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     if(rest.length){up.appendChild(el("span","l3tag next","Up next"));l3act(up,rest[0],false)}
     var q=$("tv3Q");q.textContent="";
     rest.slice(1).forEach(function(p,i){var li=el("li","l3row");li.appendChild(el("span","l3num",String(i+3)));li.appendChild(el("span","l3rname",billing(p)));li.appendChild(l3own(p));var o=l3players(p,false);if(o.children.length)li.appendChild(o);q.appendChild(li)});
+    $("tv3Head").hidden=!q.querySelector(".l3ic.open");
     var more=0;while(q.children.length&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.lastChild);more++}
     if(more){if(q.lastChild){q.removeChild(q.lastChild);more++}q.appendChild(el("li","l3more","+ "+more+" more"))}
     var nb=box.getBoundingClientRect(),tb=tv.getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
