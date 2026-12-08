@@ -1382,6 +1382,14 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #tv.l3 .l3tip b{font-size:1.05em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f2b134}
 #tv.l3 .l3tip span:not(.l3ic){font-size:1em;font-weight:600;color:#e6dccb}
 #tv.l3 .l3tip .l3ic{width:2.2em;height:2.2em}
+
+/* rail: tooltip -> each open-spot row */
+#tv.l3 .l3tip::after{display:none}
+#tv.l3 .l3right .l3list{padding-right:2.4vw}
+#tv.l3 .l3rail{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#tv.l3 .l3rl{stroke:rgba(242,177,52,.55);stroke-width:2}
+#tv.l3 .l3rt{stroke:rgba(242,177,52,.45);stroke-width:2;stroke-dasharray:3 4}
+#tv.l3 .l3rn{fill:#f2b134;filter:drop-shadow(0 0 6px rgba(242,177,52,.7))}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -1391,7 +1399,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   </aside>
   <div class="l3main">
     <div class="l3mid"><div class="l3now" id="tvNow"></div><div class="l3up" id="tv3Up"></div></div>
-    <div class="l3right"><ol class="l3list" id="tv3Q"></ol><div class="l3tip" id="tv3Head"><span class="l3ic open" style="--c:#f2b134"></span><div><b>Players needed</b><span>Check the app for song details</span></div></div></div>
+    <div class="l3right"><ol class="l3list" id="tv3Q"></ol><div class="l3tip" id="tv3Head"><span class="l3ic open" style="--c:#f2b134"></span><div><b>Players needed!</b><span>Check the app for song details</span></div></div><svg class="l3rail" id="tv3Rail" aria-hidden="true"></svg></div>
   </div>
   <div class="l3old" hidden><div class="tvcard now" id="tvNowOld"></div><div id="tvFoot"></div><div id="tvQ"></div><ol id="tvRows"></ol><small id="tvCount"></small><div id="tvMore"></div></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
@@ -2564,8 +2572,19 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     var th=$("tv3Head");th.hidden=!q.querySelector(".l3ic.open");var ti=th.querySelector(".l3ic");if(ti&&!ti.innerHTML)ti.innerHTML=l3svg("join");
     var more=0;while(q.children.length&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.lastChild);more++}
     if(more){if(q.lastChild){q.removeChild(q.lastChild);more++}q.appendChild(el("li","l3more","+ "+more+" more"))}
+    l3rail();
     var nb=box.getBoundingClientRect(),tb=tv.getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
     if(typeof cdTick==="function")try{cdTick()}catch(e){}
+  }
+  // A rail from the tooltip up the right edge, with a node beside each act that has open spots.
+  function l3rail(){var sv=$("tv3Rail"),th=$("tv3Head");if(!sv)return;sv.innerHTML="";if(th.hidden)return;
+    var R=sv.parentNode.getBoundingClientRect(),T=th.getBoundingClientRect(),x=R.width-T.height*0.0+0- (R.width-(T.right-R.left))- (window.innerWidth*0.009);
+    var ys=[],xs=[];[].forEach.call($("tv3Q").querySelectorAll(".l3row"),function(r){var o=r.querySelectorAll(".l3ic.open");if(!o.length)return;var b=o[o.length-1].getBoundingClientRect();ys.push(b.top+b.height/2-R.top);xs.push(b.right-R.left)});
+    if(!ys.length)return;var bot=T.top-R.top,NS="http://www.w3.org/2000/svg";sv.setAttribute("width",R.width);sv.setAttribute("height",R.height);
+    function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e}
+    mk("line",{x1:x,y1:ys[0],x2:x,y2:bot,class:"l3rl"});
+    ys.forEach(function(y,i){mk("line",{x1:xs[i]+4,y1:y,x2:x,y2:y,class:"l3rt"});mk("circle",{cx:x,cy:y,r:window.innerWidth*0.0035,class:"l3rn"})});
+    mk("circle",{cx:x,cy:bot,r:window.innerWidth*0.0035,class:"l3rn"});
   }
   var _rtv3=renderTV;renderTV=function(){var r=_rtv3.apply(this,arguments);renderTV3();return r};
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
