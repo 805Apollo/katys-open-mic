@@ -1256,14 +1256,59 @@ body:not(.tvmode) .tvexit{display:none!important}
 #tv .tvcard.now .tvtile .stx b{font-size:1.9em!important}
 #tv .tvcard.now .tvtile .sico{width:3em!important;height:3em!important}
 #tv .tvcard.now .tvtile .sico svg{width:1.8em!important;height:1.8em!important}
+
+/* ===== v2: lineup TV in columns: sidebar | headliner + up next | the rest ===== */
+body.tvmode #tv.v3{grid-template-columns:19vw minmax(0,1fr);grid-template-rows:minmax(0,1fr)!important;column-gap:2.6vw;padding:2.4vw 2.6vw}
+#tv.v3 .tvside3{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.2vw;padding-top:.6vw;min-height:0}
+#tv.v3 .tvtop{flex-direction:column;gap:1.2vw}
+#tv.v3 .tvtitle b{font-size:2.6em}
+#tv.v3 .tvhow{display:grid;gap:.4em;margin-top:auto}
+#tv.v3 .tvhow b{font-size:2.3em;font-weight:900;color:var(--ink)}
+#tv.v3 .tvhow span{font-size:1.6em;font-weight:600;color:var(--muted)}
+#tv.v3 .tvqr{width:15vw;height:15vw;border-radius:1.4vw;padding:.7vw;background:#fff8ea;box-shadow:0 0 0 .3vw rgba(242,177,52,.85),0 0 2.4vw rgba(242,177,52,.35);margin-bottom:auto}
+#tv.v3 .tvmain{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:2.2vw;min-height:0}
+#tv.v3 .tvcol{display:flex;flex-direction:column;gap:1.4vw;min-height:0;min-width:0}
+#tv.v3 .tvcol.mid #tvNow{flex:1 1 auto;margin-top:2.2vw;min-height:0}
+#tv.v3 .tvcol.mid .tvfoot{flex:none;font-size:1.5em;flex-wrap:wrap;white-space:normal}
+#tv.v3 .tvup{flex:none}
+#tv.v3 .tvcol.right{padding-top:2.2vw}
+#tv.v3 .tvcol.right .tvq{flex:1;opacity:1;gap:1vw}
+#tv.v3 .tvqempty{font-size:1.6em;color:var(--muted);text-align:center;padding:2vw}
+#tv.v3 .tvcard.now .tvname{font-size:5.6em}
+#tv.v3 .tvcard.now .tvwants{flex-wrap:wrap;justify-content:center;row-gap:1em}
+
+/* v2 TV columns: rows wrap their players under the name in the narrower columns */
+#tv.v3 .tvcard.row{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:1.3vw;row-gap:.7vw;padding:.8vw 1.6vw!important}
+#tv.v3 .tvcard.row .tvname{flex:0 1 auto;min-width:0}
+#tv.v3 .tvcard.row .tvwants{flex:1 0 100%;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;gap:.7vw;padding-left:4.2vw}
+#tv.v3 .tvup .tvcard.row .tvwants{padding-left:0}
+/* headliner fits its column */
+#tv.v3 .tvcard.now .tvname{font-size:4.6em!important;white-space:nowrap}
+#tv.v3 .tvcard.now .tvhero{gap:1.6em;grid-template-columns:auto minmax(0,auto) auto;justify-content:center}
+#tv.v3 .tvcard.now .tvside .needs span.ictile{width:4.2em!important;height:4.2em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile svg{width:2.5em;height:2.5em}
+#tv.v3 .tvcard.now .tvlabel{font-size:1.9em}
+
+/* headliner: name on its own line, their instruments in a row beneath */
+#tv.v3 .tvcard.now .tvhero{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.2em 1em}
+#tv.v3 .tvcard.now .tvnamebox{flex:1 0 100%;order:0;text-align:center}
+#tv.v3 .tvcard.now .tvside{order:1;justify-self:auto}
+#tv.v3 .tvcard.now .tvside .needs{gap:1em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile{width:3.4em!important;height:3.4em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile svg{width:2em;height:2em}
+#tv.v3 .tvcard.row .tvname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
-<section id="tv" aria-live="polite">
+<section id="tv" class="v3" aria-live="polite">
+  <div class="tvside3">
   <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
+    <div class="tvhow"><b>Scan to sign up</b><span>or join someone's song</span></div>
+    <img class="tvqr" src="img/qr.png" alt="QR code to sign up">
+  </div>
   <div class="tvmain">
-    <div class="tvleft"><div class="tvcard now" id="tvNow"></div><div class="tvq" id="tvQ"></div></div>
+    <div class="tvcol mid"><div class="tvcard now" id="tvNow"></div><div class="tvfoot" id="tvFoot"></div><div class="tvup" id="tvUp"></div></div>
+    <div class="tvcol right"><div class="tvq" id="tvQ"></div></div>
     <div class="tvlist"><div class="tvlisthead"><span>Tonight's list</span><small id="tvCount"></small></div><ol id="tvRows"></ol><div class="tvmore" id="tvMore"></div></div>
   </div>
-  <div class="tvfoot" id="tvFoot"></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
 </section>
 <button type="button" class="tvexit" id="tvExit">Exit TV view</button>
@@ -1846,11 +1891,12 @@ body:not(.tvmode) .tvexit{display:none!important}
     for(var j=0;j<w.length;j++){if(w[j]!==now){next=w[j];break}}
     tvNowCard($("tvNow"),now);
     var nb=$("tvNow").getBoundingClientRect(),tb=$("tv").getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
-    var q=$("tvQ"),rest=w.filter(function(p){return p!==now});q.textContent="";
-    if(!rest.length){var e=el("div","tvcard next row");q.appendChild(e);tvCard(e,null,"next")}
-    rest.slice(0,14).forEach(function(p,i){var c=el("div","tvcard next row"+(i?" later":""));q.appendChild(c);tvCard(c,p,"next",i?String(i+2):"Up next")});
+    var q=$("tvQ"),up=$("tvUp")||q,rest=w.filter(function(p){return p!==now});q.textContent="";if(up!==q)up.textContent="";
+    if(!rest.length){var e=el("div","tvcard next row");up.appendChild(e);tvCard(e,null,"next")}
+    rest.slice(0,16).forEach(function(p,i){var c=el("div","tvcard next row"+(i?" later":""));(i?q:up).appendChild(c);tvCard(c,p,"next",i?String(i+2):"Up next")});
     while(q.children.length>1&&q.scrollHeight>q.clientHeight+1)q.removeChild(q.lastChild);
-    var more=rest.length-q.children.length;if(rest.length&&more>0){var m=el("div","tvqmore","+ "+more+" more on the list");q.appendChild(m);while(q.children.length>2&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.children[q.children.length-2]);more++;m.textContent="+ "+more+" more on the list"}}
+    var shown=q.children.length+(up!==q&&rest.length?1:0),more=rest.length-shown;if(rest.length&&more>0){var m=el("div","tvqmore","+ "+more+" more on the list");q.appendChild(m);while(q.children.length>2&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.children[q.children.length-2]);more++;m.textContent="+ "+more+" more on the list"}}
+    if(up!==q&&!q.children.length&&rest.length<2)q.appendChild(el("div","tvqempty","More acts show here as people sign up"));
     var rows=$("tvRows");rows.textContent="";
     $("tvCount").textContent=w.length?w.length+(w.length===1?" act":" acts"):"";
     var MAX=7;
