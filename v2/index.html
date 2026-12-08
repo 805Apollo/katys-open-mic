@@ -1371,6 +1371,17 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #tv.l3 .l3lhead[hidden]{display:flex!important;visibility:hidden}
 #tv.l3 .l3lhead b{font-size:1.05em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f2b134}
 #tv.l3 .l3lhead span{font-size:1em;font-weight:600;color:var(--muted)}
+
+/* players-needed tooltip, bottom right, pointing up at the open-spot column */
+#tv.l3 .l3right{position:relative}
+#tv.l3 .l3right .l3list{padding-bottom:9vw}
+#tv.l3 .l3tip{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:1em 1.4em 1em 1.1em;border-radius:1em;background:rgba(40,28,16,.92);border:1px solid rgba(242,177,52,.55);box-shadow:0 0 2vw rgba(242,177,52,.12),0 .6vw 1.6vw rgba(0,0,0,.4)}
+#tv.l3 .l3tip[hidden]{display:none!important}
+#tv.l3 .l3tip::after{content:"";position:absolute;right:1.15em;top:-.75em;width:1.3em;height:1.3em;background:rgba(40,28,16,1);border-left:1px solid rgba(242,177,52,.55);border-top:1px solid rgba(242,177,52,.55);transform:rotate(45deg);border-top-left-radius:.25em}
+#tv.l3 .l3tip>div{display:grid;gap:.15em}
+#tv.l3 .l3tip b{font-size:1.05em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f2b134}
+#tv.l3 .l3tip span:not(.l3ic){font-size:1em;font-weight:600;color:#e6dccb}
+#tv.l3 .l3tip .l3ic{width:2.2em;height:2.2em}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -1380,7 +1391,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   </aside>
   <div class="l3main">
     <div class="l3mid"><div class="l3now" id="tvNow"></div><div class="l3up" id="tv3Up"></div></div>
-    <div class="l3right"><div class="l3lhead" id="tv3Head"><b>Players needed</b><span>Check the app for song details</span></div><ol class="l3list" id="tv3Q"></ol></div>
+    <div class="l3right"><ol class="l3list" id="tv3Q"></ol><div class="l3tip" id="tv3Head"><span class="l3ic open" style="--c:#f2b134"></span><div><b>Players needed</b><span>Check the app for song details</span></div></div></div>
   </div>
   <div class="l3old" hidden><div class="tvcard now" id="tvNowOld"></div><div id="tvFoot"></div><div id="tvQ"></div><ol id="tvRows"></ol><small id="tvCount"></small><div id="tvMore"></div></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
@@ -2550,7 +2561,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     if(rest.length){up.appendChild(el("span","l3tag next","Up next"));l3act(up,rest[0],false)}
     var q=$("tv3Q");q.textContent="";
     rest.slice(1).forEach(function(p,i){var li=el("li","l3row");li.appendChild(el("span","l3num",String(i+3)));li.appendChild(el("span","l3rname",billing(p)));li.appendChild(l3own(p));var o=l3players(p,false);if(o.children.length)li.appendChild(o);q.appendChild(li)});
-    $("tv3Head").hidden=!q.querySelector(".l3ic.open");
+    var th=$("tv3Head");th.hidden=!q.querySelector(".l3ic.open");var ti=th.querySelector(".l3ic");if(ti&&!ti.innerHTML)ti.innerHTML=l3svg("join");
     var more=0;while(q.children.length&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.lastChild);more++}
     if(more){if(q.lastChild){q.removeChild(q.lastChild);more++}q.appendChild(el("li","l3more","+ "+more+" more"))}
     var nb=box.getBoundingClientRect(),tb=tv.getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
