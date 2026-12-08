@@ -1385,9 +1385,8 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 
 /* rail: tooltip -> each open-spot row */
 #tv.l3 .l3tip::after{display:none}
-#tv.l3 .l3right .l3list{padding-right:2.4vw}
 #tv.l3 .l3rail{position:absolute;inset:0;pointer-events:none;overflow:visible}
-#tv.l3 .l3rl{stroke:rgba(242,177,52,.55);stroke-width:2}
+#tv.l3 .l3rl{fill:none;stroke:rgba(242,177,52,.55);stroke-width:2}
 #tv.l3 .l3rt{stroke:rgba(242,177,52,.45);stroke-width:2;stroke-dasharray:3 4}
 #tv.l3 .l3rn{fill:#f2b134;filter:drop-shadow(0 0 6px rgba(242,177,52,.7))}
 </style>
@@ -2577,14 +2576,14 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     if(typeof cdTick==="function")try{cdTick()}catch(e){}
   }
   // A rail from the tooltip up the right edge, with a node beside each act that has open spots.
+  // A line out of the tooltip's right end, up the margin beside the list, with a node level with each row that has open spots.
   function l3rail(){var sv=$("tv3Rail"),th=$("tv3Head");if(!sv)return;sv.innerHTML="";if(th.hidden)return;
-    var R=sv.parentNode.getBoundingClientRect(),T=th.getBoundingClientRect(),x=R.width-T.height*0.0+0- (R.width-(T.right-R.left))- (window.innerWidth*0.009);
-    var ys=[],xs=[];[].forEach.call($("tv3Q").querySelectorAll(".l3row"),function(r){var o=r.querySelectorAll(".l3ic.open");if(!o.length)return;var b=o[o.length-1].getBoundingClientRect();ys.push(b.top+b.height/2-R.top);xs.push(b.right-R.left)});
-    if(!ys.length)return;var bot=T.top-R.top,NS="http://www.w3.org/2000/svg";sv.setAttribute("width",R.width);sv.setAttribute("height",R.height);
+    var R=sv.parentNode.getBoundingClientRect(),T=th.getBoundingClientRect(),vw=window.innerWidth/100,x=R.width+1.8*vw;
+    var ys=[];[].forEach.call($("tv3Q").querySelectorAll(".l3row"),function(r){var o=r.querySelector(".l3ic.open");if(!o)return;var b=o.getBoundingClientRect();ys.push(b.top+b.height/2-R.top)});
+    if(!ys.length)return;var y0=T.top+T.height/2-R.top,x0=T.right-R.left,rad=.8*vw,NS="http://www.w3.org/2000/svg";
     function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e}
-    mk("line",{x1:x,y1:ys[0],x2:x,y2:bot,class:"l3rl"});
-    ys.forEach(function(y,i){mk("line",{x1:xs[i]+4,y1:y,x2:x,y2:y,class:"l3rt"});mk("circle",{cx:x,cy:y,r:window.innerWidth*0.0035,class:"l3rn"})});
-    mk("circle",{cx:x,cy:bot,r:window.innerWidth*0.0035,class:"l3rn"});
+    mk("path",{d:"M"+x0+" "+y0+" H"+(x-rad)+" Q"+x+" "+y0+" "+x+" "+(y0-rad)+" V"+ys[0],class:"l3rl"});
+    ys.forEach(function(y){mk("circle",{cx:x,cy:y,r:.35*vw,class:"l3rn"})});
   }
   var _rtv3=renderTV;renderTV=function(){var r=_rtv3.apply(this,arguments);renderTV3();return r};
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
