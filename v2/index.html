@@ -236,7 +236,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <fieldset id="dGear" hidden>
       <legend class="bigq">What's Your Instrument? <small>What only you are using on stage. Omit bandmates.</small></legend>
       <div class="boxes" id="gear"></div>
-      <div id="dOther" hidden><label for="otherGear">Other: what do you need?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
+      <div id="dOther" hidden><label for="otherGear">What will you be playing?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
     <div id="dWhat" hidden>
       <label for="what">What's your act? <small>a few words</small></label>
@@ -288,7 +288,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="stagename" maxlength="80" placeholder="Stage Name" autocomplete="off">
     </div>
     <div class="optrow" id="optRow">
-      <label class="optchk" id="optSoc"><input type="checkbox" id="optSocIn"><span class="obox" aria-hidden="true"></span><span>Social handle to promote</span></label>
+      <label class="optchk" id="optSoc"><input type="checkbox" id="optSocIn"><span class="obox" aria-hidden="true"></span><span>Promote my social</span></label>
       <label class="optchk" id="optBand"><input type="checkbox" id="optBandIn"><span class="obox" aria-hidden="true"></span><span>Signing up with my band</span></label>
     </div>
     <button type="button" class="addsoc" id="addStage" hidden>+ Add a stage name</button>
@@ -1543,7 +1543,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   }
   var CAT_ICON={music:"guitar",vocal:"livekaraoke",comedy:"laugh",words:"book",other:"sparkle"};
   var SINGLE={vocal:true,comedy:true,words:true};
-  var GEAR=["Vocal","2nd vocal","Acoustic guitar","2nd acoustic guitar","Electric guitar","Bass","Keys","Drums","Track playback","Other"];
+  var GEAR=["Vocal","Acoustic guitar","Electric guitar","Bass","Keys","Drums","Track playback","Other"];
   var JAM={open:"Open to jam",no:"",any:""};
   function jamLabel(p){return p.cat==="vocal"?"Join the band":JAM[p.jam]}
   // Test acts for the preview only (555-01xx numbers are reserved fakes)
