@@ -280,12 +280,15 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <p class="stepnum">Step 2 of 3</p>
     <h2>Who are you?</h2>
     <label for="names" id="namesLabel" class="vh">Your name</label>
-    <input type="text" id="names" maxlength="80" placeholder="Sam Rivera, or Sam &amp; Jo" autocomplete="name">
-    <button type="button" class="addsoc" id="addStage">+ Add a stage name</button>
-    <div id="stageWrap" hidden>
-      <label for="stagename" class="vh">Stage or group name</label>
-      <input type="text" id="stagename" maxlength="80" placeholder="Stage name (optional)">
+    <div class="namebox" id="nameBox">
+      <span class="nmeas" id="nameMeas" aria-hidden="true"></span>
+      <input type="text" id="names" maxlength="80" placeholder="Your Name" autocomplete="name">
+      <span class="nsep" aria-hidden="true">//</span>
+      <label for="stagename" class="vh">Stage name (optional)</label>
+      <input type="text" id="stagename" maxlength="80" placeholder="Stage Name" autocomplete="off">
     </div>
+    <button type="button" class="addsoc" id="addStage" hidden>+ Add a stage name</button>
+    <div id="stageWrap" hidden></div>
     <button type="button" class="addsoc" id="addBand" hidden>+ Signing up with my band</button>
     <div id="bandWrap" class="bandwrap" hidden>
       <div class="bandhd"><b id="bandQ">Which band are you playing with tonight?</b><button type="button" class="bandx" id="bandX">Just me</button></div>
@@ -1409,6 +1412,16 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 .v2card .cchev{display:grid;place-items:center;width:26px;height:26px;color:var(--muted);transition:transform .3s ease}
 .v2card .cchev svg{width:20px;height:20px}
 .v2card:not(.cond) .cchev{transform:rotate(180deg)}
+
+/* v2: one name field, real name // stage name */
+#signup .namebox{position:relative;display:flex;align-items:center;max-width:340px;box-sizing:border-box;padding:0 18px;border-radius:16px;border:1.5px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.03);transition:border-color .2s,box-shadow .2s;cursor:text}
+#signup .namebox.foc{border-color:rgba(242,177,52,.7);box-shadow:0 0 0 3px rgba(242,177,52,.12)}
+#signup .namebox input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none;padding:16px 0!important;margin:0;min-width:0;font:inherit;font-size:20px;border-radius:0}
+#signup .namebox #names{flex:none;max-width:68%}
+#signup .namebox #stagename{flex:1 1 auto;width:0}
+#signup .namebox .nsep{flex:none;padding:0 .4em;font-size:20px;font-weight:700;color:var(--muted);opacity:.8;user-select:none}
+#signup .namebox.stg .nsep{color:#f2b134;opacity:1}
+#signup .namebox .nmeas{position:absolute;visibility:hidden;white-space:pre;font-size:20px;font-family:inherit;font-weight:inherit;left:-9999px}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -1675,7 +1688,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
       var c=el("button","chg","Change");c.type="button";c.onclick=function(){go(1)};
       r.appendChild(ic);r.appendChild(t);r.appendChild(c);
       var one=SINGLE[cur.cat];
-      var hasStage=!!$("stagename").value.trim();$("stageWrap").hidden=cur.cat==="vocal"||!hasStage;$("addStage").hidden=cur.cat==="vocal"||hasStage;
+      $("stageWrap").hidden=true;$("addStage").hidden=true;
       $("namesLabel").textContent=one?"Name or stage name":"Your name";
       $("names").placeholder=cur.cat==="vocal"?"Your name or stage name":"Your name";
     }
@@ -1758,8 +1771,8 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
       if(!$("ok").checked)phone="";if($("ok").checked)if(phone.replace(/\D/g,"").length<10)return err("Add a phone number we can text.");
       if(LIVE&&(!fs||!uid))return err("Still connecting to the list. Give it a second and tap again.");
       var p={cat:cur.cat,song:cur.song,artist:cur.artist,gear:cur.gear,what:cur.what,jam:cur.jam,want:cur.want,songs:cur.songs||[],allSame:!!cur.allSame,
-        names:names,stage:SINGLE[cur.cat]?"":$("stagename").value.trim(),phone:phone,socials:readSocials(),plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),ok:$("ok").checked,status:"waiting",at:Date.now()};
-      if(cur.bandNew){var bn=$("bandname").value.trim();p.band=true;p.stage=bn;p.members=[{name:names.slice(0,60),gear:cur.gear||[],plays:p.plays,socials:p.socials,tok:Math.random().toString(36).slice(2),at:p.at}]}
+        names:names,stage:$("stagename").value.trim(),phone:phone,socials:readSocials(),plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),ok:$("ok").checked,status:"waiting",at:Date.now()};
+      if(cur.bandNew){var bn=$("bandname").value.trim();p.band=true;p.stage=bn;p.members=[{name:($("stagename").value.trim()||names).slice(0,60),gear:cur.gear||[],plays:p.plays,socials:p.socials,tok:Math.random().toString(36).slice(2),at:p.at}]}
       setMyName(names.slice(0,40));
       list.push(p);save();if(p.band)markBand(p);render();
       $("spot").textContent="#"+waiting().length;
@@ -2188,7 +2201,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   }
   function bandPick(id){cur.bandJoin=id||null;cur.bandNew=!id;cur.dupOk=false;$("bandDup").hidden=true;bandUI();if(!id)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30);touched=true;guide()}
   $("addBand").addEventListener("click",function(){cur.bandMode=true;cur.bandJoin=null;cur.bandNew=false;bandUI();var w=$("bandWrap");w.classList.remove("popin");void w.offsetWidth;w.classList.add("popin");if(cur.bandNew)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30)});
-  $("bandX").addEventListener("click",function(){cur.bandMode=false;cur.bandJoin=null;cur.bandNew=false;$("bandDup").hidden=true;bandUI();var hs=!!$("stagename").value.trim();$("stageWrap").hidden=!hs;$("addStage").hidden=hs});
+  $("bandX").addEventListener("click",function(){cur.bandMode=false;cur.bandJoin=null;cur.bandNew=false;$("bandDup").hidden=true;bandUI();$("stageWrap").hidden=true;$("addStage").hidden=true});
   $("bandList").addEventListener("click",function(e){var b=e.target.closest(".bandopt");if(b)bandPick(b.dataset.id)});
   $("bandname").addEventListener("input",function(){cur.dupOk=false;$("bandDup").hidden=true});
   $("bandDup").addEventListener("click",function(e){var y=e.target.closest(".dupyes"),n=e.target.closest(".dupno");
@@ -2464,7 +2477,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     var sg=$("signup");
     // step 2 order: name, social handle, band, instrument
     var nm=$("names"),sr=$("socRows"),as=$("addSoc"),ab=$("addBand"),bw=$("bandWrap"),dg=$("dGear");
-    nm.parentNode.insertBefore(sr,nm.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);
+    nm=$("nameBox")||nm;nm.parentNode.insertBefore(sr,nm.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);
     as.parentNode.insertBefore(ab,as.nextSibling);ab.parentNode.insertBefore(bw,ab.nextSibling);bw.parentNode.insertBefore(dg,bw.nextSibling);
     socBtn=function(){var n=sr.children.length;as.hidden=n>=3;as.textContent=n?"+ Another handle":"+ Social handle to promote"};socBtn();
     // a social row left empty folds back into the dashed button
@@ -2481,7 +2494,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
       hb.setAttribute("role","button");hb.setAttribute("tabindex","0");hb.setAttribute("aria-label","Change act type");hb.onclick=function(){go(1)};
     }
     var _go15=go;go=function(n){_go15(n);head(n);
-      if(n===4){$("names").placeholder="Your Name // Stage Name";$("namesLabel").textContent="Your name or stage name";$("addStage").hidden=true;$("stageWrap").hidden=true}};
+      if(n===4){$("names").placeholder="Your Name";nbFit();$("namesLabel").textContent="Your name or stage name";$("addStage").hidden=true;$("stageWrap").hidden=true}};
     // capital first letters in every typed field (not handles or keys)
     function words(i){return i&&i.tagName==="INPUT"&&(i.type==="text"||i.type==="search")&&!i.closest(".socrow")&&!i.classList.contains("skey")}
     function capWords(v){return v.replace(/(^|[\s\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
@@ -2622,6 +2635,20 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
       CONDOPEN[id]=!CONDOPEN[id];c.classList.toggle("cond",!CONDOPEN[id])});
     return c;
   };
+  // ===== v2: one name field: "Your Name // Stage Name". The real name sizes to what's typed; the stage name is
+  // only used if they tap that side and fill it in; otherwise the act shows by the real name. =====
+  function nbFit(){var i=$("names"),m=$("nameMeas");if(!i||!m)return;m.textContent=i.value||i.placeholder;i.style.width=Math.ceil(m.getBoundingClientRect().width+4)+"px"}
+  (function(){var b=$("nameBox"),n=$("names"),sn=$("stagename");if(!b)return;
+    n.addEventListener("input",nbFit);n.addEventListener("blur",function(){setTimeout(nbFit,0)});
+    sn.addEventListener("focus",function(){sn.placeholder="";b.classList.add("stg")});
+    sn.addEventListener("blur",function(){if(!sn.value.trim()){sn.value="";sn.placeholder="Stage Name";b.classList.remove("stg")}});
+    n.addEventListener("focus",function(){b.classList.add("foc")});n.addEventListener("blur",function(){b.classList.remove("foc")});
+    sn.addEventListener("focus",function(){b.classList.add("foc")});sn.addEventListener("blur",function(){b.classList.remove("foc")});
+    // tapping the box's blank space or the slashes goes to the side nearest the tap
+    b.addEventListener("click",function(e){if(e.target===n||e.target===sn)return;var r=n.getBoundingClientRect();(e.clientX<=r.right?n:sn).focus()});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nbFit);nbFit();
+  })();
+  var _resetNB=reset;reset=function(){var r=_resetNB.apply(this,arguments);var sn=$("stagename");if(sn){sn.placeholder="Stage Name";$("nameBox").classList.remove("stg")}nbFit();return r};
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
