@@ -234,7 +234,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="artist" maxlength="80" placeholder="Artist">
     </div>
     <fieldset id="dGear" hidden>
-      <legend class="bigq">What will you play on?</legend>
+      <legend class="bigq">What is your instrument?</legend>
       <div class="boxes" id="gear"></div>
       <div id="dOther" hidden><label for="otherGear">What will you be playing?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
@@ -1473,6 +1473,36 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #signup .optrow{grid-template-columns:repeat(2,minmax(0,160px))!important;gap:8px 18px;max-width:340px}
 #signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,160px)!important}
 #signup .optchk,#signup .optchk:has(input:checked){white-space:normal;line-height:1.25}
+
+/* ===== v2: headings big and bold; no boxes inside boxes ===== */
+#signup .step h2,#signup legend.bigq,#signup #jamQ{display:block;width:100%;text-align:center;font-size:29px!important;font-weight:900!important;line-height:1.1!important;letter-spacing:-.015em;color:#fff6e8!important;text-shadow:0 0 22px rgba(255,214,150,.18);margin:6px 0 16px!important}
+#signup #dGear legend.bigq{margin-top:30px!important}
+/* icons sit straight on their tile: no inner square */
+#slots .jampanel .spot .sico,#slots .spot .sico,.nsi .sico,#signup .boxes label.check .cico,#signup label.check.hasico .cico{background:none!important;border:0!important;box-shadow:none!important;width:28px!important;height:28px!important;border-radius:0!important}
+#slots .spot .sico svg,.nsi .sico svg,#signup .boxes label.check .cico svg{width:26px!important;height:26px!important}
+#signup .chips .chip.me span svg,#signup .chips .addp span svg,#signup .songrow .chip span svg{background:none!important;padding:0!important;width:26px!important;height:26px!important;border-radius:0!important}
+/* Your set: no outer panel, no box per song; a big number leads each song */
+#signup .tray .in,#signup #jams.bandonly .tray .in{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+#signup #perSongQ{text-align:center;margin:-8px 0 6px!important}
+#signup .songrow{display:grid!important;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:start;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:18px 0 0!important;margin:0!important}
+#signup .songrow + .songrow{margin-top:26px!important;padding-top:26px!important;border-top:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,rgba(242,177,52,.35),transparent) 1!important}
+#signup .songrow + .songrow::before{display:none!important}
+#signup .songrow:first-of-type{border-top:0!important}
+#signup .songrow > *{grid-column:2;margin-top:0!important}
+#signup .songrow > * + *:not(.snb){margin-top:12px!important}
+#signup .songrow .snb{grid-column:1!important;grid-row:1 / span 6;position:static!important;transform:none!important;width:auto!important;height:auto!important;border:0!important;background:none!important;font-size:38px!important;font-weight:900!important;line-height:1!important;color:#f2b134!important;text-shadow:0 0 16px rgba(242,177,52,.45);text-align:center;margin:8px 0 0!important}
+#signup .songrow .chips{grid-template-columns:repeat(2,128px)!important;justify-content:start}
+#signup .songrow .stl,#signup .songrow .oc{margin-top:14px!important}
+#signup .songt::placeholder,#signup .sart::placeholder{text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+/* Original / Cover as one two-part switch */
+#signup .songrow.players .oc{display:inline-grid!important;grid-template-columns:1fr 1fr;width:266px;max-width:100%;gap:0!important;border:1px solid rgba(255,255,255,.14);border-radius:999px;overflow:hidden;padding:3px;background:rgba(255,255,255,.03)}
+#signup .songrow .oc button{border:0!important;border-radius:999px!important;background:none!important;min-height:42px!important;box-shadow:none!important;color:#d9ccb8;font-weight:800}
+#signup .songrow .oc button.sel{background:#f2b134!important;color:#1c120a!important}
+
+#signup .chips .chip.me span svg,#signup .chips .addp span svg{border:0!important;outline:0!important;box-shadow:none!important}
+#signup .songrow + .songrow{margin-top:16px!important;padding-top:20px!important}
+
+#signup .songrow{row-gap:0!important}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
