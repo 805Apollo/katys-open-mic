@@ -1605,6 +1605,25 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
 #slots .slot.v2card.stage .n{background:#fff6e8!important;color:#1c120a!important;box-shadow:0 0 14px rgba(255,246,232,.35)!important;border-color:#fff6e8!important}
 
 .namesheet .nscard p.nsctx{display:block!important;margin:4px 0 14px!important;color:#fff6e8!important;font-weight:700!important;font-size:16px!important;line-height:1.35}
+
+/* pass 1c */
+#signup [data-step="4"] #addSoc.socend,#signup [data-step="4"] #addSoc.off.socend{display:inline-flex!important;margin-top:18px!important}
+#signup [data-step="4"] #socRows{margin-top:16px}
+#signup .songrow .stl{display:flex!important;gap:10px;align-items:stretch}
+#signup .songrow .stl .songt{flex:1 1 auto;min-width:0}
+#signup .songrow .kbox{display:flex!important;flex:none}
+#signup .songrow .artrow{order:2;display:flex;gap:10px;align-items:stretch;margin-top:10px!important}
+#signup .songrow .artrow input{flex:1 1 auto;min-width:0;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:17px}
+#signup .songrow .artrow input:disabled{opacity:.45}
+#signup .songrow .artrow .oc,#signup .songrow.players .artrow .oc,#signup .songrow:not(.players) .artrow .oc{display:flex!important;flex:none;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#signup .songrow .artrow .oc [data-oc="cover"]{display:none!important}
+#signup .songrow .artrow .oc [data-oc="orig"]{min-height:0!important;height:100%;padding:0 16px!important;border-radius:14px!important;border:1.5px solid rgba(255,246,232,.25)!important;background:none!important;color:#d9ccb8!important;font-size:15px!important;font-weight:800}
+#signup .songrow .artrow .oc [data-oc="orig"].sel{background:rgba(255,246,232,.14)!important;border-color:#fff6e8!important;color:#fff6e8!important;box-shadow:none!important}
+#signup .songrow .chips{order:3;margin-top:12px!important}
+#slots .spot.karainst .stx b{color:#f2b134}
+
+#signup #addStage{display:none!important}
+#signup [data-step="4"] #socRows{margin-top:22px!important}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -2035,6 +2054,7 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
     var cp=sh.querySelector("p");if(!cp.dataset.def)cp.dataset.def=cp.textContent;
     if(ctx){sh.querySelector("b").textContent=ctx.head;cp.textContent=ctx.sub||cp.dataset.def;cp.classList.toggle("nsctx",!!ctx.sub)}else{cp.textContent=cp.dataset.def;cp.classList.remove("nsctx")}
     if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";b.style.setProperty("--ic",COLORS[i]||COLORS.Other);var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
+    if(!needInst&&instList&&instList.length===1)pick=instList[0];
     sh.querySelector("form").onsubmit=function(e){e.preventDefault();var v=$("nsName").value.trim();if(!v){$("nsName").focus();return}if(needInst&&!pick){ib.classList.add("shake");setTimeout(function(){ib.classList.remove("shake")},400);return}setMyName(v);sh.classList.remove("on");then(v,pick)};
     $("nsName").value=myName();sh.classList.add("on");setTimeout(function(){try{$("nsName").focus()}catch(e){}},50);
   }
@@ -2554,11 +2574,12 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
     if(anyOpen)ANYINST.forEach(function(i){if(/^(Bass|Drums|Keys)$/.test(i)&&(have[i]||covered(p,i)))return;if(!opts.some(function(o){return o.inst===i}))opts.push({inst:i,k:g.sk+"|Any",any:true})});
     return opts;
   }
-  function karaJoin(p,g){
-    var opts=karaOptions(p,g);if(!opts.length)return;
+  function karaJoin(p,g,only,word){
+    var opts=karaOptions(p,g);if(only)opts=opts.filter(function(o){return only.indexOf(o.inst)>-1});if(!opts.length)return;
+    var ctx=word?spotCtx(p,g.sk+"|"+word):{head:"Players wanted",sub:(p.song||"")+(p.artist?" by "+p.artist:"")};
     askName(function(name,pick){var o=opts.filter(function(x){return x.inst===pick})[0];if(!o)return;
       claimSend(p,o.k,name,false,"",o.any?pick:undefined).then(function(tok){var mm=mine();mm[pkey(p)+"|"+o.k]={name:name,tok:tok};setMine(mm);render();toast("You’re on "+pick.toLowerCase()+". Tap your spot to undo.")}).catch(function(){});
-    },true,opts.map(function(o){return o.inst}));
+    },opts.length>1,opts.map(function(o){return o.inst}),ctx);
   }
   function tidySpots(w,p,g){
     var open=[],mine=[],taken=[];
@@ -2572,11 +2593,19 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
       if(karaOptions(p,g).length){var j=el("button","spot open joinin");j.type="button";
         var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS.join+'</svg>';j.appendChild(ic);
         var tx=el("span","stx");tx.appendChild(el("b","","Join in"));j.appendChild(tx);
-        j.onclick=function(e){e.stopPropagation();karaJoin(p,g)};open=[j]}
+        j.onclick=function(e){e.stopPropagation();karaJoin(p,g)};open=[j];
+        var ko=karaOptions(p,g),spec=p.want&&p.want.length&&p.want.indexOf("Any")<0;
+        if(!spec)[["Guitar",/guitar/i,"Electric guitar"],["Bass",/^Bass$/,"Bass"],["Drums",/^Drums$/,"Drums"]].forEach(function(d){
+          var ok=ko.filter(function(o){return d[1].test(o.inst)});if(!ok.length)return;
+          var b=el("button","spot open karainst");b.type="button";b.dataset.fk=g.sk+"|"+d[0]+"|open";b.style.setProperty("--ic","#f2b134");
+          var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[d[2]]]+'</svg>';b.appendChild(ic);
+          var t=el("span","stx");t.appendChild(el("b","",d[0]));b.appendChild(t);
+          b.onclick=function(e){e.stopPropagation();karaJoin(p,g,ok.map(function(o){return o.inst}),d[0])};open.splice(open.length-1,0,b)})}
+      if(open.length)open.karaoke=true;
     }
     // a generic "Join in" covers every open instrument
     var gen=open.filter(function(b){return /\|Any\|open$/.test(b.dataset.fk||"")||b.classList.contains("joinin")});
-    if(gen.length)open.forEach(function(b){if(gen.indexOf(b)<0)b.remove()}),open=gen;
+    if(gen.length&&!open.karaoke)open.forEach(function(b){if(gen.indexOf(b)<0)b.remove()}),open=gen;
     open.concat(mine,taken).forEach(function(b){w.appendChild(b)});
     return w;
   }
@@ -2918,7 +2947,7 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
     return c};
   var _renderP1=render;render=function(){var r=_renderP1.apply(this,arguments);var b=document.querySelector("#slots .signcta");if(b){var n=b.querySelector(".ctan");if(n)n.remove();document.body.classList.add("hascta")}return r};
   // What an open spot is for, in plain words: "Drummer wanted for Song 2" + the song's details
-  var PLAYERWORD={"Backing vocals":"Backing vocalist","Acoustic guitar":"Acoustic guitarist","Electric guitar":"Electric guitarist","Bass":"Bass player","Drums":"Drummer","Keys":"Keys player","Any":"Players"};
+  var PLAYERWORD={"Guitar":"Guitarist","Backing vocals":"Backing vocalist","Acoustic guitar":"Acoustic guitarist","Electric guitar":"Electric guitarist","Bass":"Bass player","Drums":"Drummer","Keys":"Keys player","Any":"Players"};
   function spotCtx(p,k){var sk=k.split("|")[0],inst=k.split("|")[1],who=PLAYERWORD[inst]||(/guitar/i.test(inst)?"Guitarist":inst==="Vocals"?"Vocalist":inst),sg=null,bits=[];
     if(p.cat==="vocal"){if(p.song)bits.push(p.song+(p.artist?" by "+p.artist:""))}
     else if(sk==="all")bits.push("Whole set");
@@ -2928,6 +2957,17 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
   // status pills live inside the card, above the name
   var _slotP1b=slotEl;slotEl=function(p){var c=_slotP1b.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card"))return c;
     var st=c.querySelector(":scope > .stab"),who=c.querySelector(".body .who");if(st&&who)who.insertBefore(st,who.firstChild);return c};
+  // ===== pass 1c =====
+  // step 2: name, stage name and band at the top; "+ Social handle to promote" lives at the bottom, and its fields open there
+  (function(){var sr=$("socRows"),as=$("addSoc"),an=$("dOther")&&$("dOther").parentNode===$("dGear").parentNode?$("dOther"):$("dGear");
+    an.parentNode.insertBefore(sr,an.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);$("optSoc").hidden=true;as.classList.add("socend")})();
+  // song rows: [title][key] / [artist][Original] / Invite players
+  (function(){songRows().forEach(function(r){var stl=r.querySelector(".stl"),sd=r.querySelector(".sdet"),oc=r.querySelector(".oc");if(!stl||!sd||!oc)return;
+    var ar=el("div","artrow");var inp=sd.querySelector("input");if(inp){inp.placeholder="Artist";ar.appendChild(inp)}ar.appendChild(oc);stl.parentNode.insertBefore(ar,stl.nextSibling);sd.hidden=true;
+    var ob=oc.querySelector('[data-oc="orig"]');if(ob)ob.textContent="Original"})})();
+  function artSync(){songRows().forEach(function(r){var ob=r.querySelector('.oc [data-oc="orig"]'),i=r.querySelector(".artrow input");if(!ob||!i)return;var on=ob.classList.contains("sel");i.disabled=on;i.placeholder=on?"Your original song":"Artist";r.classList.toggle("isorig",on)})}
+  $("songsBox").addEventListener("click",function(e){if(e.target.closest(".oc button"))setTimeout(artSync,0)});
+  var _goC=go;go=function(n){var r=_goC.apply(this,arguments);if(n===3)artSync();return r};
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
