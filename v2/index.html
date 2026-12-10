@@ -234,7 +234,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="artist" maxlength="80" placeholder="Artist">
     </div>
     <fieldset id="dGear" hidden>
-      <legend class="bigq">What's Your Instrument? <small>What only you are using on stage. Omit bandmates.</small></legend>
+      <legend class="bigq">What will you play on?</legend>
       <div class="boxes" id="gear"></div>
       <div id="dOther" hidden><label for="otherGear">What will you be playing?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
@@ -1459,6 +1459,20 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 
 /* the band checkbox is the on/off now */
 #signup [data-step="4"] #bandX{display:none!important}
+
+/* extras: plain round toggles, no box around them */
+#signup .optrow{gap:8px 22px;margin:14px auto 6px;grid-template-columns:repeat(2,auto)!important}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:auto!important}
+#signup .optchk,#signup .optchk:has(input:checked){border:0!important;background:none!important;box-shadow:none!important;padding:8px 2px!important;white-space:nowrap;font-size:16px}
+#signup .optchk .obox{width:22px;height:22px;border-radius:50%;border:2px solid rgba(242,177,52,.75);background:none}
+#signup .optchk .obox::after{content:"";width:10px;height:10px;border:0;border-radius:50%;background:#f2b134;transform:scale(.3);opacity:0;transition:transform .2s,opacity .2s}
+#signup .optchk:has(input:checked) .obox{background:none;border-color:#f2b134;box-shadow:0 0 10px rgba(242,177,52,.35)}
+#signup .optchk:has(input:checked) .obox::after{opacity:1;transform:scale(1)}
+#signup .optchk:has(input:checked) span:last-child{color:#f2b134}
+
+#signup .optrow{grid-template-columns:repeat(2,minmax(0,160px))!important;gap:8px 18px;max-width:340px}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,160px)!important}
+#signup .optchk,#signup .optchk:has(input:checked){white-space:normal;line-height:1.25}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
