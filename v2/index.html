@@ -287,6 +287,10 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <label for="stagename" class="vh">Stage name (optional)</label>
       <input type="text" id="stagename" maxlength="80" placeholder="Stage Name" autocomplete="off">
     </div>
+    <div class="optrow" id="optRow">
+      <label class="optchk" id="optSoc"><input type="checkbox" id="optSocIn"><span class="obox" aria-hidden="true"></span><span>Social handle to promote</span></label>
+      <label class="optchk" id="optBand"><input type="checkbox" id="optBandIn"><span class="obox" aria-hidden="true"></span><span>Signing up with my band</span></label>
+    </div>
     <button type="button" class="addsoc" id="addStage" hidden>+ Add a stage name</button>
     <div id="stageWrap" hidden></div>
     <button type="button" class="addsoc" id="addBand" hidden>+ Signing up with my band</button>
@@ -1422,6 +1426,39 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
 #signup .namebox .nsep{flex:none;padding:0 .4em;font-size:20px;font-weight:700;color:var(--muted);opacity:.8;user-select:none}
 #signup .namebox.stg .nsep{color:#f2b134;opacity:1}
 #signup .namebox .nmeas{position:absolute;visibility:hidden;white-space:pre;font-size:20px;font-family:inherit;font-weight:inherit;left:-9999px}
+
+/* v2 step 2: centered question + name field, checkbox extras split down the middle, tiles sized like the list */
+#signup [data-step="4"] h2{text-align:center}
+#signup .namebox{margin-left:auto;margin-right:auto;width:100%}
+#signup .optrow{display:grid;grid-template-columns:repeat(2,minmax(0,156px));justify-content:center;gap:12px;margin:16px auto 4px}
+#signup .optrow .optchk[hidden]{display:none}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,156px)}
+#signup .optchk{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:15px;font-weight:700;line-height:1.25;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+#signup .optchk input{position:absolute;opacity:0;pointer-events:none}
+#signup .optchk .obox{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(242,177,52,.7);display:grid;place-items:center;transition:background .2s}
+#signup .optchk .obox::after{content:"";width:6px;height:11px;border:solid #1c120a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0;transition:opacity .15s}
+#signup .optchk:has(input:checked){border-color:rgba(242,177,52,.75);background:rgba(242,177,52,.1);box-shadow:0 0 14px rgba(242,177,52,.15)}
+#signup .optchk:has(input:checked) .obox{background:#f2b134;border-color:#f2b134}
+#signup .optchk:has(input:checked) .obox::after{opacity:1}
+#signup .optchk:has(input:focus-visible){outline:2px solid #f2b134;outline-offset:2px}
+#signup #addSoc.off{display:none!important}
+#signup [data-step="4"] #socRows,#signup [data-step="4"] .bandwrap{max-width:340px;margin-left:auto;margin-right:auto}
+#signup [data-step="4"] #addSoc{display:block;margin-left:auto;margin-right:auto}
+#signup [data-step="4"] #addBand{display:none!important}
+#signup #dGear legend.bigq{text-align:center;width:100%}
+#signup #dGear legend.bigq small{display:block}
+#signup #gear.boxes{grid-template-columns:repeat(2,128px)!important;justify-content:center}
+#signup #gear label.check{height:60px;min-height:60px!important;box-sizing:border-box}
+
+/* extras a bit wider so they read in two lines; the form's nav anchors the page: Back stays compact, Next takes the rest */
+#signup .optrow{grid-template-columns:repeat(2,minmax(0,172px))}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,172px)}
+#signup .nav{display:grid!important;grid-template-columns:auto 1fr;gap:12px}
+#signup .nav .back[hidden]+.btn{grid-column:1 / -1}
+#signup .nav .btn{width:100%!important;min-width:0}
+
+/* the band checkbox is the on/off now */
+#signup [data-step="4"] #bandX{display:none!important}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -2477,7 +2514,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     var sg=$("signup");
     // step 2 order: name, social handle, band, instrument
     var nm=$("names"),sr=$("socRows"),as=$("addSoc"),ab=$("addBand"),bw=$("bandWrap"),dg=$("dGear");
-    nm=$("nameBox")||nm;nm.parentNode.insertBefore(sr,nm.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);
+    nm=$("optRow")||$("nameBox")||nm;nm.parentNode.insertBefore(sr,nm.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);
     as.parentNode.insertBefore(ab,as.nextSibling);ab.parentNode.insertBefore(bw,ab.nextSibling);bw.parentNode.insertBefore(dg,bw.nextSibling);
     socBtn=function(){var n=sr.children.length;as.hidden=n>=3;as.textContent=n?"+ Another handle":"+ Social handle to promote"};socBtn();
     // a social row left empty folds back into the dashed button
@@ -2649,6 +2686,21 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nbFit);nbFit();
   })();
   var _resetNB=reset;reset=function(){var r=_resetNB.apply(this,arguments);var sn=$("stagename");if(sn){sn.placeholder="Stage Name";$("nameBox").classList.remove("stg")}nbFit();return r};
+  // ===== v2 step 2: optional extras as two checkboxes under the name; ticking one opens its field, leaving both unticked skips them =====
+  (function(){var si=$("optSocIn"),bi=$("optBandIn"),sr=$("socRows"),bw=$("bandWrap"),ab=$("addBand"),ob=$("optBand");if(!si)return;
+    si.addEventListener("change",function(){if(si.checked){if(!sr.children.length){var i=socRow();if(i)try{i.focus()}catch(x){}}}else{sr.textContent=""}socBtn()});
+    bi.addEventListener("change",function(){if(bi.checked){if(bw.hidden)ab.click()}else if(!bw.hidden){var x=$("bandX");if(x)x.click()}});
+    function sync(){si.checked=sr.children.length>0;bi.checked=!bw.hidden;ob.hidden=ab.hidden&&bw.hidden;$("addSoc").classList.toggle("off",!si.checked)}
+    new MutationObserver(sync).observe(sr,{childList:true});
+    new MutationObserver(sync).observe(bw,{attributes:true,attributeFilter:["hidden"]});
+    new MutationObserver(sync).observe(ab,{attributes:true,attributeFilter:["hidden"]});
+    sync();
+  })();
+  // instrument tiles: short labels so every tile is the same size as the list's spots
+  var GEARSHORT={"Acoustic guitar":"Acoustic","2nd acoustic guitar":"2nd acoustic","Electric guitar":"Electric","Track playback":"Tracks"};
+  function gearShort(){[].forEach.call(document.querySelectorAll("#gear label.check"),function(l){var i=l.querySelector("input"),t=i&&GEARSHORT[i.value];if(!t)return;
+    var sp=[].filter.call(l.querySelectorAll("span"),function(x){return !x.classList.contains("cico")&&!x.querySelector("svg")&&x.textContent.trim()});var e=sp[sp.length-1];if(e&&e.textContent!==t)e.textContent=t})}
+  if($("gear")){new MutationObserver(gearShort).observe($("gear"),{childList:true,subtree:true,characterData:true});gearShort()}
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
