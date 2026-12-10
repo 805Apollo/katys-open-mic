@@ -219,8 +219,8 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <p class="stepnum">Step 1 of 3</p>
     <h2>What are you doing tonight?</h2>
     <div class="tiles bigchoice" id="cats">
-      <button type="button" class="tile" data-cat="music" data-icon="guitar"><b>Musical performance</b><small>Play your own songs or covers</small></button>
-      <button type="button" class="tile kara" data-cat="vocal" data-icon="livekaraoke"><b>Live karaoke</b><small>Pick a song and sing it</small></button>
+      <button type="button" class="tile" data-cat="music" data-icon="guitar"><b>Musical Performance</b><small>Play up to 3 songs, covers or originals</small></button>
+      <button type="button" class="tile kara" data-cat="vocal" data-icon="livekaraoke"><b>Live Karaoke</b><small>Pick a song and sing with a live band</small></button>
     </div>
   </div>
 
@@ -234,9 +234,9 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
       <input type="text" id="artist" maxlength="80" placeholder="Artist">
     </div>
     <fieldset id="dGear" hidden>
-      <legend class="bigq">What will you be using on stage? <small>Your own setup for your set. Tap all that apply.</small></legend>
+      <legend class="bigq">What is your instrument?</legend>
       <div class="boxes" id="gear"></div>
-      <div id="dOther" hidden><label for="otherGear">Other: what do you need?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
+      <div id="dOther" hidden><label for="otherGear">What will you be playing?</label><input type="text" id="otherGear" maxlength="60" placeholder="Harmonica mic, mandolin…"></div>
     </fieldset>
     <div id="dWhat" hidden>
       <label for="what">What's your act? <small>a few words</small></label>
@@ -250,13 +250,13 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
           <div id="songsBox" hidden>
             <label class="check" style="font-weight:700" hidden><input type="checkbox" id="allSame"> Same players for every song</label>
             <div class="chips allchips" id="allChips" data-k="all" hidden><label class="chip me"><input type="checkbox" name="swall" value="Me" checked><span>Just me</span></label><label class="chip"><input type="checkbox" name="swall" value="Backing vocals"><span>Backing vocals</span></label><label class="chip"><input type="checkbox" name="swall" value="Guitar"><span>Guitar</span></label><label class="chip"><input type="checkbox" name="swall" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="swall" value="Any"><span>Anyone</span></label></div>
-            <p class="q upto" id="perSongQ">Up to 3 songs</p><p class="dirs">Leave a song on <b>Just me</b>, or tap <b>Add players</b> to invite people up with you.</p>
-            <div class="songrow"><span class="snb">1</span><div class="stl"><input type="text" class="songt" id="st1" maxlength="80" placeholder="Song 1 title" aria-label="Song 1 title"><div class="kbox" data-k="1"><span class="kcap">Key</span><input type="text" class="skey" id="sk1" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 1 key"></div></div><div class="sdet" data-k="1"><div><div class="sdin"><input type="text" class="sart" id="sa1" maxlength="60" placeholder="Original artist" aria-label="Song 1 original artist"></div></div></div><div class="oc" data-k="1"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><div class="chips" data-k="1"><label class="chip me"><input type="checkbox" name="sw1" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="1"><span><b class="addico"></b><i>Add players</i></span></button><label class="chip"><input type="checkbox" name="sw1" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw1" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw1" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw1" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw1" value="Keys"><span>Keys</span></label></div></div>
-            <div class="songrow"><span class="snb">2</span><div class="stl"><input type="text" class="songt" id="st2" maxlength="80" placeholder="Song 2 title" aria-label="Song 2 title"><div class="kbox" data-k="2"><span class="kcap">Key</span><input type="text" class="skey" id="sk2" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 2 key"></div></div><div class="sdet" data-k="2"><div><div class="sdin"><input type="text" class="sart" id="sa2" maxlength="60" placeholder="Original artist" aria-label="Song 2 original artist"></div></div></div><div class="oc" data-k="2"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><button type="button" class="samep" data-k="2" hidden></button><div class="chips" data-k="2"><label class="chip me"><input type="checkbox" name="sw2" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="2"><span><b class="addico"></b><i>Add players</i></span></button><label class="chip"><input type="checkbox" name="sw2" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw2" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw2" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw2" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw2" value="Keys"><span>Keys</span></label></div></div>
-            <div class="songrow"><span class="snb">3</span><div class="stl"><input type="text" class="songt" id="st3" maxlength="80" placeholder="Song 3 title" aria-label="Song 3 title"><div class="kbox" data-k="3"><span class="kcap">Key</span><input type="text" class="skey" id="sk3" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 3 key"></div></div><div class="sdet" data-k="3"><div><div class="sdin"><input type="text" class="sart" id="sa3" maxlength="60" placeholder="Original artist" aria-label="Song 3 original artist"></div></div></div><div class="oc" data-k="3"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><button type="button" class="samep" data-k="3" hidden></button><div class="chips" data-k="3"><label class="chip me"><input type="checkbox" name="sw3" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="3"><span><b class="addico"></b><i>Add players</i></span></button><label class="chip"><input type="checkbox" name="sw3" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw3" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw3" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw3" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw3" value="Keys"><span>Keys</span></label></div></div>
+            <p class="q upto" id="perSongQ">Not sure yet? You can change this from your card after you sign up.</p><p class="dirs" hidden>Leave a song on <b>Just me</b>, or tap <b>Invite players</b> to invite people up with you.</p>
+            <div class="songrow"><span class="snb">1</span><div class="stl"><input type="text" class="songt" id="st1" maxlength="80" placeholder="Song 1 title" aria-label="Song 1 title"><div class="kbox" data-k="1"><span class="kcap">Key</span><input type="text" class="skey" id="sk1" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 1 key"></div></div><div class="sdet" data-k="1"><div><div class="sdin"><input type="text" class="sart" id="sa1" maxlength="60" placeholder="Original artist" aria-label="Song 1 original artist"></div></div></div><div class="oc" data-k="1"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><div class="chips" data-k="1"><label class="chip me"><input type="checkbox" name="sw1" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="1"><span><b class="addico"></b><i>Invite players</i></span></button><label class="chip"><input type="checkbox" name="sw1" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw1" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw1" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw1" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw1" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw1" value="Keys"><span>Keys</span></label></div></div>
+            <div class="songrow"><span class="snb">2</span><div class="stl"><input type="text" class="songt" id="st2" maxlength="80" placeholder="Song 2 title" aria-label="Song 2 title"><div class="kbox" data-k="2"><span class="kcap">Key</span><input type="text" class="skey" id="sk2" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 2 key"></div></div><div class="sdet" data-k="2"><div><div class="sdin"><input type="text" class="sart" id="sa2" maxlength="60" placeholder="Original artist" aria-label="Song 2 original artist"></div></div></div><div class="oc" data-k="2"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><button type="button" class="samep" data-k="2" hidden></button><div class="chips" data-k="2"><label class="chip me"><input type="checkbox" name="sw2" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="2"><span><b class="addico"></b><i>Invite players</i></span></button><label class="chip"><input type="checkbox" name="sw2" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw2" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw2" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw2" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw2" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw2" value="Keys"><span>Keys</span></label></div></div>
+            <div class="songrow"><span class="snb">3</span><div class="stl"><input type="text" class="songt" id="st3" maxlength="80" placeholder="Song 3 title" aria-label="Song 3 title"><div class="kbox" data-k="3"><span class="kcap">Key</span><input type="text" class="skey" id="sk3" maxlength="10" value="Unsure" autocomplete="off" autocapitalize="characters" aria-label="Song 3 key"></div></div><div class="sdet" data-k="3"><div><div class="sdin"><input type="text" class="sart" id="sa3" maxlength="60" placeholder="Original artist" aria-label="Song 3 original artist"></div></div></div><div class="oc" data-k="3"><button type="button" data-oc="orig">Original</button><button type="button" data-oc="cover">Cover</button></div><p class="cq">Who plays with you?</p><button type="button" class="samep" data-k="3" hidden></button><div class="chips" data-k="3"><label class="chip me"><input type="checkbox" name="sw3" value="Me" checked><span>Just me</span></label><button type="button" class="addp" data-k="3"><span><b class="addico"></b><i>Invite players</i></span></button><label class="chip"><input type="checkbox" name="sw3" value="Backing vocals"><span>Backing vocals</span></label><label class="chip bv2" hidden><input type="checkbox" name="sw3" value="2nd backing vocals"><span>2nd backing vocals</span></label><label class="chip"><input type="checkbox" name="sw3" value="Acoustic guitar"><span>Acoustic guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Electric guitar"><span>Electric guitar</span></label><label class="chip"><input type="checkbox" name="sw3" value="Bass"><span>Bass</span></label><label class="chip"><input type="checkbox" name="sw3" value="Drums"><span>Drums</span></label><label class="chip"><input type="checkbox" name="sw3" value="Keys"><span>Keys</span></label></div></div>
           </div>
           <div id="wantBox">
-          <p class="q" id="wantQ">Want a full band, or just certain players?</p>
+          <p class="q" id="wantQ" hidden>Want a full band, or just certain players?</p>
           <div class="boxes" id="want">
             <label class="check full"><input type="checkbox" name="want" value="Any" checked><span class="clbl"><b>Full band!</b><small>Whoever's available</small></span></label>
             <label class="check"><input type="checkbox" name="want" value="Backing vocals"> Backing vocals</label>
@@ -280,15 +280,22 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <p class="stepnum">Step 2 of 3</p>
     <h2>Who are you?</h2>
     <label for="names" id="namesLabel" class="vh">Your name</label>
-    <input type="text" id="names" maxlength="80" placeholder="Sam Rivera, or Sam &amp; Jo" autocomplete="name">
-    <button type="button" class="addsoc" id="addStage">+ Add a stage or band name</button>
-    <div id="stageWrap" hidden>
-      <label for="stagename" class="vh">Stage or group name</label>
-      <input type="text" id="stagename" maxlength="80" placeholder="Stage or band name (optional)">
+    <div class="namebox" id="nameBox">
+      <span class="nmeas" id="nameMeas" aria-hidden="true"></span>
+      <input type="text" id="names" maxlength="80" placeholder="Your Name" autocomplete="name">
+      <span class="nsep" aria-hidden="true">//</span>
+      <label for="stagename" class="vh">Stage name (optional)</label>
+      <input type="text" id="stagename" maxlength="80" placeholder="Stage name (optional)" autocomplete="off">
     </div>
-    <button type="button" class="addsoc" id="addBand" hidden>+ I'm in a band</button>
+    <div class="optrow" id="optRow">
+      <label class="optchk" id="optSoc"><input type="checkbox" id="optSocIn"><span class="obox" aria-hidden="true"></span><span>Promote my social</span></label>
+      <label class="optchk" id="optBand"><input type="checkbox" id="optBandIn"><span class="obox" aria-hidden="true"></span><span>Signing up with my band</span></label>
+    </div>
+    <button type="button" class="addsoc" id="addStage" hidden>+ Add a stage name</button>
+    <div id="stageWrap" hidden></div>
+    <button type="button" class="addsoc" id="addBand" hidden>+ Signing up with my band</button>
     <div id="bandWrap" class="bandwrap" hidden>
-      <div class="bandhd"><b id="bandQ">Which band are you with?</b><button type="button" class="bandx" id="bandX">Not in a band</button></div>
+      <div class="bandhd"><b id="bandQ">Which band are you playing with tonight?</b><button type="button" class="bandx" id="bandX">Just me</button></div>
       <div class="bandlist" id="bandList"></div>
       <div id="bandNewWrap" hidden><label for="bandname" class="vh">Band or group name</label><input type="text" id="bandname" maxlength="80" placeholder="Band or group name" autocomplete="off"></div>
       <div class="banddup" id="bandDup" hidden></div>
@@ -299,18 +306,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
     <p class="hint">Only used for your up-next text. Never shown.</p></div></div>
     <div id="socRows"></div>
     <button type="button" class="addsoc" id="addSoc">+ Add a social handle to promote</button>
-    <fieldset id="dPlays" class="plays">
-      <legend class="bigq">What can you play tonight? <small>Optional. Instruments you could play with <b>other</b> acts if they invite you up. Your own setup comes next.</small></legend>
-      <div class="boxes" id="playsBox">
-      <label class="check"><input type="checkbox" name="plays" value="Vocals"> Vocals</label>
-      <label class="check"><input type="checkbox" name="plays" value="Acoustic guitar"> Acoustic guitar</label>
-      <label class="check"><input type="checkbox" name="plays" value="Electric guitar"> Electric guitar</label>
-      <label class="check"><input type="checkbox" name="plays" value="Bass"> Bass</label>
-      <label class="check"><input type="checkbox" name="plays" value="Drums"> Drums</label>
-      <label class="check"><input type="checkbox" name="plays" value="Keys"> Keys</label>
-      </div>
-    </fieldset>
-    <label class="soon"><input type="checkbox" disabled> <span>Text me when I'm up next</span> <em>Coming soon</em></label>
+
   </div>
 
   <div class="step done" data-step="5" hidden>
@@ -343,7 +339,7 @@ legend{font-weight:700;font-size:14px;margin:14px 0 6px;padding:0}
 </style>
 <section class="host" id="host" hidden>
   <h2>Host view <span class="sync" id="syncDot"></span></h2>
-  <p class="sub">Tap "Text up next" and your phone opens a ready-to-send text from your own number.</p>
+
   <div id="hrows"></div>
   <div class="acts" style="margin-top:12px"><button type="button" id="resetSample">Reset to test acts</button><button type="button" id="clearAll">Clear the list</button></div>
 </section>
@@ -989,14 +985,687 @@ header::before{top:-40px}
 .members .mi svg{width:15px;height:15px}
 .addmem{font:inherit;display:block;width:100%;white-space:nowrap;margin-top:10px;font-size:15px;font-weight:800;padding:10px 6px;border-radius:12px;cursor:pointer;color:var(--accent);background:transparent;border:1.5px dashed color-mix(in srgb,var(--accent) 70%,transparent)}
 #host select.merge{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.2)}
+
+/* v2: "What can you play tonight?" removed; hide old answers */
+.canplay{display:none!important}
+
+/* v2: room to scroll a field above the keyboard */
+#signup.kbroom{padding-bottom:calc(60vh + env(safe-area-inset-bottom))}
+.namesheet{transition:opacity .2s ease,padding-bottom .15s ease}
+
+/* v2: the progress bars already show the step */
+#signup .stepnum{display:none!important}
+#signup [data-step="4"] #dGear{margin-top:22px}
+
+/* v2: spots on the card */
+.cardspots{display:grid;gap:10px;margin-top:10px}
+.cardspots .csrow{display:grid;gap:6px}
+.cardspots .cslab{font-size:15px;font-weight:800;color:#e9dcc4;letter-spacing:.01em}
+.cardspots .spots{margin:0}
+.cardspots .spot.open{box-shadow:0 0 0 1.5px rgba(242,177,52,.7),0 0 18px rgba(242,177,52,.35);animation:spotglow 2.4s ease-in-out infinite}
+@keyframes spotglow{0%,100%{box-shadow:0 0 0 1.5px rgba(242,177,52,.55),0 0 10px rgba(242,177,52,.2)}50%{box-shadow:0 0 0 1.5px rgba(242,177,52,.95),0 0 24px rgba(242,177,52,.5)}}
+@media (prefers-reduced-motion:reduce){.cardspots .spot.open{animation:none}}
+
+/* v2: lineup card layout */
+.slot.v2card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start;padding:16px}
+.slot.v2card > .n{width:40px;height:40px;font-size:18px;margin-top:2px}
+.slot.v2card > .jampanel,.slot.v2card > .stray{grid-column:1 / -1}
+.slot.v2card .who{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px}
+.slot.v2card .who .needs.inl{display:inline-flex!important;flex-wrap:wrap;gap:6px}
+.slot.v2card .who .needs.inl span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent)}
+.slot.v2card .who .needs.inl svg{width:17px;height:17px}
+.slot.v2card .setup .setl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8ab95}
+.slot.v2card .setup .needs{display:flex!important;flex-wrap:wrap;gap:6px}
+.slot.v2card .setup .needs span{width:28px;height:28px;border-radius:8px}
+.slot.v2card .setup .needs svg{width:17px;height:17px}
+.slot.v2card .setup .needs span{color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent)}
+.slot.v2card .gearrow{margin-top:8px}
+.jampanel{margin-top:14px;padding:12px 12px 4px;border-radius:14px;border:1px solid rgba(242,177,52,.35);background:linear-gradient(180deg,rgba(242,177,52,.09),rgba(242,177,52,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.jampanel.kara{border-color:rgba(255,122,198,.4);background:linear-gradient(180deg,rgba(255,122,198,.1),rgba(255,122,198,.02))}
+.jphead{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--accent)}
+.jampanel.kara .jphead{color:#ff7ac6}
+.jphead svg{width:18px;height:18px;flex:none}
+.jphead span{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.jphead small{margin-left:auto;font-size:13px;font-weight:600;color:#b8ab95}
+.jampanel .csrow{display:grid;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.jampanel .csrow:first-of-type{border-top:0;padding-top:0}
+.jampanel .cshead{display:grid;gap:3px}
+.jampanel .cspos{justify-self:start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#120f0b;background:var(--accent);border-radius:999px;padding:3px 9px}
+.jampanel.kara .cspos{background:#ff7ac6}
+.jampanel .cslab{font-size:18px;font-weight:800;color:var(--ink)}
+.jampanel .csmeta{font-size:15px;font-weight:600;color:#d9cdb9}
+.jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jampanel .spot{width:100%;min-height:52px}
+
+.demobar{position:sticky;top:0;z-index:40;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;background:rgba(242,177,52,.92);color:#120f0b}
+
+/* ---- v2: hierarchy ---- */
+#slots .slot.v2card{margin-bottom:18px;padding:18px 16px 16px;background:linear-gradient(180deg,#25211b 0%,#1b1814 100%);border:1px solid #3b342b;box-shadow:0 10px 24px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+#slots .slot.v2card.kara:not(.stage){box-shadow:0 10px 24px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+#slots .slot.v2card .who{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+#slots .slot.v2card > .n{background:#2e2922;color:#f3ece0;border:1px solid #3f382e}
+/* status first: one consistent pill */
+#slots .slot.v2card .tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,177,52,.16);color:var(--accent)!important;border:1px solid rgba(242,177,52,.45)}
+#slots .slot.v2card .onair{margin-bottom:6px}
+/* act type: small label under the name */
+.acttype{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:14px;font-weight:700;color:#ff9bd2}
+.acttype svg{width:15px;height:15px}
+/* players panel: part of the card, set back from the act name */
+#slots .jampanel,#slots .jampanel.kara{margin-top:14px;padding:12px 12px 6px;border:0;border-radius:12px;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+#slots .jphead{margin-bottom:10px;color:#b8ab95}
+#slots .jampanel.kara .jphead{color:#b8ab95}
+#slots .jphead span{font-size:12px;letter-spacing:.12em}
+#slots .jphead small{font-size:13px;color:#8f8473}
+#slots .jampanel .cspos,#slots .jampanel.kara .cspos{padding:0;background:none;border-radius:0;font-size:12px;color:var(--accent)}
+#slots .jampanel.kara .cspos{color:#ff9bd2}
+#slots .jampanel .cslab{font-size:17px}
+#slots .jampanel .csmeta{font-size:14px;color:#b8ab95}
+#slots .jampanel .csrow{border-top-color:rgba(255,255,255,.06)}
+
+/* ---- v2: status tab + name centered on the number ---- */
+#slots .slot.v2card{position:relative}
+#slots .slot.v2card.hasstab{margin-top:26px}
+#slots .slot.v2card > .stab{position:absolute;top:0;left:16px;transform:translateY(-50%);margin:0}
+#slots .slot.v2card > .tag.stab{background:#2a2216;box-shadow:0 0 0 3px #0e0c0a}
+#slots .slot.v2card > .onair.stab{font-size:13px;padding:4px 10px;box-shadow:0 0 0 3px #0e0c0a,0 0 14px rgba(224,72,59,.6)}
+#slots .slot.v2card > .n{align-self:start;margin-top:0}
+#slots .slot.v2card .who{min-height:40px}
+#slots .slot.v2card.stage{border-color:var(--accent);box-shadow:inset 0 0 22px rgba(242,177,52,.3),0 0 0 1px var(--accent),0 0 22px rgba(242,177,52,.28)}
+#slots .slot.v2card.stage > .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---- v2: song list ---- */
+#slots .jampanel,#slots .jampanel.kara{padding:12px 12px 4px}
+#slots .jampanel .csrow{display:grid;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+#slots .jampanel .csrow:first-child{border-top:0;padding-top:2px}
+#slots .jampanel .cshead{display:flex;align-items:flex-start;gap:10px}
+#slots .jampanel .csnum{flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--accent);border:1.5px solid rgba(242,177,52,.6);margin-top:2px}
+#slots .jampanel.kara .csnum{color:#ff9bd2;border-color:rgba(255,155,210,.6)}
+#slots .jampanel .cstxt{display:grid;gap:2px;min-width:0}
+#slots .jampanel .cslab{font-size:17px;font-weight:800;line-height:1.3}
+#slots .jampanel .csorig{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;color:#8fe3a0;border:1px solid rgba(143,227,160,.45)}
+#slots .jampanel .csmeta{font-size:14px;color:#b8ab95}
+#slots .jampanel .csrow:has(.csnum) .spots{margin-left:34px}
+#slots .jampanel .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+#slots .jampanel .spot{min-height:48px;padding:6px 10px 6px 6px}
+#slots .jampanel .spot .stx b{font-size:16px}
+#slots .jampanel .spot.dim{opacity:.5;box-shadow:none;animation:none}
+
+/* v2: karaoke label inline with the singer */
+#slots .slot.v2card .who .acttype{margin:0;font-size:14px}
+
+/* v2: join sheet continuity with the lineup */
+.nscard > p{display:none}
+.nsi .sico{width:28px;height:28px;border-radius:8px;color:var(--ic,var(--accent));background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 35%,transparent);box-sizing:border-box}
+.nsi .sico svg{width:17px;height:17px}
+.nsi.sel{background:color-mix(in srgb,var(--ic,#f2b134) 22%,#1b1814);color:var(--ink);border-color:var(--ic,var(--accent));box-shadow:0 0 16px color-mix(in srgb,var(--ic,#f2b134) 45%,transparent)}
+.nsi.sel .sico{background:var(--ic,var(--accent));color:#120f0b;border-color:var(--ic,var(--accent))}
+
+/* ---- v2: one instrument-button system ---- */
+#slots .who .needs.inl span,#slots .spot .sico,.nsi .sico{width:30px;height:30px;flex:none;box-sizing:border-box;border-radius:8px;display:grid;place-items:center;color:var(--ic,#f2b134);background:color-mix(in srgb,var(--ic,#f2b134) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic,#f2b134) 38%,transparent)}
+#slots .who .needs.inl svg,#slots .spot .sico svg,.nsi .sico svg{width:18px;height:18px}
+#slots .jampanel .spot,.nsi{min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;border-radius:12px;font:inherit;text-align:left}
+#slots .jampanel .spot .stx b,.nsi{font-size:16px;font-weight:800;line-height:1.15}
+/* unpicked choice in the sheet: neutral, like a spot before anyone takes it */
+.nsi{color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:none}
+/* picked choice = exactly what your spot will look like on the card */
+.nsi.sel,#slots .jampanel .spot.taken,#slots .jampanel .spot.mine{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 22%,transparent),color-mix(in srgb,var(--ic) 6%,transparent));border:1px solid color-mix(in srgb,var(--ic) 65%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 30%,transparent)}
+.nsi.sel .sico{color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,transparent);border-color:color-mix(in srgb,var(--ic) 38%,transparent)}
+#slots .jampanel .spot.mine{border-color:var(--ic)}
+
+/* ---- v2: sheet choices = spot buttons ---- */
+.nsinst{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.nsinst[hidden]{display:none!important}
+#slots .jampanel .spot,.nsi{min-height:56px;width:100%;padding:8px 12px 8px 10px;gap:12px}
+#slots .jampanel .spot .stx b,.nsi{font-size:17px}
+#slots .jampanel .spot .sico,.nsi .sico{width:34px;height:34px;border-radius:9px}
+#slots .jampanel .spot .sico svg,.nsi .sico svg{width:20px;height:20px}
+/* every choice carries its color; the picked one lights up */
+.nsi{color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 18%,transparent),color-mix(in srgb,var(--ic) 5%,transparent));border:1px solid color-mix(in srgb,var(--ic) 45%,transparent);box-shadow:none;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.nsi.sel{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 34%,transparent),color-mix(in srgb,var(--ic) 12%,transparent));border:2px solid var(--ic);box-shadow:0 0 22px color-mix(in srgb,var(--ic) 50%,transparent)}
+
+/* ---- v2: nothing stretches wider than it needs to ---- */
+.nscard input#nsName{display:block;width:min(100%,280px);margin-top:14px}
+.nsinst{grid-template-columns:repeat(2,minmax(0,220px))!important;justify-content:start}
+.nsacts{justify-content:flex-end}
+.nsacts button{flex:none;min-width:120px;padding:12px 22px}
+
+/* ---- v2 touch-ups ---- */
+#addStage,#stageWrap{display:none!important}
+#signup #recap{display:none}
+.sheetbar b.hd2{display:flex;align-items:center;gap:10px;min-width:0}
+.sheetbar .hdico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--accent);background:rgba(242,177,52,.14);border:1px solid rgba(242,177,52,.4)}
+.sheetbar .hdico.kara{color:#ff7ac6;background:rgba(255,122,198,.14);border-color:rgba(255,122,198,.45)}
+.sheetbar .hdico svg{width:20px;height:20px}
+.sheetbar .hdt{display:grid;line-height:1.1;min-width:0}
+.sheetbar .hdt small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b8ab95}
+.sheetbar .hdt > span:not(.hdchev){font-size:19px;font-weight:800;white-space:nowrap}
+.sheetbar b.hd2{cursor:pointer}
+.sheetbar .hdt{grid-template-columns:auto auto;column-gap:6px;align-items:center}
+.sheetbar .hdt small{grid-column:1 / -1}
+.sheetbar .hdchev{color:var(--accent);display:grid}
+.sheetbar .hdchev svg{width:18px;height:18px}
+/* nothing wider than it needs to be */
+#signup [data-step="4"] #names{max-width:340px}
+#signup [data-step="4"] .addsoc{display:inline-flex;width:auto;max-width:100%;padding-left:18px;padding-right:18px}
+#signup [data-step="4"] #addSoc,#signup [data-step="4"] #addBand{display:flex;width:fit-content}
+#signup [data-step="4"] #addSoc[hidden],#signup [data-step="4"] #addBand[hidden]{display:none}
+.sheetbar button.hdchg{width:auto;height:auto;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;color:var(--accent);background:transparent;border:1px solid rgba(242,177,52,.5)}
+.sheetbar #closeSign{position:relative;width:48px;height:48px;font-size:22px;touch-action:manipulation}
+.sheetbar #closeSign::before{content:"";position:absolute;inset:-10px}
+/* an invisible "Exit TV view" button was sitting on top of the close button */
+body:not(.tvmode) .tvexit{display:none!important}
+/* '+' badge drawn as a cross so it sits dead center */
+.spot.open .sico::after,.needs span.plus::after{content:""!important;width:16px!important;height:16px!important;background:linear-gradient(#120f0b,#120f0b) center/8px 2px no-repeat,linear-gradient(#120f0b,#120f0b) center/2px 8px no-repeat,var(--accent)!important}
+/* song numbers line up with their titles */
+#slots .jampanel .cshead{align-items:flex-start}
+#slots .jampanel .cslab{line-height:24px}
+#slots .jampanel .csnum{margin-top:0}
+#slots .jampanel .csorig{line-height:16px;vertical-align:middle}
+
+/* v2: your spot glows briefly after it moves into place */
+#slots .spot.justin{animation:justin 2.2s ease-out .35s 1 both}
+@keyframes justin{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ic,#f2b134) 70%,transparent),0 0 26px color-mix(in srgb,var(--ic,#f2b134) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent,0 0 14px color-mix(in srgb,var(--ic,#f2b134) 30%,transparent)}}
+
+/* ---- v2: join sheet layout pass ---- */
+.nscard{padding:26px 20px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.nscard > b{display:block;font-size:22px;line-height:1.25;text-wrap:balance;max-width:300px;margin:0 auto}
+.nscard input#nsName{width:min(100%,260px);margin:18px auto 0;text-align:center}
+/* instrument buttons: the exact size of the spots on the lineup */
+#slots .jampanel .spots{grid-template-columns:repeat(2,minmax(0,128px))!important;gap:10px}
+.nsinst{grid-template-columns:repeat(2,128px)!important;justify-content:center!important;gap:10px!important;margin:20px auto 0!important}
+#slots .jampanel .spot,.nsi{width:100%!important;max-width:128px;min-height:60px!important;padding:8px 10px 8px 8px!important;gap:10px!important;text-align:left}
+#slots .jampanel .spot .stx b,.nsi{font-size:16px!important;line-height:1.15}
+/* actions centered under everything, equal width */
+.nsacts{justify-content:center!important;gap:10px;margin-top:22px}
+.nsacts button{flex:none;width:128px;min-width:0;padding:13px 0}
+
+#slots .jampanel,#slots .jampanel.kara{padding-left:10px;padding-right:10px}
+#slots .jampanel .csrow:has(.csnum) .spots{margin-left:32px}
+
+/* ===== v2: other screens ===== */
+/* -- one instrument tile everywhere in the sign-up -- */
+#signup .boxes label.check.hasic,#signup .chips .chip.hasic span{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  width:100%!important;max-width:128px;min-height:60px!important;box-sizing:border-box;padding:8px 10px 8px 8px!important;border-radius:12px!important;text-align:left!important;
+  font-size:16px!important;font-weight:800!important;line-height:1.15!important;color:var(--ink)!important;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 18%,transparent),color-mix(in srgb,var(--ic) 5%,transparent))!important;
+  border:1px solid color-mix(in srgb,var(--ic) 45%,transparent)!important;box-shadow:none!important}
+#signup .boxes label.check.hasic .cico,#signup .chips .chip.hasic span svg{flex:none;width:34px!important;height:34px!important;box-sizing:border-box;padding:7px;border-radius:9px;margin:0!important;
+  color:var(--ic)!important;background:color-mix(in srgb,var(--ic) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic) 38%,transparent);filter:none!important}
+#signup .boxes label.check.hasic .cico svg{width:20px;height:20px}
+#signup .boxes label.check.hasic:has(input:checked),#signup .chips .chip.hasic input:checked+span{
+  color:var(--ink)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 34%,transparent),color-mix(in srgb,var(--ic) 12%,transparent))!important;
+  border:2px solid var(--ic)!important;box-shadow:0 0 22px color-mix(in srgb,var(--ic) 50%,transparent)!important}
+#signup .boxes label.check.hasic:has(input:checked) .cico,#signup .chips .chip.hasic input:checked+span svg{color:var(--ic)!important}
+#signup .boxes label.check.hasic::after,#signup .boxes label.check.hasic::before{display:none!important}
+#signup .boxes:has(label.check.hasic){display:grid!important;grid-template-columns:repeat(auto-fill,128px)!important;gap:10px!important;justify-content:start}
+#signup .chips{grid-template-columns:repeat(2,minmax(0,128px))!important;justify-content:start}
+#signup .chips .chip.hasic span i{font-style:normal}
+/* "Just me" / "Invite players" share the same size */
+#signup .chips .chip.me span,#signup .chips .addp{min-height:60px;max-width:128px;width:100%;box-sizing:border-box}
+/* -- song rows: number like the lineup, no repeated question -- */
+#signup .songrow .cq{display:none!important}
+#signup .songrow .snb{width:28px!important;height:28px!important;font-size:14px!important;background:transparent!important;color:var(--accent)!important;border:1.5px solid rgba(242,177,52,.6)!important;box-shadow:none!important}
+#signup #perSongQ{font-size:15px;font-weight:700;color:#b8ab95;margin:0 0 8px}
+/* -- fields and buttons only as wide as they need -- */
+#signup #song,#signup #artist,#signup #what,#signup #otherGear{max-width:340px}
+#signup .nav{justify-content:space-between}
+#signup .nav .btn{flex:none!important;width:auto!important;min-width:150px;padding-left:28px;padding-right:28px}
+#signup .nav .back{flex:none!important;width:auto!important}
+#signup .step.done .btn,#signup [data-step="5"] ~ .nav .btn{min-width:160px}
+#want .check.full{max-width:268px}
+/* -- TVs: same colors, amber + '+' = open -- */
+#tv .needs span.ictile,#stage .needs span.ictile{color:var(--ic)!important;background:color-mix(in srgb,var(--ic) 14%,transparent)!important;border:1px solid color-mix(in srgb,var(--ic) 45%,transparent)!important;box-shadow:0 0 1.2vw color-mix(in srgb,var(--ic) 30%,transparent)!important}
+#tv .tvside .needs span.ictile{filter:drop-shadow(0 0 1vw color-mix(in srgb,var(--ic) 55%,transparent))}
+.tvtile.got{border-color:color-mix(in srgb,var(--ic) 65%,transparent)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 22%,transparent),color-mix(in srgb,var(--ic) 6%,transparent))!important;box-shadow:0 0 1.6vw color-mix(in srgb,var(--ic) 30%,transparent)!important}
+.tvtile.got .sico{background:color-mix(in srgb,var(--ic) 20%,transparent)!important;color:var(--ic)!important}
+.tvtile .sico{border-radius:.7em!important;position:relative}
+.tvtile.open .sico::after{content:"";position:absolute;right:-.35em;top:-.35em;width:1.1em;height:1.1em;border-radius:50%;background:linear-gradient(#120f0b,#120f0b) center/.55em .14em no-repeat,linear-gradient(#120f0b,#120f0b) center/.14em .55em no-repeat,var(--accent);box-shadow:0 0 .6em rgba(242,177,52,.6)}
+/* -- host view: tidy rows, compact buttons -- */
+#host .hrow .acts{display:flex;flex-wrap:wrap;gap:8px}
+#host .hrow .acts button{flex:none;width:auto}
+#host .hrow .needs span.ictile{color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic) 38%,transparent);border-radius:8px}
+#host .hrow .needs span.plus{display:none}
+
+/* v2 pages: second pass */
+#signup .chips .chip.me span,#signup .chips .addp span{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-height:60px!important;padding:8px 10px 8px 8px!important;border-radius:12px!important;font-size:16px!important;font-weight:800!important;text-align:left!important;box-sizing:border-box}
+#signup .chips .chip.me span svg,#signup .chips .addp span svg{flex:none;width:34px!important;height:34px!important;box-sizing:border-box;padding:7px;border-radius:9px;background:rgba(255,255,255,.08)}
+#signup .chips .addp{max-width:128px}
+#signup input#song,#signup input#artist,#signup input#what,#signup input#otherGear,#signup .sart,#signup .sdin input{max-width:340px!important}
+#signup .oc{grid-template-columns:repeat(2,128px)!important;justify-content:start}
+#signup .oc button{min-height:48px;font-size:16px}
+/* picked vs not: clear difference, same rule on every screen */
+#signup .boxes label.check.hasic,#signup .chips .chip.hasic span,.nsi{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 11%,transparent),color-mix(in srgb,var(--ic) 3%,transparent))!important;border:1px solid color-mix(in srgb,var(--ic) 32%,transparent)!important}
+#signup .boxes label.check.hasic:has(input:checked),#signup .chips .chip.hasic input:checked+span,.nsi.sel{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 40%,transparent),color-mix(in srgb,var(--ic) 14%,transparent))!important;border:2px solid var(--ic)!important;box-shadow:0 0 22px color-mix(in srgb,var(--ic) 55%,transparent)!important}
+
+#host .hrow .onair{white-space:nowrap}
+
+/* host: the active "On stage" button already shows the state */
+#host .hrow .top > .onair{display:none}
+/* done screen: one centered button */
+#signup.isdone .nav{justify-content:center}
+
+/* ---- v2: on-stage TV card: calmer glow, boxed tiles, more room ---- */
+#tv .tvcard.now{padding:3.4em 4vw 2.6em;gap:1.8em;margin-top:2em}
+#tv .tvcard.now .tvhero{gap:2.6em}
+/* the act's own instruments: tiles, gentle glow */
+#tv .tvcard.now .tvside .needs span.ictile{width:5.2em!important;height:5.2em!important;border-radius:1.2em!important;filter:none!important;box-shadow:0 0 .8vw color-mix(in srgb,var(--ic) 22%,transparent)!important}
+#tv .tvcard.now .tvside .needs span.ictile svg{width:3em;height:3em}
+#tv .needs span.ictile{box-shadow:0 0 .5vw color-mix(in srgb,var(--ic) 18%,transparent)!important}
+/* players and open spots: same boxed tile as the rows below, smaller than before */
+#tv .tvcard.now .tvwants{gap:1em;justify-content:center}
+#tv .tvtile{background:rgba(255,255,255,.03)!important;border:1px solid rgba(242,177,52,.55)!important;box-shadow:0 0 .6vw rgba(242,177,52,.15)!important;padding:.5em 1.1em .5em .55em!important;gap:.6em!important;border-radius:1em!important}
+#tv .tvtile.got{background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 20%,transparent),color-mix(in srgb,var(--ic) 6%,transparent))!important;border-color:color-mix(in srgb,var(--ic) 60%,transparent)!important;box-shadow:0 0 .6vw color-mix(in srgb,var(--ic) 18%,transparent)!important}
+#tv .tvtile .sico{width:2.6em!important;height:2.6em!important;border-radius:.6em!important;filter:none!important;background:color-mix(in srgb,var(--ic,#f2b134) 16%,transparent)!important;color:var(--ic,#f2b134)!important}
+#tv .tvtile .sico svg{width:1.6em!important;height:1.6em!important}
+#tv .tvtile .stx b{font-size:1.6em!important;text-shadow:none!important}
+#tv .tvtile.open .stx b{color:var(--accent)!important}
+#tv .tvcard.now .tvtile .stx b{font-size:1.9em!important}
+#tv .tvcard.now .tvtile .sico{width:3em!important;height:3em!important}
+#tv .tvcard.now .tvtile .sico svg{width:1.8em!important;height:1.8em!important}
+
+/* ===== v2: lineup TV in columns: sidebar | headliner + up next | the rest ===== */
+body.tvmode #tv.v3{grid-template-columns:19vw minmax(0,1fr);grid-template-rows:minmax(0,1fr)!important;column-gap:2.6vw;padding:2.4vw 2.6vw}
+#tv.v3 .tvside3{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.2vw;padding-top:.6vw;min-height:0}
+#tv.v3 .tvtop{flex-direction:column;gap:1.2vw}
+#tv.v3 .tvtitle b{font-size:2.6em}
+#tv.v3 .tvhow{display:grid;gap:.4em;margin-top:auto}
+#tv.v3 .tvhow b{font-size:2.3em;font-weight:900;color:var(--ink)}
+#tv.v3 .tvhow span{font-size:1.6em;font-weight:600;color:var(--muted)}
+#tv.v3 .tvqr{width:15vw;height:15vw;border-radius:1.4vw;padding:.7vw;background:#fff8ea;box-shadow:0 0 0 .3vw rgba(242,177,52,.85),0 0 2.4vw rgba(242,177,52,.35);margin-bottom:auto}
+#tv.v3 .tvmain{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:2.2vw;min-height:0}
+#tv.v3 .tvcol{display:flex;flex-direction:column;gap:1.4vw;min-height:0;min-width:0}
+#tv.v3 .tvcol.mid #tvNow{flex:1 1 auto;margin-top:2.2vw;min-height:0}
+#tv.v3 .tvcol.mid .tvfoot{flex:none;font-size:1.5em;flex-wrap:wrap;white-space:normal}
+#tv.v3 .tvup{flex:none}
+#tv.v3 .tvcol.right{padding-top:2.2vw}
+#tv.v3 .tvcol.right .tvq{flex:1;opacity:1;gap:1vw}
+#tv.v3 .tvqempty{font-size:1.6em;color:var(--muted);text-align:center;padding:2vw}
+#tv.v3 .tvcard.now .tvname{font-size:5.6em}
+#tv.v3 .tvcard.now .tvwants{flex-wrap:wrap;justify-content:center;row-gap:1em}
+
+/* v2 TV columns: rows wrap their players under the name in the narrower columns */
+#tv.v3 .tvcard.row{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:1.3vw;row-gap:.7vw;padding:.8vw 1.6vw!important}
+#tv.v3 .tvcard.row .tvname{flex:0 1 auto;min-width:0}
+#tv.v3 .tvcard.row .tvwants{flex:1 0 100%;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;gap:.7vw;padding-left:4.2vw}
+#tv.v3 .tvup .tvcard.row .tvwants{padding-left:0}
+/* headliner fits its column */
+#tv.v3 .tvcard.now .tvname{font-size:4.6em!important;white-space:nowrap}
+#tv.v3 .tvcard.now .tvhero{gap:1.6em;grid-template-columns:auto minmax(0,auto) auto;justify-content:center}
+#tv.v3 .tvcard.now .tvside .needs span.ictile{width:4.2em!important;height:4.2em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile svg{width:2.5em;height:2.5em}
+#tv.v3 .tvcard.now .tvlabel{font-size:1.9em}
+
+/* headliner: name on its own line, their instruments in a row beneath */
+#tv.v3 .tvcard.now .tvhero{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.2em 1em}
+#tv.v3 .tvcard.now .tvnamebox{flex:1 0 100%;order:0;text-align:center}
+#tv.v3 .tvcard.now .tvside{order:1;justify-self:auto}
+#tv.v3 .tvcard.now .tvside .needs{gap:1em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile{width:3.4em!important;height:3.4em!important}
+#tv.v3 .tvcard.now .tvside .needs span.ictile svg{width:2em;height:2em}
+#tv.v3 .tvcard.row .tvname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== v2 lineup TV: quiet typographic layout ===== */
+body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;padding:0!important;gap:0!important;font-size:1vw;background:radial-gradient(80vw 60vw at 45% 30%,#24160f 0%,#120c0a 55%,#0b0809 100%)}
+#tv.l3 .l3old{display:none!important}
+#tv.l3 .l3bar{display:flex;flex-direction:column;align-items:center;text-align:center;padding:3.4vw 2vw 3vw;gap:2vw;background:linear-gradient(170deg,#f6c25a 0%,#f2b134 38%,#e48a2c 100%);color:#1c120a;box-shadow:inset -.25vw 0 0 rgba(255,236,190,.35),0 0 4vw rgba(242,140,40,.25)}
+#tv.l3 .l3brand{display:flex;flex-direction:column;align-items:center;gap:1vw}
+#tv.l3 .l3brand img{width:4.4vw;height:auto;filter:brightness(0) saturate(100%) opacity(.82)}
+#tv.l3 .l3brand b{font-size:2.3em;font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+#tv.l3 .l3how{display:grid;gap:.3em;margin-top:auto}
+#tv.l3 .l3how b{font-size:1.75em;font-weight:900}
+#tv.l3 .l3how span{font-size:1.2em;font-weight:600;opacity:.75}
+#tv.l3 .l3qr{width:12.5vw;height:12.5vw;border-radius:1vw;padding:.6vw;background:#fff8ea;box-shadow:0 .5vw 1.6vw rgba(80,35,0,.35);margin-bottom:auto}
+#tv.l3 .l3main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:3.4vw 3.6vw 3vw;min-height:0}
+#tv.l3 .l3mid{display:flex;flex-direction:column;gap:2.4vw;min-height:0}
+#tv.l3 .l3tag{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;font-size:1em;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ff6a5c}
+#tv.l3 .l3tag::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor;box-shadow:0 0 .8em currentColor}
+#tv.l3 .l3tag.next{color:#f2b134}
+#tv.l3 .l3tag.next::before{box-shadow:none}
+#tv.l3 .l3now{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.4vw;padding:2.6vw 2.8vw;border-radius:1.6vw;background:linear-gradient(160deg,rgba(255,110,80,.08),rgba(255,255,255,.015) 60%);border:1px solid rgba(255,120,95,.28);box-shadow:0 0 3vw rgba(255,80,60,.07);position:relative}
+#tv.l3 .l3now>.l3tag{position:absolute;top:2.4vw;left:2.8vw}
+#tv.l3 .l3namerow{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em}
+#tv.l3 .l3now .l3name{font-size:3.6em;font-weight:900;line-height:1.05;letter-spacing:-.01em;color:#fbf3e6}
+#tv.l3 .l3fr{font-family:"Yellowtail","Brush Script MT",cursive;font-size:2.2em;color:#f2b134;margin-top:-.5em;line-height:1}
+#tv.l3 .l3own{display:inline-flex;gap:.45em}
+#tv.l3 .l3ic{--c:#f3ece0;display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:.55em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);position:relative;flex:none}
+#tv.l3 .l3ic svg{width:1.3em;height:1.3em}
+#tv.l3 .l3ic.open{border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+#tv.l3 .l3ic.open::after{content:"+";position:absolute;top:-.45em;right:-.45em;width:1em;height:1em;border-radius:50%;background:#f2b134;color:#1c120a;font-size:.8em;font-weight:900;display:grid;place-items:center;line-height:1}
+#tv.l3 .l3pl{display:flex;flex-wrap:wrap;gap:.7em 1.6em;align-items:center}
+#tv.l3 .l3p{display:inline-flex;align-items:center;gap:.55em}
+#tv.l3 .l3p b{font-size:1.3em;font-weight:700;color:#efe5d6}
+#tv.l3 .l3p.open b{color:#f2b134}
+#tv.l3 .l3soc{display:flex;gap:1.6em;font-size:1.05em;color:var(--muted);flex-wrap:wrap}
+#tv.l3 .l3soc a,#tv.l3 .l3soc span{color:inherit}
+#tv.l3 .l3soc svg{width:1.1em;height:1.1em;vertical-align:-.15em}
+#tv.l3 .l3now .tvempty{font-size:1.6em;color:var(--muted);text-align:center}
+#tv.l3 .l3now .tvempty.cd b{font-size:3em}
+#tv.l3 .l3now .tvempty.cd small{font-size:.6em}
+#tv.l3 .l3up{flex:none;display:flex;flex-direction:column;gap:1vw;padding:0 2.8vw}
+#tv.l3 .l3up .l3name{font-size:2.2em;font-weight:800;color:#f6efe4}
+#tv.l3 .l3up .l3p b{font-size:1.1em}
+#tv.l3 .l3list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-top:.4vw}
+#tv.l3 .l3row{display:flex;align-items:center;gap:1.1em;padding:1.05vw .2vw;border-bottom:1px solid rgba(255,240,220,.08)}
+#tv.l3 .l3row:first-child{border-top:1px solid rgba(255,240,220,.08)}
+#tv.l3 .l3num{width:1.6em;font-size:1.2em;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;flex:none}
+#tv.l3 .l3rname{font-size:1.55em;font-weight:800;color:#f2eadc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tv.l3 .l3row .l3ic{width:1.8em;height:1.8em}
+#tv.l3 .l3row .l3ic svg{width:1.1em;height:1.1em}
+#tv.l3 .l3row .l3pl{margin-left:auto;flex:none;gap:.6em}
+#tv.l3 .l3more{padding:1.2vw .2vw;font-size:1.15em;color:var(--muted);font-weight:600}
+
+/* v2 TV: up next gets its own share of the column; karaoke players-needed cue */
+#tv.l3 .l3mid{gap:1.8vw}
+#tv.l3 .l3now{flex:1.75 1 0}
+#tv.l3 .l3up{flex:1 1 0;justify-content:center;padding:1.8vw 2.8vw;border-radius:1.6vw;background:linear-gradient(160deg,rgba(242,177,52,.06),rgba(255,255,255,.01) 60%);border:1px solid rgba(242,177,52,.18);gap:1.2vw;min-height:0}
+#tv.l3 .l3up .l3name{font-size:2.6em}
+#tv.l3 .l3up .l3p b{font-size:1.2em}
+#tv.l3 .l3how small{font-size:1em;font-weight:600;opacity:.7;line-height:1.35;margin-top:.5em;max-width:15em;justify-self:center}
+#tv.l3 .l3need{font-size:1.1em;font-weight:800;color:#f2b134;white-space:nowrap;letter-spacing:.02em}
+#tv.l3 .l3row .l3need{font-size:1em;margin-right:.2em}
+#tv.l3 .l3pl .l3need{align-self:center}
+
+#tv.l3 .l3row{flex-wrap:wrap;row-gap:.6vw}
+#tv.l3 .l3rname{flex:0 1 auto;max-width:100%}
+#tv.l3 .l3row .l3pl{flex-wrap:nowrap}
+#tv.l3 .l3grp{display:inline-flex;align-items:center;gap:.7em}
+#tv.l3 .l3grp .l3need{margin-right:.3em}
+
+#tv.l3 .l3right{display:flex;flex-direction:column;min-height:0;gap:1vw}
+#tv.l3 .l3right .l3list{flex:1}
+#tv.l3 .l3lhead{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.2em;padding:0 .2vw}
+#tv.l3 .l3lhead[hidden]{display:flex!important;visibility:hidden}
+#tv.l3 .l3lhead b{font-size:1.05em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f2b134}
+#tv.l3 .l3lhead span{font-size:1em;font-weight:600;color:var(--muted)}
+
+/* players-needed tooltip, bottom right, pointing up at the open-spot column */
+#tv.l3 .l3right{position:relative}
+#tv.l3 .l3right .l3list{padding-bottom:9vw}
+#tv.l3 .l3tip{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:1em 1.4em 1em 1.1em;border-radius:1em;background:rgba(40,28,16,.92);border:1px solid rgba(242,177,52,.55);box-shadow:0 0 2vw rgba(242,177,52,.12),0 .6vw 1.6vw rgba(0,0,0,.4)}
+#tv.l3 .l3tip[hidden]{display:none!important}
+#tv.l3 .l3tip::after{content:"";position:absolute;right:1.15em;top:-.75em;width:1.3em;height:1.3em;background:rgba(40,28,16,1);border-left:1px solid rgba(242,177,52,.55);border-top:1px solid rgba(242,177,52,.55);transform:rotate(45deg);border-top-left-radius:.25em}
+#tv.l3 .l3tip>div{display:grid;gap:.15em}
+#tv.l3 .l3tip b{font-size:1.05em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f2b134}
+#tv.l3 .l3tip span:not(.l3ic){font-size:1em;font-weight:600;color:#e6dccb}
+#tv.l3 .l3tip .l3ic{width:2.2em;height:2.2em}
+
+/* rail: tooltip -> each open-spot row */
+#tv.l3 .l3tip::after{display:none}
+#tv.l3 .l3rail{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#tv.l3 .l3rl{fill:none;stroke:rgba(242,177,52,.55);stroke-width:2}
+#tv.l3 .l3rt{stroke:rgba(242,177,52,.45);stroke-width:2;stroke-dasharray:3 4}
+#tv.l3 .l3rn{fill:#f2b134;filter:drop-shadow(0 0 6px rgba(242,177,52,.7))}
+
+/* v2 phone list: condensed cards */
+.v2card.condable{cursor:pointer}
+.v2card.cond .jampanel{display:none}
+.v2card.condable{position:relative}
+.v2card.condable>.body>.who{padding-right:30px}
+.v2card .crow{display:flex;align-items:center;gap:8px;width:100%;flex-basis:100%;margin-top:6px}
+.v2card .crow .needs.inl{margin:0}
+.v2card .crow .cmini{margin-left:auto}
+.v2card.condable>.cchev{position:absolute;right:12px;top:50%;margin-top:-13px}
+.v2card.condable:not(.cond)>.cchev{top:25px;margin-top:0}
+.v2card .cmini{display:inline-flex;gap:8px}
+.v2card .cmic{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#f2b134;background:rgba(242,177,52,.1);border:1px dashed rgba(242,177,52,.6)}
+.v2card .cmic .sico{display:contents}
+.v2card .cmic svg{width:18px;height:18px}
+.v2card .cmic::after{content:"+";position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#f2b134;color:#1c120a;font-size:12px;font-weight:900;line-height:14px;text-align:center}
+.v2card:not(.cond) .cmini{display:none}
+.v2card .cchev{display:grid;place-items:center;width:26px;height:26px;color:var(--muted);transition:transform .3s ease}
+.v2card .cchev svg{width:20px;height:20px}
+.v2card:not(.cond) .cchev{transform:rotate(180deg)}
+
+/* v2: one name field, real name // stage name */
+#signup .namebox{position:relative;display:flex;align-items:center;max-width:340px;box-sizing:border-box;padding:0 18px;border-radius:16px;border:1.5px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.03);transition:border-color .2s,box-shadow .2s;cursor:text}
+#signup .namebox.foc{border-color:rgba(242,177,52,.7);box-shadow:0 0 0 3px rgba(242,177,52,.12)}
+#signup .namebox input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none;padding:16px 0!important;margin:0;min-width:0;font:inherit;font-size:20px;border-radius:0}
+#signup .namebox #names{flex:none;max-width:68%}
+#signup .namebox #stagename{flex:1 1 auto;width:0}
+#signup .namebox .nsep{flex:none;padding:0 .4em;font-size:20px;font-weight:700;color:var(--muted);opacity:.8;user-select:none}
+#signup .namebox.stg .nsep{color:#f2b134;opacity:1}
+#signup .namebox .nmeas{position:absolute;visibility:hidden;white-space:pre;font-size:20px;font-family:inherit;font-weight:inherit;left:-9999px}
+
+/* v2 step 2: centered question + name field, checkbox extras split down the middle, tiles sized like the list */
+#signup [data-step="4"] h2{text-align:center}
+#signup .namebox{margin-left:auto;margin-right:auto;width:100%}
+#signup .optrow{display:grid;grid-template-columns:repeat(2,minmax(0,156px));justify-content:center;gap:12px;margin:16px auto 4px}
+#signup .optrow .optchk[hidden]{display:none}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,156px)}
+#signup .optchk{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:15px;font-weight:700;line-height:1.25;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+#signup .optchk input{position:absolute;opacity:0;pointer-events:none}
+#signup .optchk .obox{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(242,177,52,.7);display:grid;place-items:center;transition:background .2s}
+#signup .optchk .obox::after{content:"";width:6px;height:11px;border:solid #1c120a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0;transition:opacity .15s}
+#signup .optchk:has(input:checked){border-color:rgba(242,177,52,.75);background:rgba(242,177,52,.1);box-shadow:0 0 14px rgba(242,177,52,.15)}
+#signup .optchk:has(input:checked) .obox{background:#f2b134;border-color:#f2b134}
+#signup .optchk:has(input:checked) .obox::after{opacity:1}
+#signup .optchk:has(input:focus-visible){outline:2px solid #f2b134;outline-offset:2px}
+#signup #addSoc.off{display:none!important}
+#signup [data-step="4"] #socRows,#signup [data-step="4"] .bandwrap{max-width:340px;margin-left:auto;margin-right:auto}
+#signup [data-step="4"] #addSoc{display:block;margin-left:auto;margin-right:auto}
+#signup [data-step="4"] #addBand{display:none!important}
+#signup #dGear legend.bigq{text-align:center;width:100%}
+#signup #dGear legend.bigq small{display:block}
+#signup #gear.boxes{grid-template-columns:repeat(2,128px)!important;justify-content:center}
+#signup #gear label.check{height:60px;min-height:60px!important;box-sizing:border-box}
+
+/* extras a bit wider so they read in two lines; the form's nav anchors the page: Back stays compact, Next takes the rest */
+#signup .optrow{grid-template-columns:repeat(2,minmax(0,172px))}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,172px)}
+#signup .nav{display:grid!important;grid-template-columns:auto 1fr;gap:12px}
+#signup .nav .back[hidden]+.btn{grid-column:1 / -1}
+#signup .nav .btn{width:100%!important;min-width:0}
+
+/* the band checkbox is the on/off now */
+#signup [data-step="4"] #bandX{display:none!important}
+
+/* extras: plain round toggles, no box around them */
+#signup .optrow{gap:8px 22px;margin:14px auto 6px;grid-template-columns:repeat(2,auto)!important}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:auto!important}
+#signup .optchk,#signup .optchk:has(input:checked){border:0!important;background:none!important;box-shadow:none!important;padding:8px 2px!important;white-space:nowrap;font-size:16px}
+#signup .optchk .obox{width:22px;height:22px;border-radius:50%;border:2px solid rgba(242,177,52,.75);background:none}
+#signup .optchk .obox::after{content:"";width:10px;height:10px;border:0;border-radius:50%;background:#f2b134;transform:scale(.3);opacity:0;transition:transform .2s,opacity .2s}
+#signup .optchk:has(input:checked) .obox{background:none;border-color:#f2b134;box-shadow:0 0 10px rgba(242,177,52,.35)}
+#signup .optchk:has(input:checked) .obox::after{opacity:1;transform:scale(1)}
+#signup .optchk:has(input:checked) span:last-child{color:#f2b134}
+
+#signup .optrow{grid-template-columns:repeat(2,minmax(0,160px))!important;gap:8px 18px;max-width:340px}
+#signup .optrow:has(.optchk[hidden]){grid-template-columns:minmax(0,160px)!important}
+#signup .optchk,#signup .optchk:has(input:checked){white-space:normal;line-height:1.25}
+
+/* ===== v2: headings big and bold; no boxes inside boxes ===== */
+#signup .step h2,#signup legend.bigq,#signup #jamQ{display:block;width:100%;text-align:center;font-size:29px!important;font-weight:900!important;line-height:1.1!important;letter-spacing:-.015em;color:#fff6e8!important;text-shadow:0 0 22px rgba(255,214,150,.18);margin:6px 0 16px!important}
+#signup #dGear legend.bigq{margin-top:30px!important}
+/* icons sit straight on their tile: no inner square */
+#slots .jampanel .spot .sico,#slots .spot .sico,.nsi .sico,#signup .boxes label.check .cico,#signup label.check.hasico .cico{background:none!important;border:0!important;box-shadow:none!important;width:28px!important;height:28px!important;border-radius:0!important}
+#slots .spot .sico svg,.nsi .sico svg,#signup .boxes label.check .cico svg{width:26px!important;height:26px!important}
+#signup .chips .chip.me span svg,#signup .chips .addp span svg,#signup .songrow .chip span svg{background:none!important;padding:0!important;width:26px!important;height:26px!important;border-radius:0!important}
+/* Your set: no outer panel, no box per song; a big number leads each song */
+#signup .tray .in,#signup #jams.bandonly .tray .in{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+#signup #perSongQ{text-align:center;margin:-8px 0 6px!important}
+#signup .songrow{display:grid!important;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:start;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:18px 0 0!important;margin:0!important}
+#signup .songrow + .songrow{margin-top:26px!important;padding-top:26px!important;border-top:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,rgba(242,177,52,.35),transparent) 1!important}
+#signup .songrow + .songrow::before{display:none!important}
+#signup .songrow:first-of-type{border-top:0!important}
+#signup .songrow > *{grid-column:2;margin-top:0!important}
+#signup .songrow > * + *:not(.snb){margin-top:12px!important}
+#signup .songrow .snb{grid-column:1!important;grid-row:1 / span 6;position:static!important;transform:none!important;width:auto!important;height:auto!important;border:0!important;background:none!important;font-size:38px!important;font-weight:900!important;line-height:1!important;color:#f2b134!important;text-shadow:0 0 16px rgba(242,177,52,.45);text-align:center;margin:8px 0 0!important}
+#signup .songrow .chips{grid-template-columns:repeat(2,128px)!important;justify-content:start}
+#signup .songrow .stl,#signup .songrow .oc{margin-top:14px!important}
+#signup .songt::placeholder,#signup .sart::placeholder{text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+/* Original / Cover as one two-part switch */
+#signup .songrow.players .oc{display:inline-grid!important;grid-template-columns:1fr 1fr;width:266px;max-width:100%;gap:0!important;border:1px solid rgba(255,255,255,.14);border-radius:999px;overflow:hidden;padding:3px;background:rgba(255,255,255,.03)}
+#signup .songrow .oc button{border:0!important;border-radius:999px!important;background:none!important;min-height:42px!important;box-shadow:none!important;color:#d9ccb8;font-weight:800}
+#signup .songrow .oc button.sel{background:#f2b134!important;color:#1c120a!important}
+
+#signup .chips .chip.me span svg,#signup .chips .addp span svg{border:0!important;outline:0!important;box-shadow:none!important}
+#signup .songrow + .songrow{margin-top:16px!important;padding-top:20px!important}
+
+#signup .songrow{row-gap:0!important}
+
+/* one song to start */
+#signup .songrow[hidden]{display:none!important}
+#signup .addsong{display:block;width:fit-content!important;max-width:100%;padding-left:26px!important;padding-right:26px!important;margin:22px auto 4px!important}
+/* icons on phone tiles: larger, finer line */
+#slots .spot .sico svg,.nsi .sico svg,#signup .boxes label.check .cico svg,#signup .chips .chip span svg,#signup .chips .addp span svg{width:32px!important;height:32px!important;stroke-width:1.35}
+#slots .jampanel .spot .sico,#slots .spot .sico,.nsi .sico,#signup .boxes label.check .cico,#signup label.check.hasico .cico{width:34px!important;height:34px!important}
+#slots .who .needs.inl span svg,.v2card .cmic svg{stroke-width:1.5}
+
+/* edit your own act */
+.v2card .cedit{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid rgba(242,177,52,.55);background:rgba(242,177,52,.08);color:#f2b134;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.v2card .cedit svg{width:16px;height:16px}
+#signup.editing #optBand{display:none!important}
+#signup.editing .optrow{grid-template-columns:minmax(0,160px)!important}
+#signup #perSongQ{font-size:15px!important;font-weight:600!important;color:#c9bca6!important;max-width:300px;margin:-6px auto 8px!important;line-height:1.35}
+
+/* ===== v2 pass 1: left-aligned, one column, calmer controls ===== */
+#signup .step h2,#signup legend.bigq,#signup #jamQ{text-align:left!important;text-shadow:none!important;font-size:30px!important;margin:4px 0 14px!important}
+#signup #dGear legend.bigq{margin-top:28px!important}
+#signup #perSongQ{text-align:left!important;margin:-6px 0 10px!important;max-width:none}
+/* name and stage name: two plain fields */
+#signup .namebox{display:grid!important;gap:10px;max-width:none!important;width:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#signup .namebox .nsep{display:none!important}
+#signup .namebox input{width:100%!important;max-width:none!important;box-sizing:border-box;padding:15px 16px!important;border-radius:14px!important;border:1.5px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.04)!important;font-size:18px!important}
+#signup .namebox input:focus{border-color:rgba(255,246,232,.55)!important;box-shadow:0 0 0 3px rgba(255,246,232,.08)!important}
+/* optional extras: quiet, stacked, left */
+#signup .optrow{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px!important;margin:12px 0 0!important;max-width:none!important}
+#signup .optchk,#signup .optchk:has(input:checked){white-space:nowrap!important;padding:8px 0!important;font-size:16px}
+#signup .optchk:has(input:checked) span:last-child{color:var(--ink)}
+#signup .optchk .obox{border-color:rgba(255,246,232,.45)}
+#signup .optchk:has(input:checked) .obox{border-color:#fff6e8;box-shadow:none}
+#signup .optchk .obox::after{background:#fff6e8}
+#signup [data-step="4"] #socRows,#signup [data-step="4"] .bandwrap{max-width:none;margin-left:0;margin-right:0}
+/* "add" actions are text links, never amber (amber = open spot) */
+#signup .addsoc,#signup [data-step="4"] #addSoc,#signup .addsong{display:inline-flex!important;width:auto!important;margin:6px 0 0!important;padding:10px 2px!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff6e8!important;font-weight:800;font-size:16px;animation:none!important}
+#signup .addsong{margin:18px 0 0 54px!important}
+/* instrument tiles: left grid; picked = lit in its own color with a check */
+#signup #gear.boxes{justify-content:start!important}
+#signup .boxes label.check.hasic,#signup .chips .chip.hasic span{box-shadow:none!important}
+#signup .boxes label.check.hasic:has(input:checked),#signup .chips .chip.hasic input:checked+span{box-shadow:0 0 14px color-mix(in srgb,var(--ic) 35%,transparent)!important}
+#signup .boxes label.check.hasic:has(input:checked)::after,#signup .chips .chip.hasic input:checked+span::after{content:"";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ic) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23120f0b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+#signup .boxes label.check.hasic,#signup .chips .chip.hasic span{position:relative;overflow:visible!important}
+#signup .boxes label.check.hasic::before{display:none!important}
+/* buttons: one primary, one secondary */
+#next:not(.ready){filter:none!important;background:#3a332b!important;color:#9b8f7c!important;box-shadow:none!important}
+#next.ready{animation:none!important;box-shadow:0 6px 18px rgba(242,177,52,.22)!important}
+#next.ready::after{display:none!important}
+#signup .back{background:none!important;border:1.5px solid rgba(255,246,232,.22)!important;box-shadow:none!important;color:var(--ink)!important}
+/* Your set: song rows */
+#signup .songrow .chip.me{display:none!important}
+#signup .songrow:not(.players) .stl{display:flex!important}
+#signup .songrow:not(.players) .kbox{display:none!important}
+#signup .songrow .snb{grid-row:1 / span 5!important}
+#signup .songrow .stl{order:1;margin-top:0!important}
+#signup .songrow .chips{order:2;margin-top:12px!important}
+#signup .songrow .sdet{order:3}
+#signup .songrow .oc{order:4}
+#signup .songrow:not(.players) .chips{grid-template-columns:auto!important}
+#signup .chips .addp{max-width:none!important;width:auto!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#signup .chips .addp span{min-height:0!important;padding:10px 16px 10px 12px!important;border-radius:999px!important;border:1.5px solid rgba(255,246,232,.3)!important;background:none!important;color:#fff6e8!important;box-shadow:none!important;gap:8px!important;animation:none!important}
+#signup .chips .addp span svg{width:22px!important;height:22px!important}
+#signup .songrow.players .addp span{background:rgba(255,246,232,.1)!important;border-color:#fff6e8!important}
+#signup .songrow.players .chips .addp{grid-column:1 / -1;justify-self:start}
+#signup .songrow.players:not(.active) .chip:not(.me):not(:has(input:checked)){display:none!important}
+#signup .songrow.players:not(.active) .chips{grid-template-columns:repeat(2,128px)!important}
+/* lineup: same two lines on every card */
+.v2card .who{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px}
+.v2card .crow{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;margin:0!important;width:auto!important;min-height:30px}
+.v2card .crow .cmini{margin-left:4px!important;padding-left:12px;border-left:1px solid rgba(255,255,255,.12)}
+.v2card .crow .needs.inl:empty+.cmini,.v2card .crow .acttype+.cmini{border-left:0;padding-left:0;margin-left:0!important}
+.v2card .crow .acttype{margin:0!important}
+.v2card .cmini{cursor:pointer}
+/* pinned sign-up */
+body.hascta #slots .signcta{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;max-width:560px;margin:0 auto!important;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+body.hascta main,body.hascta .wrap,body.hascta #app{padding-bottom:110px}
+body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .signcta{display:none!important}
+
+.v2card .body{flex:1 1 auto;min-width:0}
+.v2card .who{width:100%;text-align:left!important;align-items:flex-start!important}
+.v2card .who > span:first-child{text-align:left}
+#signup .songrow .chip:has(input[value="Backing vocals"]){order:1}
+#signup .songrow .chip:has(input[value="Acoustic guitar"]){order:2}
+#signup .songrow .chip:has(input[value="Electric guitar"]){order:3}
+#signup .songrow .chip:has(input[value="Bass"]){order:4}
+#signup .songrow .chip:has(input[value="Keys"]){order:5}
+#signup .songrow .chip:has(input[value="Drums"]){order:6}
+#signup .songrow .chips .addp{order:0}
+
+/* v2 pass 1b */
+#signup [data-step="4"] #addSoc.off{display:none!important}
+#signup.isdone #next,#signup [data-step="5"] #next{background:linear-gradient(180deg,#f6c25a,#e9a52c)!important;color:#1c120a!important;filter:none!important}
+.namesheet .nscard p.nsctx{color:#fff6e8;font-weight:700;font-size:16px}
+/* on stage / up next: one pill style inside the card; the on-stage card is lit white like a spotlight, not amber (amber = open spot) */
+#slots .slot.v2card.hasstab{margin-top:0!important}
+#slots .v2card .who > .stab{position:static!important;transform:none!important;display:inline-flex;align-items:center;gap:6px;margin:0 0 -2px!important;padding:3px 10px!important;border-radius:999px;font-size:11.5px!important;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:none!important;background:rgba(255,246,232,.06)!important;border:1px solid rgba(255,246,232,.22);color:#d9ccb8!important}
+#slots .v2card .who > .onair.stab{background:rgba(255,246,232,.14)!important;border-color:rgba(255,246,232,.6);color:#fff6e8!important}
+#slots .v2card .who > .onair.stab::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{50%{opacity:.35}}
+#slots .slot.v2card.stage{border-color:rgba(255,246,232,.55)!important;box-shadow:0 0 0 1px rgba(255,246,232,.35),0 0 26px rgba(255,246,232,.1),inset 0 0 30px rgba(255,246,232,.05)!important}
+#slots .slot.v2card.stage .n{background:#fff6e8!important;color:#1c120a!important;box-shadow:0 0 14px rgba(255,246,232,.35)!important;border-color:#fff6e8!important}
+
+.namesheet .nscard p.nsctx{display:block!important;margin:4px 0 14px!important;color:#fff6e8!important;font-weight:700!important;font-size:16px!important;line-height:1.35}
+
+/* pass 1c */
+#signup [data-step="4"] #addSoc.socend,#signup [data-step="4"] #addSoc.off.socend{display:inline-flex!important;margin-top:18px!important}
+#signup [data-step="4"] #socRows{margin-top:16px}
+#signup .songrow .stl{display:flex!important;gap:10px;align-items:stretch}
+#signup .songrow .stl .songt{flex:1 1 auto;min-width:0}
+#signup .songrow .kbox{display:flex!important;flex:none}
+#signup .songrow .artrow{order:2;display:flex;gap:10px;align-items:stretch;margin-top:10px!important}
+#signup .songrow .artrow input{flex:1 1 auto;min-width:0;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:17px}
+#signup .songrow .artrow input:disabled{opacity:.45}
+#signup .songrow .artrow .oc,#signup .songrow.players .artrow .oc,#signup .songrow:not(.players) .artrow .oc{display:flex!important;flex:none;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#signup .songrow .artrow .oc [data-oc="cover"]{display:none!important}
+#signup .songrow .artrow .oc [data-oc="orig"]{min-height:0!important;height:100%;padding:0 16px!important;border-radius:14px!important;border:1.5px solid rgba(255,246,232,.25)!important;background:none!important;color:#d9ccb8!important;font-size:15px!important;font-weight:800}
+#signup .songrow .artrow .oc [data-oc="orig"].sel{background:rgba(255,246,232,.14)!important;border-color:#fff6e8!important;color:#fff6e8!important;box-shadow:none!important}
+#signup .songrow .chips{order:3;margin-top:12px!important}
+#slots .spot.karainst .stx b{color:#f2b134}
+
+#signup #addStage{display:none!important}
+#signup [data-step="4"] #socRows{margin-top:22px!important}
+
+/* pass 1d */
+.v2card .needs.inl span.joined{background:color-mix(in srgb,var(--ic) 26%,transparent)!important;border-color:var(--ic)!important}
+#signup .songrow .chips .chip:not(.me):not(:has(input:checked)){display:none!important}
+#signup .songrow.players .chips{grid-template-columns:repeat(2,128px)!important}
+#signup .songrm{order:9;grid-column:2;justify-self:start;margin-top:10px!important;padding:6px 0;border:0;background:none;color:#a89a85;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#signup .songrm[hidden]{display:none}
+.invdrawer{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.invdrawer.on{opacity:1;pointer-events:auto}
+.invdrawer .idcard{width:100%;max-width:560px;box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#1d1915;border-top:1px solid rgba(255,246,232,.14);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.invdrawer.on .idcard{transform:none}
+.invdrawer .idh{display:block;font-size:24px;font-weight:900;color:#fff6e8}
+.invdrawer .idsub{margin:4px 0 14px;color:#b9ab95;font-size:15px}
+.invdrawer .idany{display:block;margin:0 0 12px;padding:12px 18px;border-radius:14px;border:1.5px dashed rgba(242,177,52,.7);background:rgba(242,177,52,.08);color:#f2b134;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.invdrawer .idany.sel{border-style:solid;background:rgba(242,177,52,.2)}
+.invdrawer .idgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.invdrawer .idt{display:flex;align-items:center;gap:10px;height:60px;padding:0 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ic) 40%,transparent);background:color-mix(in srgb,var(--ic) 8%,#15120f);color:#fff6e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer;position:relative}
+.invdrawer .idt svg{width:30px;height:30px;color:var(--ic);flex:none}
+.invdrawer .idt.sel{border-color:var(--ic);background:color-mix(in srgb,var(--ic) 24%,#15120f);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 35%,transparent)}
+.invdrawer .idt.sel::after{content:"\2713";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ic);color:#15120f;font-size:12px;font-weight:900;display:grid;place-items:center}
+.invdrawer .idacts{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:18px}
+.invdrawer .idrm{padding:14px 18px;border-radius:14px;border:1.5px solid rgba(255,246,232,.22);background:none;color:#fff6e8;font:inherit;font-weight:800;cursor:pointer}
+.invdrawer .iddone{padding:14px;border-radius:14px;border:0;background:linear-gradient(180deg,#f6c25a,#e9a52c);color:#1c120a;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+
+#signup .songrow .chip span svg{border:0!important;outline:0!important;box-shadow:none!important;background:none!important}
+#signup .songrow .samep{order:4;grid-column:2;justify-self:start;width:auto!important;margin-top:8px!important;padding:6px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#d9ccb8!important;font-size:15px!important;font-weight:800!important;text-decoration:underline;text-underline-offset:3px}
+#signup .songrow .samep.sel{color:#fff6e8!important;text-decoration:none}
+
+/* never more than 3 songs */
+#signup #addSong[hidden],#signup .addsong[hidden]{display:none!important}
 </style>
-<section id="tv" aria-live="polite">
-  <div class="tvtop"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><div class="tvtitle"><b>The Lineup</b></div></div>
-  <div class="tvmain">
-    <div class="tvleft"><div class="tvcard now" id="tvNow"></div><div class="tvq" id="tvQ"></div></div>
-    <div class="tvlist"><div class="tvlisthead"><span>Tonight's list</span><small id="tvCount"></small></div><ol id="tvRows"></ol><div class="tvmore" id="tvMore"></div></div>
+<section id="tv" class="l3" aria-live="polite">
+  <aside class="l3bar">
+    <div class="l3brand"><img id="tvLogo" alt="Katy's Grill &amp; Bar"><b>The Lineup</b></div>
+    <div class="l3how"><b>Scan to sign up</b><span>or join someone's song</span></div>
+    <img class="l3qr" src="img/qr.png" alt="QR code to sign up">
+  </aside>
+  <div class="l3main">
+    <div class="l3mid"><div class="l3now" id="tvNow"></div><div class="l3up" id="tv3Up"></div></div>
+    <div class="l3right"><ol class="l3list" id="tv3Q"></ol><div class="l3tip" id="tv3Head"><span class="l3ic open" style="--c:#f2b134"></span><div><b>Players needed!</b><span>Check the app for song details</span></div></div><svg class="l3rail" id="tv3Rail" aria-hidden="true"></svg></div>
   </div>
-  <div class="tvfoot" id="tvFoot"></div>
+  <div class="l3old" hidden><div class="tvcard now" id="tvNowOld"></div><div id="tvFoot"></div><div id="tvQ"></div><ol id="tvRows"></ol><small id="tvCount"></small><div id="tvMore"></div></div>
   <div class="tvneon" id="tvNeon" aria-hidden="true">LIVE</div>
 </section>
 <button type="button" class="tvexit" id="tvExit">Exit TV view</button>
@@ -1004,6 +1673,8 @@ header::before{top:-40px}
 <script>
 (function(){
   var KEY="openmic-preview-list-v15";
+  // ?demo: a practice copy filled with sample acts; nothing leaves this phone and a reload starts fresh
+  if(/[?&]demo\b/.test(location.search)){KEY+="-demo";try{localStorage.removeItem(KEY)}catch(e){}}
   var CATS={
     music:{label:"Musical performance",gear:true,jam:true},
     vocal:{label:"Live karaoke",song:true,jam:true},
@@ -1041,8 +1712,8 @@ header::before{top:-40px}
     lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/>'
   };
   var JAMTXT={
-    music:{q:"Your songs",open:["Yes, jump in","Anyone's welcome to play along","join"],no:["No, just us","We've got it covered","lock"]},
-    vocal:{q:"Who do you want in your band?",open:["Live band","Musicians play it with you","join"],no:["Live band","Musicians play it with you","join"]}
+    music:{q:"Your set",open:["Yes, jump in","Anyone's welcome to play along","join"],no:["No, just us","We've got it covered","lock"]},
+    vocal:{q:"Your band",open:["Live band","Musicians play it with you","join"],no:["Live band","Musicians play it with you","join"]}
   };
   function setTile(b,t){
     b.querySelector("b").textContent=t[0];b.querySelector("small").textContent=t[1];
@@ -1067,23 +1738,24 @@ header::before{top:-40px}
   }
   var CAT_ICON={music:"guitar",vocal:"livekaraoke",comedy:"laugh",words:"book",other:"sparkle"};
   var SINGLE={vocal:true,comedy:true,words:true};
-  var GEAR=["Vocal","2nd vocal","Acoustic guitar","2nd acoustic guitar","Electric guitar","Bass","Keys","Drums","Track playback","Other"];
+  var GEAR=["Vocal","Acoustic guitar","Electric guitar","Bass","Keys","Drums","Track playback","Other"];
   var JAM={open:"Open to jam",no:"",any:""};
   function jamLabel(p){return p.cat==="vocal"?"Join the band":JAM[p.jam]}
   // Test acts for the preview only (555-01xx numbers are reserved fakes)
   function sample(){var t=Date.now();return [
     {cat:"music",names:"Marcus Bell",stage:"",gear:["Vocal","Acoustic guitar"],jam:"no",phone:"(910) 555-0101",socials:[{net:"ig",h:"@marcusbellmusic"}],status:"waiting"},
-    {cat:"vocal",names:"Dana Cruz",song:"Jolene",artist:"Dolly Parton",jam:"open",want:["Guitar","Backing vocals"],claims:{"1|Guitar":[{name:"Kevin"}]},phone:"(910) 555-0102",socials:[],status:"next"},
+    {cat:"vocal",names:"Dana Cruz",song:"Jolene",artist:"Dolly Parton",jam:"open",want:["Any"],claims:{"1|Any":[{name:"Kevin",inst:"Acoustic guitar"}]},phone:"(910) 555-0102",socials:[],status:"next"},
     {cat:"music",names:"Tyler & Bree Okafor",stage:"Salt Marsh Duo",gear:["Vocal","2nd vocal","Acoustic guitar","2nd acoustic guitar"],jam:"any",phone:"(910) 555-0103",socials:[{net:"fb",h:"Salt Marsh Duo"}],status:"waiting"},
-    {cat:"vocal",names:"Big Lou",song:"Folsom Prison Blues",artist:"Johnny Cash",jam:"open",want:["Guitar"],claims:{"1|Guitar":[{name:"Marcus"}]},phone:"(910) 555-0104",socials:[{net:"yt",h:"@bigloutunes"}],status:"waiting"},
-    {cat:"music",names:"Ray Duvall, Kim Ng, Pete Shaw",stage:"The Low Tide Band",gear:["Vocal","Electric guitar","Drums","Other: bass amp"],jam:"open",want:["Backing vocals","Drums"],songs:[{n:1,title:"Sweet Home Alabama",want:[]},{n:2,title:"",want:[]},{n:3,title:"Mustang Sally",want:["Backing vocals","Drums"]}].filter(function(x){return x.title||x.want.length}),claims:{"3|Drums":[{name:"Rico"}]},phone:"(910) 555-0105",socials:[{net:"ig",h:"@lowtideband"}],status:"waiting"},
+    {cat:"vocal",names:"Big Lou",song:"Folsom Prison Blues",artist:"Johnny Cash",jam:"open",want:["Any"],claims:{"1|Any":[{name:"Marcus",inst:"Electric guitar"},{name:"Rico",inst:"Drums"}]},phone:"(910) 555-0104",socials:[{net:"yt",h:"@bigloutunes"}],status:"waiting"},
+    {cat:"music",names:"Ray Duvall, Kim Ng, Pete Shaw",stage:"The Low Tide Band",gear:["Vocal","Electric guitar","Drums","Other: bass amp"],jam:"open",want:["Backing vocals","Drums"],songs:[{n:1,title:"Sweet Home Alabama",want:[],oc:"cover",artist:"Lynyrd Skynyrd"},{n:2,title:"",want:[]},{n:3,title:"Mustang Sally",want:["Backing vocals","Drums"],oc:"cover",artist:"Wilson Pickett",key:"C"}].filter(function(x){return x.title||x.want.length}),claims:{"3|Drums":[{name:"Rico"}]},phone:"(910) 555-0105",socials:[{net:"ig",h:"@lowtideband"}],status:"waiting"},
     {cat:"music",names:"Nia Brooks",gear:["Vocal","Acoustic guitar"],jam:"no",want:[],phone:"(910) 555-0106",socials:[],status:"waiting"},
-    {cat:"music",names:"Cole Avery",stage:"Cole Avery & Friends",gear:["Vocal","Electric guitar"],jam:"open",allSame:false,songs:[{n:1,title:"Brown Eyed Girl",want:["Guitar","Drums","Backing vocals"]},{n:2,title:"Hey Jude",want:["Any"]},{n:3,title:"",want:["Drums"]}],want:["Guitar","Drums","Backing vocals","Any"],claims:{"1|Drums":[{name:"Rico"}],"2|Any":[{name:"Jo",inst:"Bass"},{name:"Benny",inst:"Keys"}]},phone:"(910) 555-0109",socials:[{net:"ig",h:"@coleaverymusic"},{net:"tt",h:"@coleavery"}],status:"stage",live:false},
-    {cat:"music",names:"Maya Lin",gear:["Vocal","Acoustic guitar"],jam:"open",allSame:true,songs:[{n:1,title:"Valerie",want:["Guitar","Drums","Backing vocals"]},{n:2,title:"Proud Mary",want:["Guitar","Drums","Backing vocals"]},{n:3,title:"Superstition",want:["Guitar","Drums","Backing vocals"]}],want:["Guitar","Drums","Backing vocals"],claims:{"all|Guitar":[{name:"Dev"}]},phone:"(910) 555-0110",socials:[],status:"waiting"},
+    {cat:"music",names:"Cole Avery",stage:"Cole Avery & Friends",gear:["Vocal","Electric guitar"],jam:"open",allSame:false,songs:[{n:1,title:"Brown Eyed Girl",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Van Morrison",key:"G"},{n:2,title:"Hey Jude",want:["Any"],oc:"cover",artist:"The Beatles",key:"F"},{n:3,title:"Salt Marsh Blues",want:["Drums"],oc:"orig",key:"E"}],want:["Guitar","Drums","Backing vocals","Any"],claims:{"1|Drums":[{name:"Rico"}],"2|Any":[{name:"Jo",inst:"Bass"},{name:"Benny",inst:"Keys"}]},phone:"(910) 555-0109",socials:[{net:"ig",h:"@coleaverymusic"},{net:"tt",h:"@coleavery"}],status:"stage",live:false},
+    {cat:"music",names:"Maya Lin",gear:["Vocal","Acoustic guitar"],jam:"open",allSame:true,songs:[{n:1,title:"Valerie",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Amy Winehouse",key:"Eb"},{n:2,title:"Proud Mary",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Creedence Clearwater Revival",key:"D"},{n:3,title:"Superstition",want:["Guitar","Drums","Backing vocals"],oc:"cover",artist:"Stevie Wonder",key:"Unsure"}],want:["Guitar","Drums","Backing vocals"],claims:{"all|Guitar":[{name:"Dev"}]},phone:"(910) 555-0110",socials:[],status:"waiting"},
     {cat:"vocal",names:"Jess Harlow",song:"Wagon Wheel",artist:"Darius Rucker",jam:"no",phone:"(910) 555-0107",socials:[{net:"ig",h:"@jessharlow"}],status:"waiting"},
     {cat:"music",names:"Sam Rivera",gear:["Vocal","Track playback"],jam:"no",phone:"(910) 555-0108",socials:[],status:"waiting"}
   ].map(function(p,i){p.ok=true;p.at=t+i;p.gear=p.gear||[];p.want=p.want||[];p.stage=p.stage||"";return p})}
-  var LIVE=!!window.OM_FIREBASE;
+  var DEMO=/[?&]demo\b/.test(location.search);
+  var LIVE=!!window.OM_FIREBASE&&!DEMO;
   var list=[];if(!LIVE){try{var raw=localStorage.getItem(KEY);list=raw?JSON.parse(raw):sample()}catch(e){list=sample()}}
   function save(){if(LIVE)return pushLive();try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
 
@@ -1115,11 +1787,11 @@ header::before{top:-40px}
         if(!isHost&&p.status!=="waiting")return;
         o.owner=p.owner=p.owner||uid;o.claims=clean(p.claims||{});b.set(acts.doc(p.id),o);synced[p.id]=pub(o);n++;
         if(p.phone){b.set(contacts.doc(p.id),{phone:p.phone,ok:!!p.ok,owner:uid});n++}
-      }else if(isHost){
-        var u={},any=false;
-        Object.keys(o).forEach(function(k){if(stab(o[k])!==stab(prev[k])){u[k]=o[k];any=true}});
-        Object.keys(prev).forEach(function(k){if(!(k in o)){u[k]=FV.delete();any=true}});
-        if(any){b.update(acts.doc(p.id),u);synced[p.id]=o;n++}
+      }else if(isHost||(p.owner&&p.owner===uid)){
+        var u={},any=false,LOCK=isHost?{}:{owner:1,status:1,live:1,ord:1,claims:1,members:1,at:1,phone:1,ok:1};
+        Object.keys(o).forEach(function(k){if(!LOCK[k]&&stab(o[k])!==stab(prev[k])){u[k]=o[k];any=true}});
+        Object.keys(prev).forEach(function(k){if(!LOCK[k]&&!(k in o)){u[k]=FV.delete();any=true}});
+        if(any){b.update(acts.doc(p.id),u);var m=JSON.parse(JSON.stringify(prev));Object.keys(u).forEach(function(k){if(k in o)m[k]=o[k];else delete m[k]});synced[p.id]=m;n++}
       }
     });
     if(isHost)Object.keys(synced).forEach(function(id){if(!list.some(function(p){return p.id===id})){b.delete(acts.doc(id));b.delete(contacts.doc(id));delete synced[id];n+=2}});
@@ -1147,7 +1819,7 @@ header::before{top:-40px}
       actsSub=acts.onSnapshot({includeMetadataChanges:true},onActs,function(e){console.error(e);syncState("off")});
       firebase.auth().onAuthStateChanged(function(u){
         if(!u){uid="";isHost=false;firebase.auth().signInAnonymously().catch(function(e){console.error(e);syncState("off")});hostUI();return}
-        uid=u.uid;var em=(u.email||"").toLowerCase();
+        uid=u.uid;window.OM_UID=uid;var em=(u.email||"").toLowerCase();
         isHost=!u.isAnonymous&&(window.OM_HOSTS||[]).map(function(x){return x.toLowerCase()}).indexOf(em)>-1;
         if(isHost&&!contactsSub)contactsSub=contacts.onSnapshot(onContacts,function(e){console.error(e)});
         if(!isHost&&contactsSub){contactsSub();contactsSub=null;phones={}}
@@ -1179,7 +1851,7 @@ header::before{top:-40px}
       c.appendChild(i);c.appendChild(el("span","",x.h));w.appendChild(c)});return w}
   function socRow(){var box=$("socRows");if(!box)return;var r=el("div","socrow"),sel=document.createElement("select");sel.setAttribute("aria-label","Which app");
     Object.keys(NETS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NETS[k];sel.appendChild(o)});
-    var i=document.createElement("input");i.type="text";i.maxLength=40;i.placeholder="@samplays";i.setAttribute("aria-label","Handle");i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");
+    var i=document.createElement("input");i.type="text";i.maxLength=40;i.placeholder="@samplays";i.setAttribute("aria-label","Handle");i.setAttribute("autocapitalize","none");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
     r.appendChild(sel);r.appendChild(i);box.appendChild(r);r.classList.add("popin");socBtn();return i}
   function socBtn(){var n=$("socRows").children.length;$("addSoc").hidden=n>=3;$("addSoc").textContent=n?"+ Add another handle":"+ Add a social handle to promote"}
   function readSocials(){return [].map.call($("socRows").children,function(r){return {net:r.querySelector("select").value,h:r.querySelector("input").value.trim()}}).filter(function(x){return x.h})}
@@ -1248,7 +1920,7 @@ header::before{top:-40px}
       var c=el("button","chg","Change");c.type="button";c.onclick=function(){go(1)};
       r.appendChild(ic);r.appendChild(t);r.appendChild(c);
       var one=SINGLE[cur.cat];
-      var hasStage=!!$("stagename").value.trim();$("stageWrap").hidden=cur.cat==="vocal"||!hasStage;$("addStage").hidden=cur.cat==="vocal"||hasStage;
+      $("stageWrap").hidden=true;$("addStage").hidden=true;
       $("namesLabel").textContent=one?"Name or stage name":"Your name";
       $("names").placeholder=cur.cat==="vocal"?"Your name or stage name":"Your name";
     }
@@ -1290,10 +1962,10 @@ header::before{top:-40px}
       cur.song=(c.song||c.songOpt)?$("song").value.trim():"";cur.artist=(c.song||c.songOpt)?$("artist").value.trim():"";
       cur.gear=c.gear?[].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value}):[];
       var oi=cur.gear.indexOf("Other"),ot=$("otherGear").value.trim();
-      if(oi>-1){if(!ot)return err("Tell us what else you need.");cur.gear[oi]="Other: "+ot}
+      if(oi>-1){if(!ot)return err("Tell us what you'll be playing.");cur.gear[oi]="Other: "+ot}
       cur.what=c.what?$("what").value.trim():"";
       if(c.song&&(!cur.song||!cur.artist))return err("Add the song title and artist.");
-      if(c.gear&&!cur.gear.length)return err("Tap what you'll be using on stage.");
+      if(c.gear&&!cur.gear.length)return err("Pick your instrument.");
       if(c.what&&!cur.what)return err("Tell us what your act is.");
       cur.songs=[];
       if(c.jam&&cur.cat!=="vocal"){
@@ -1331,8 +2003,8 @@ header::before{top:-40px}
       if(!$("ok").checked)phone="";if($("ok").checked)if(phone.replace(/\D/g,"").length<10)return err("Add a phone number we can text.");
       if(LIVE&&(!fs||!uid))return err("Still connecting to the list. Give it a second and tap again.");
       var p={cat:cur.cat,song:cur.song,artist:cur.artist,gear:cur.gear,what:cur.what,jam:cur.jam,want:cur.want,songs:cur.songs||[],allSame:!!cur.allSame,
-        names:names,stage:SINGLE[cur.cat]?"":$("stagename").value.trim(),phone:phone,socials:readSocials(),plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),ok:$("ok").checked,status:"waiting",at:Date.now()};
-      if(cur.bandNew){var bn=$("bandname").value.trim();p.band=true;p.stage=bn;p.members=[{name:names.slice(0,60),gear:cur.gear||[],plays:p.plays,socials:p.socials,tok:Math.random().toString(36).slice(2),at:p.at}]}
+        names:names,stage:$("stagename").value.trim(),phone:phone,socials:readSocials(),plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),ok:$("ok").checked,status:"waiting",at:Date.now()};
+      if(cur.bandNew){var bn=$("bandname").value.trim();p.band=true;p.stage=bn;p.members=[{name:($("stagename").value.trim()||names).slice(0,60),gear:cur.gear||[],plays:p.plays,socials:p.socials,tok:Math.random().toString(36).slice(2),at:p.at}]}
       setMyName(names.slice(0,40));
       list.push(p);save();if(p.band)markBand(p);render();
       $("spot").textContent="#"+waiting().length;
@@ -1377,7 +2049,7 @@ header::before{top:-40px}
   function mine(){try{return JSON.parse(localStorage.getItem(MINEKEY)||"{}")||{}}catch(e){return {}}}
   function setMine(m){try{localStorage.setItem(MINEKEY,JSON.stringify(m))}catch(e){}}
   var INSTICON={"Vocals":"mic","Acoustic guitar":"guitar","Electric guitar":"electric","2nd backing vocals":"mic","Guitar":"electric","Bass":"bass","Keys":"keys","Drums":"drums","Backing vocals":"mic","Vocals":"mic","Any":"join"};
-  var ANYINST=["Guitar","Bass","Keys","Drums","Vocals","Other"];
+  var ANYINST=["Backing vocals","Acoustic guitar","Electric guitar","Bass","Drums","Keys","Other"];
   var ANYMAX=4;
   function pkey(p){return p.id||String(p.at||"")}
   function spotGroups(p){
@@ -1403,13 +2075,16 @@ header::before{top:-40px}
   }
   function isMine(p,k,c){var m=mine()[pkey(p)+"|"+k];return !!m&&c.name===m.name}
   function toast(t){var x=$("toast");if(!x){x=el("div","toast");x.id="toast";document.body.appendChild(x)}x.textContent=t;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("on")},2600)}
-  function askName(then,needInst){
+  function askName(then,needInst,instList,ctx){
     var sh=$("nameSheet");
     if(!sh){sh=el("div","namesheet");sh.id="nameSheet";sh.innerHTML='<form class="nscard"><b>Who’s joining?</b><p>Your name shows on the spot so the performer knows who’s coming up.</p><input id="nsName" maxlength="40" autocomplete="given-name" placeholder="Your name"><div class="nsinst" id="nsInst"></div><div class="nsacts"><button type="button" id="nsCancel">Cancel</button><button type="submit" class="go">Join</button></div></form>';document.body.appendChild(sh);
       sh.onclick=function(e){if(e.target===sh)sh.classList.remove("on")};$("nsCancel").onclick=function(){sh.classList.remove("on")}}
     var pick="",ib=$("nsInst");ib.textContent="";ib.hidden=!needInst;
-    sh.querySelector("b").textContent=needInst?"What are you playing?":"Who\u2019s joining?";
-    if(needInst)ANYINST.forEach(function(i){var b=el("button","nsi");b.type="button";var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
+    sh.querySelector("b").textContent=needInst?"Add your name and instrument to join in!":"Add your name to join in!";
+    var cp=sh.querySelector("p");if(!cp.dataset.def)cp.dataset.def=cp.textContent;
+    if(ctx){sh.querySelector("b").textContent=ctx.head;cp.textContent=ctx.sub||cp.dataset.def;cp.classList.toggle("nsctx",!!ctx.sub)}else{cp.textContent=cp.dataset.def;cp.classList.remove("nsctx")}
+    if(needInst)(instList||ANYINST).forEach(function(i){var b=el("button","nsi");b.type="button";b.style.setProperty("--ic",COLORS[i]||COLORS.Other);var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[i]||"sparkle"]+'</svg>';b.appendChild(ic);b.appendChild(el("span","",i));b.onclick=function(){pick=i;[].forEach.call(ib.children,function(x){x.classList.toggle("sel",x===b)})};ib.appendChild(b)});
+    if(!needInst&&instList&&instList.length===1)pick=instList[0];
     sh.querySelector("form").onsubmit=function(e){e.preventDefault();var v=$("nsName").value.trim();if(!v){$("nsName").focus();return}if(needInst&&!pick){ib.classList.add("shake");setTimeout(function(){ib.classList.remove("shake")},400);return}setMyName(v);sh.classList.remove("on");then(v,pick)};
     $("nsName").value=myName();sh.classList.add("on");setTimeout(function(){try{$("nsName").focus()}catch(e){}},50);
   }
@@ -1417,13 +2092,13 @@ header::before{top:-40px}
     var m=mine(),mk=pkey(p)+"|"+k,mineC=claimsOf(p,k).filter(function(c){return isMine(p,k,c)})[0];
     if(mineC){var t=m[mk];claimSend(p,k,t.name,true,t.tok).then(function(){var mm=mine();delete mm[mk];setMine(mm);render();toast("You’re off "+label+".")}).catch(function(){});return}
     var go=function(name,inst){claimSend(p,k,name,false,"",inst).then(function(tok){var mm=mine();mm[mk]={name:name,tok:tok};setMine(mm);render();toast("You’re on "+label+". Tap it again to undo.")}).catch(function(){})};
-    var any=k.split("|")[1]==="Any",n=myName();if(n&&!any)go(n);else askName(go,any);
+    var any=k.split("|")[1]==="Any";askName(go,any,null,spotCtx(p,k));
   }
   function spotsEl(p,g){
     var w=el("div","spots"),past=p.status==="done";
     g.want.forEach(function(i){
       var k=g.sk+"|"+i,c=claimsOf(p,k),label=i==="Any"?"this song":i.toLowerCase();
-      function btn(cls,big,small,click,inst){var b=el("button","spot "+cls);b.type="button";if(cls!=="open")b.style.setProperty("--ic",COLORS[inst||i]||COLORS.Any);
+      function btn(cls,big,small,click,inst){var b=el("button","spot "+cls);b.type="button";b.dataset.fk=pkey(p)+"|"+k+(i==="Any"?"|"+(cls==="open"?"open":cls==="mine"?"mine":big):"");if(cls!=="open")b.style.setProperty("--ic",COLORS[inst||i]||COLORS.Any);
         var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[inst||i]||"join"]+'</svg>';b.appendChild(ic);
         var t=el("span","stx");t.appendChild(el("b","",big));if(small)t.appendChild(el("small","",small));b.appendChild(t);
         if(click&&!past)b.onclick=function(e){e.stopPropagation();click()};else{b.disabled=true;b.onclick=function(e){e.stopPropagation()}}
@@ -1482,12 +2157,12 @@ header::before{top:-40px}
     var h=$("hrows");h.textContent="";var w=waiting();
     if(!w.length)h.appendChild(el("div","empty","Nobody to call up yet."));
     w.forEach(function(p,i){
-      var r=el("div","hrow"+(p.status==="stage"?" stage":"")),top=el("div","top");
+      var r=el("div","hrow"+(p.status==="stage"?" stage":"")),top=el("div","top");r.__act=p;
       var who=el("span","who");who.appendChild(el("span","",(i+1)+". "+billing(p)));who.appendChild(needsEl(p));top.appendChild(who);
       if(p.status==="stage")top.appendChild(el("span","onair",p.live?"Live":"On stage"));
       else top.appendChild(el("span","meta",p.status==="next"?"Texted":"Waiting"));
       r.appendChild(top);
-      r.appendChild(el("div","meta",(p.stage?p.names+" · ":"")+detail(p)+(JAM[p.jam]?" · "+jamLabel(p):"")+(p.plays&&p.plays.length?" · Plays "+p.plays.join(", ").toLowerCase():"")+(p.members&&p.members.length?" · Band: "+p.members.map(function(m){return m.name+(m.gear&&m.gear.length?" ("+m.gear.join(", ").toLowerCase()+")":"")}).join(", "):"")));
+      r.appendChild(el("div","meta",(p.stage?p.names+" · ":"")+detail(p)+(JAM[p.jam]?" · "+jamLabel(p):"")+(p.members&&p.members.length?" · Band: "+p.members.map(function(m){return m.name+(m.gear&&m.gear.length?" ("+m.gear.join(", ").toLowerCase()+")":"")}).join(", "):"")));
       r.appendChild(el("div","meta",p.phone+(p.ok?"":" · no texts")));
       var a=el("div","acts");
       if(p.ok){var t=el("a","text","Text up next");t.href=smsHref(p);t.onclick=function(){if(p.status!=="stage")p.status="next";save();setTimeout(render,300)};a.appendChild(t)}
@@ -1515,6 +2190,7 @@ header::before{top:-40px}
   var host=$("host");
   $("hostToggle").onclick=function(){var me=this;if(LIVE&&!isHost){if(!window.firebase)return;hostSignIn().then(function(ok){if(ok){host.hidden=false;me.textContent="Hide host view";host.scrollIntoView({behavior:"smooth"})}});return}host.hidden=!host.hidden;this.textContent=host.hidden?"Host view":"Hide host view";if(!host.hidden)host.scrollIntoView({behavior:"smooth"})};
   [].forEach.call(document.querySelectorAll(".tile[data-icon]"),function(b){decorate(b,b.dataset.icon)});
+  if(/[?&]demo\b/.test(location.search)){var db_=el("div","demobar","Demo \u00B7 nothing is saved \u00B7 reload to reset");document.body.insertBefore(db_,document.body.firstChild)}
   function openSign(){reset();go(1);$("signup").hidden=false;$("signup").scrollTop=0;document.body.classList.add("locked");try{history.pushState({sign:1},"")}catch(e){}}
   function hideSign(){var was=step;$("signup").hidden=true;document.body.classList.remove("locked");if(was===5)$("list").scrollIntoView({behavior:"smooth"})}
   function closeSign(){if(history.state&&history.state.sign){try{history.back();return}catch(e){}}hideSign()}
@@ -1544,7 +2220,7 @@ header::before{top:-40px}
     tvFit(box);
   }
   var INSTCOLOR={"Acoustic guitar":"#7fe08a","Electric guitar":"#5ec8ff","2nd backing vocals":"#ff7ac6","Drums":"#ff5d6c","Bass":"#b388ff","Guitar":"#7fe08a","Keys":"#3fe0d0","Backing vocals":"#ff7ac6","Vocals":"#ff7ac6","Any":"#f3ece0"};
-  function tvTileRow(tl){var wl=el("div","tvwants");tl.forEach(function(t){var d=el("div","tvtile"+(t.who?" got":""));if(t.who)d.style.setProperty("--ic",INSTCOLOR[t.inst]||INSTCOLOR.Any);var i=el("span","sico");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[t.inst]||"join"]+'</svg>';d.appendChild(i);var x=el("span","stx");x.appendChild(el("b","",t.who||"Wanted"));if(!t.who&&t.inst==="Any")x.appendChild(el("small","","Any player"));d.appendChild(x);wl.appendChild(d)});return wl}
+  function tvTileRow(tl){var wl=el("div","tvwants");tl.forEach(function(t){var d=el("div","tvtile"+(t.who?" got":" open"));d.style.setProperty("--ic",t.who?(COLORS[t.inst]||INSTCOLOR[t.inst]||COLORS.Other):"#f2b134");var i=el("span","sico");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[t.inst]||"join"]+'</svg>';d.appendChild(i);var x=el("span","stx");x.appendChild(el("b","",t.who||(t.inst==="Any"?"Join in":t.inst)));d.appendChild(x);wl.appendChild(d)});return wl}
   // The on-stage act: centered like the main event, tab on top, name big with their own icons beside it, players in one line under it.
   var tvWasLive;
   function tvNowCard(box,p){
@@ -1573,13 +2249,14 @@ header::before{top:-40px}
     var w=waiting(),now=null,next=null;
     for(var i=0;i<w.length;i++){if(w[i].status==="stage"){now=w[i];break}}
     for(var j=0;j<w.length;j++){if(w[j]!==now){next=w[j];break}}
-    tvNowCard($("tvNow"),now);
+    tvNowCard($("tvNowOld")||$("tvNow"),now);
     var nb=$("tvNow").getBoundingClientRect(),tb=$("tv").getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
-    var q=$("tvQ"),rest=w.filter(function(p){return p!==now});q.textContent="";
-    if(!rest.length){var e=el("div","tvcard next row");q.appendChild(e);tvCard(e,null,"next")}
-    rest.slice(0,14).forEach(function(p,i){var c=el("div","tvcard next row"+(i?" later":""));q.appendChild(c);tvCard(c,p,"next",i?String(i+2):"Up next")});
+    var q=$("tvQ"),up=$("tvUp")||q,rest=w.filter(function(p){return p!==now});q.textContent="";if(up!==q)up.textContent="";
+    if(!rest.length){var e=el("div","tvcard next row");up.appendChild(e);tvCard(e,null,"next")}
+    rest.slice(0,16).forEach(function(p,i){var c=el("div","tvcard next row"+(i?" later":""));(i?q:up).appendChild(c);tvCard(c,p,"next",i?String(i+2):"Up next")});
     while(q.children.length>1&&q.scrollHeight>q.clientHeight+1)q.removeChild(q.lastChild);
-    var more=rest.length-q.children.length;if(rest.length&&more>0){var m=el("div","tvqmore","+ "+more+" more on the list");q.appendChild(m);while(q.children.length>2&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.children[q.children.length-2]);more++;m.textContent="+ "+more+" more on the list"}}
+    var shown=q.children.length+(up!==q&&rest.length?1:0),more=rest.length-shown;if(rest.length&&more>0){var m=el("div","tvqmore","+ "+more+" more on the list");q.appendChild(m);while(q.children.length>2&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.children[q.children.length-2]);more++;m.textContent="+ "+more+" more on the list"}}
+    if(up!==q&&!q.children.length&&rest.length<2)q.appendChild(el("div","tvqempty","More acts show here as people sign up"));
     var rows=$("tvRows");rows.textContent="";
     $("tvCount").textContent=w.length?w.length+(w.length===1?" act":" acts"):"";
     var MAX=7;
@@ -1719,7 +2396,7 @@ header::before{top:-40px}
 
   // ---- bands: one lineup spot per band; each member signs up from their own phone ----
   var BANDKEY="openmic-bands";
-  var GEARCOVER={"Acoustic guitar":"Acoustic guitar","2nd acoustic guitar":"Acoustic guitar","Electric guitar":"Electric guitar","Bass":"Bass","Keys":"Keys","Drums":"Drums"};
+  var GEARCOVER={"Bass":"Bass","Keys":"Keys","Drums":"Drums"}; // guitars stay open: a band can still use a second guitarist
   function myBands(){try{return JSON.parse(localStorage.getItem(BANDKEY)||"{}")||{}}catch(e){return {}}}
   function markBand(p){var m=myBands();m[pkey(p)]=1;try{localStorage.setItem(BANDKEY,JSON.stringify(m))}catch(e){}}
   function bandGear(p){var g=[];(p.members||[]).forEach(function(m){(m.gear||[]).forEach(function(x){if(g.indexOf(x)<0)g.push(x)})});return g}
@@ -1754,12 +2431,12 @@ header::before{top:-40px}
       b.appendChild(el("b","",p.stage));var names=(p.members||[]).map(function(m){return m.name});if(names.length)b.appendChild(el("small","","with "+names.join(", ")));bl.appendChild(b)});
     if(bs.length){var nb=el("button","bandopt new"+(cur.bandNew?" sel":""),"+ New band");nb.type="button";nb.dataset.id="";bl.appendChild(nb)}
     bl.hidden=!bs.length;if(!bs.length)cur.bandNew=true;
-    $("bandQ").textContent=bs.length?"Which band are you with?":"What's your band called?";
+    $("bandQ").textContent=bs.length?"Which band are you playing with tonight?":"What's your band called?";
     $("bandNewWrap").hidden=!cur.bandNew;
   }
   function bandPick(id){cur.bandJoin=id||null;cur.bandNew=!id;cur.dupOk=false;$("bandDup").hidden=true;bandUI();if(!id)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30);touched=true;guide()}
   $("addBand").addEventListener("click",function(){cur.bandMode=true;cur.bandJoin=null;cur.bandNew=false;bandUI();var w=$("bandWrap");w.classList.remove("popin");void w.offsetWidth;w.classList.add("popin");if(cur.bandNew)setTimeout(function(){try{$("bandname").focus()}catch(x){}},30)});
-  $("bandX").addEventListener("click",function(){cur.bandMode=false;cur.bandJoin=null;cur.bandNew=false;$("bandDup").hidden=true;bandUI();var hs=!!$("stagename").value.trim();$("stageWrap").hidden=!hs;$("addStage").hidden=hs});
+  $("bandX").addEventListener("click",function(){cur.bandMode=false;cur.bandJoin=null;cur.bandNew=false;$("bandDup").hidden=true;bandUI();$("stageWrap").hidden=true;$("addStage").hidden=true});
   $("bandList").addEventListener("click",function(e){var b=e.target.closest(".bandopt");if(b)bandPick(b.dataset.id)});
   $("bandname").addEventListener("input",function(){cur.dupOk=false;$("bandDup").hidden=true});
   $("bandDup").addEventListener("click",function(e){var y=e.target.closest(".dupyes"),n=e.target.closest(".dupno");
@@ -1768,7 +2445,7 @@ header::before{top:-40px}
   // step 3 for bands
   var CHIPTXT=null;
   function chipText(band){
-    if(!CHIPTXT){var me=document.querySelector("#songsBox .songrow .chip.me i"),ad=document.querySelector("#songsBox .addp i");CHIPTXT=[me?me.textContent:"Just me",ad?ad.textContent:"Add players",document.querySelector("#songsBox .dirs").innerHTML]}
+    if(!CHIPTXT){var me=document.querySelector("#songsBox .songrow .chip.me i"),ad=document.querySelector("#songsBox .addp i");CHIPTXT=[me?me.textContent:"Just me",ad?ad.textContent:"Invite players",document.querySelector("#songsBox .dirs").innerHTML]}
     [].forEach.call(document.querySelectorAll("#songsBox .songrow .chip.me i"),function(i){i.textContent=band?"Band members only":CHIPTXT[0]});
     [].forEach.call(document.querySelectorAll("#songsBox .addp i"),function(i){i.textContent=band?"Players welcome":CHIPTXT[1]});
     document.querySelector("#songsBox .dirs").innerHTML=band?"Leave a song on <b>Band members only</b>, or tap <b>Players welcome</b> to invite people up with you.":CHIPTXT[2];
@@ -1784,8 +2461,8 @@ header::before{top:-40px}
   function joinBand(){
     var p=bandBy(cur.bandJoin);if(!p)return err("That band isn't on the list anymore. Go back and pick again.");
     var gear=[].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value});
-    var oi=gear.indexOf("Other"),ot=$("otherGear").value.trim();if(oi>-1){if(!ot)return err("Tell us what else you need.");gear[oi]="Other: "+ot}
-    if(!gear.length){attn($("gear"),true);return err("Tap what you'll be using on stage.")}
+    var oi=gear.indexOf("Other"),ot=$("otherGear").value.trim();if(oi>-1){if(!ot)return err("Tell us what you'll be playing.");gear[oi]="Other: "+ot}
+    if(!gear.length){attn($("gear"),true);return err("Pick your instrument.")}
     var names=$("names").value.trim();if(!names){go(4);return err("Add your name.")}
     if(LIVE_JOIN_CHECK())return err("Still connecting to the list. Give it a second and tap again.");
     var m={name:names.slice(0,60),gear:gear,plays:[].slice.call(document.querySelectorAll("input[name=plays]:checked")).map(function(x){return x.value}),socials:readSocials(),tok:Math.random().toString(36).slice(2),at:Date.now()};
@@ -1827,7 +2504,7 @@ header::before{top:-40px}
       var b=joining?bandBy(cur.bandJoin):null;
       $("doneH").textContent=joining?"You're in!":"You're on the list!";
       $("doneSub").textContent=joining?"You're playing with "+(b?b.stage:"your band")+". Come see Apollo when you're up.":
-        newBand?"Bandmates can join "+$("bandname").value.trim()+" from their own phones: tap Sign up, then “I'm in a band.” No phone? Use “Sign up a band member” on your card.":
+        newBand?"Bandmates can join "+$("bandname").value.trim()+" from their own phones: tap Sign up, then “Signing up with my band.” No phone? Use “Sign up a band member” on your card.":
         "Keep an eye on the list. Come see Apollo when you're up next.";
     }
   };
@@ -1848,6 +2525,516 @@ header::before{top:-40px}
     if(p.status!=="done"&&myBands()[pkey(p)]){var a=el("button","addmem","+ Sign up a band member");a.type="button";a.onclick=function(e){e.stopPropagation();addMember(p)};b.insertBefore(a,ms.nextSibling)}
     return s;
   };
+
+  // ---- keep the focused field above the on-screen keyboard ----
+  (function(){
+    var sg=$("signup"),vv=window.visualViewport,cur=null,TYPING=/^(INPUT|TEXTAREA|SELECT)$/;
+    function typing(el){return el&&TYPING.test(el.tagName)&&el.type!=="checkbox"&&el.type!=="radio"&&el.type!=="button"}
+    // the part of the page the keyboard leaves visible, in page (layout) coordinates
+    function visible(){if(vv)return {top:vv.offsetTop,bottom:vv.offsetTop+vv.height};return {top:0,bottom:window.innerHeight}}
+    function kbHeight(){if(!vv)return 0;var full=document.documentElement.clientHeight||window.innerHeight;return Math.max(0,full-vv.height-vv.offsetTop)}
+    function reveal(el){
+      if(!el||document.activeElement!==el)return;
+      var v=visible(),headPad=sg.contains(el)?96:24,top=v.top+headPad,bottom=v.bottom-20,r=el.getBoundingClientRect();
+      if(r.top>=top&&r.bottom<=bottom)return;
+      var want=top+Math.max(0,(bottom-top-r.height)*.3),dy=r.top-want;
+      if(sg.contains(el)){sg.scrollTop+=dy}else{try{el.scrollIntoView({block:"center"})}catch(x){}}
+    }
+    function settle(el){[0,80,250,500,800].forEach(function(d){setTimeout(function(){reveal(el)},d)})}
+    document.addEventListener("focusin",function(e){
+      var t=e.target;if(!typing(t))return;cur=t;
+      if(sg.contains(t))sg.classList.add("kbroom");
+      settle(t);
+    });
+    document.addEventListener("focusout",function(){
+      setTimeout(function(){var a=document.activeElement;if(typing(a))return;cur=null;var sh=$("nameSheet");if(sh)sh.style.paddingBottom=""},120);
+    });
+    if(vv){
+      var onVV=function(){
+        var sh=$("nameSheet");if(sh)sh.style.paddingBottom=sh.classList.contains("on")?kbHeight()+"px":"";
+        if(cur)reveal(cur);
+      };
+      vv.addEventListener("resize",onVV);vv.addEventListener("scroll",onVV);
+    }
+  })();
+
+  // ---- v2: "What will you be using on stage?" lives on step 2 with the name ----
+  (function(){
+    var g=$("dGear");$("addSoc").parentNode.insertBefore(g,$("addSoc").nextSibling);
+    function gearPicked(){return [].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value})}
+    var _go10=go;go=function(n){
+      _go10(n);
+      if(n===4){
+        var c=CATS[cur.cat]||{};$("dGear").hidden=!c.gear;
+        var joining=!!cur.bandJoin&&cur.cat==="music"&&cur.bandMode;
+        $("next").textContent=joining?"Join the band":"Next";
+      }
+    };
+    var _next10=$("next").onclick;
+    $("next").onclick=function(){
+      if(step===4){
+        var c=CATS[cur.cat]||{};
+        if(!$("names").value.trim())return _next10.apply(this,arguments);
+        // band questions first: they sit right under the name
+        if(cur.cat==="music"&&cur.bandMode){var bn=$("bandname").value.trim();if((!cur.bandJoin&&!cur.bandNew)||(cur.bandNew&&(!bn||(!cur.dupOk&&dupOf(bn)))))return _next10.apply(this,arguments)}
+        if(c.gear){
+          var gp=gearPicked();
+          if(!gp.length){attn($("gear"),true);try{$("dGear").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}return err("Pick your instrument.")}
+          if(gp.indexOf("Other")>-1&&!$("otherGear").value.trim()){attn($("otherGear"),true);return err("Tell us what you'll be playing.")}
+        }
+        // a bandmate joining an act on the list is done after this step
+        if(cur.bandMode&&cur.bandJoin&&cur.cat==="music")return joinBand();
+      }
+      return _next10.apply(this,arguments);
+    };
+    // the band picker can change whether this is the last step
+    function nextLabel(){if(step===4)$("next").textContent=cur.bandMode&&cur.bandJoin?"Join the band":"Next"}
+    $("bandList").addEventListener("click",function(){setTimeout(nextLabel,0)});
+    $("bandX").addEventListener("click",function(){setTimeout(nextLabel,0)});
+    $("bandDup").addEventListener("click",function(){setTimeout(nextLabel,0)});
+  })();
+
+  // ---- v2: the set, once, on the card ----
+  var KARAMAX=8;
+  function karaOptions(p,g){
+    var opts=[],anyOpen=false;
+    g.want.forEach(function(i){var k=g.sk+"|"+i,c=claimsOf(p,k);if(i==="Any"){if(c.length<KARAMAX)anyOpen=true}else if(!c.length&&!covered(p,i))opts.push({inst:i,k:k})});
+    // one each of bass, drums and keys; guitars and vocals can double up
+    var have={};g.want.forEach(function(i){claimsOf(p,g.sk+"|"+i).forEach(function(c){have[i==="Any"?c.inst:i]=1})});
+    if(anyOpen)ANYINST.forEach(function(i){if(/^(Bass|Drums|Keys)$/.test(i)&&(have[i]||covered(p,i)))return;if(!opts.some(function(o){return o.inst===i}))opts.push({inst:i,k:g.sk+"|Any",any:true})});
+    return opts;
+  }
+  function karaJoin(p,g,only,word){
+    var opts=karaOptions(p,g);if(only)opts=opts.filter(function(o){return only.indexOf(o.inst)>-1});if(!opts.length)return;
+    var ctx=word?spotCtx(p,g.sk+"|"+word):{head:"Players wanted",sub:(p.song||"")+(p.artist?" by "+p.artist:"")};
+    askName(function(name,pick){var o=opts.filter(function(x){return x.inst===pick})[0];if(!o)return;
+      claimSend(p,o.k,name,false,"",o.any?pick:undefined).then(function(tok){var mm=mine();mm[pkey(p)+"|"+o.k]={name:name,tok:tok};setMine(mm);render();toast("You’re on "+pick.toLowerCase()+". Tap your spot to undo.")}).catch(function(){});
+    },opts.length>1,opts.map(function(o){return o.inst}),ctx);
+  }
+  function tidySpots(w,p,g){
+    var open=[],mine=[],taken=[];
+    [].forEach.call(w.querySelectorAll(".spot"),function(b){var sm=b.querySelector(".stx small");
+      if(b.classList.contains("open")){if(sm)sm.remove();b.style.setProperty("--ic","#f2b134");open.push(b) /* amber = waiting to be filled; instrument color = filled */}
+      else if(b.classList.contains("mine")){if(sm)sm.textContent="Tap to undo";mine.push(b)}
+      else{if(sm)sm.remove();b.classList.add("dim");taken.push(b)}});
+    if(p&&g&&p.cat==="vocal"&&p.status!=="done"){
+      // karaoke: one button; the instrument is picked after tapping it
+      open.forEach(function(b){b.remove()});open=[];
+      if(karaOptions(p,g).length){var j=el("button","spot open joinin");j.type="button";
+        var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS.join+'</svg>';j.appendChild(ic);
+        var tx=el("span","stx");tx.appendChild(el("b","","Join in"));j.appendChild(tx);
+        j.onclick=function(e){e.stopPropagation();karaJoin(p,g)};open=[j];
+        var ko=karaOptions(p,g),spec=p.want&&p.want.length&&p.want.indexOf("Any")<0;
+        if(!spec)[["Guitar",/guitar/i,"Electric guitar"],["Bass",/^Bass$/,"Bass"],["Drums",/^Drums$/,"Drums"]].forEach(function(d){
+          var ok=ko.filter(function(o){return d[1].test(o.inst)});if(!ok.length)return;
+          var b=el("button","spot open karainst");b.type="button";b.dataset.fk=g.sk+"|"+d[0]+"|open";b.style.setProperty("--ic","#f2b134");
+          var ic=el("span","sico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[INSTICON[d[2]]]+'</svg>';b.appendChild(ic);
+          var t=el("span","stx");t.appendChild(el("b","",d[0]));b.appendChild(t);
+          b.onclick=function(e){e.stopPropagation();karaJoin(p,g,ok.map(function(o){return o.inst}),d[0])};open.splice(open.length-1,0,b)})}
+      if(open.length)open.karaoke=true;
+    }
+    // a generic "Join in" covers every open instrument
+    var gen=open.filter(function(b){return /\|Any\|open$/.test(b.dataset.fk||"")||b.classList.contains("joinin")});
+    if(gen.length&&!open.karaoke)open.forEach(function(b){if(gen.indexOf(b)<0)b.remove()}),open=gen;
+    open.concat(mine,taken).forEach(function(b){w.appendChild(b)});
+    return w;
+  }
+  var _slot11=slotEl;slotEl=function(p,num){
+    var s=_slot11(p,num),b=s.querySelector(".body");
+    [].forEach.call(s.querySelectorAll(".gearrow .wants"),function(x){x.remove()});
+    [].forEach.call(b.querySelectorAll(":scope > .songs"),function(x){x.remove()});
+    // the songs used to be listed twice: here and in a dropdown. Keep one list, on the card.
+    var tray=s.querySelector(".stray");if(tray)tray.remove();var ch=s.querySelector(".chev");if(ch)ch.remove();
+    s.classList.remove("tappable","open");s.removeAttribute("role");s.removeAttribute("tabindex");s.removeAttribute("aria-expanded");s.onclick=null;s.onkeydown=null;
+    var groups=p.status==="done"?[]:spotGroups(p),gmap={};groups.forEach(function(g){gmap[g.sk]=g});
+    var songs=(p.songs||[]).slice().sort(function(a,b){return a.n-b.n}),rows=[];
+    if(gmap.all)rows.push({label:"Every song",g:gmap.all});
+    if(p.song)rows.push({title:p.song,artist:p.artist,g:!songs.length?gmap["1"]:null});
+    songs.forEach(function(x){var g=gmap.all?null:gmap[String(x.n)];if(!x.title&&!g)return;rows.push({n:x.n,title:x.title,artist:x.artist,key:x.key,oc:x.oc,g:g})});
+    if(!songs.length&&!p.song&&gmap["1"])rows.push({label:"Their set",g:gmap["1"]});
+    if(!rows.length)return s;
+    var box=el("div","cardspots");
+    rows.forEach(function(r){
+      var row=el("div","csrow"+(r.g?" wants":"")),hd=el("div","cshead");
+      if(r.n)hd.appendChild(el("span","csnum",String(r.n)));
+      var tx=el("div","cstxt"),tl=el("div","cslab",r.label||(r.title?"“"+r.title+"”":"Song "+r.n));
+      if(r.oc==="orig")tl.appendChild(el("span","csorig","Original"));
+      tx.appendChild(tl);
+      var meta=[r.oc!=="orig"&&r.artist?r.artist:"",r.key&&r.key!=="Unsure"?"Key "+r.key:""].filter(Boolean);
+      if(meta.length)tx.appendChild(el("div","csmeta",meta.join(" · ")));
+      hd.appendChild(tx);row.appendChild(hd);
+      if(r.g)row.appendChild(tidySpots(spotsEl(p,r.g),p,r.g));
+      box.appendChild(row);
+    });
+    b.appendChild(box);
+    return s;
+  };
+
+  // ---- v2: card layout ----
+  var _slot12=slotEl;slotEl=function(p,num){
+    var s=_slot12(p,num);s.classList.add("v2card");
+    // socials only on the TVs: easier to read off the big screen while typing into Instagram
+    [].forEach.call(s.querySelectorAll(".socials"),function(x){x.remove()});
+    var b=s.querySelector(".body"),kit=s.querySelector(":scope > .kit");
+    // what they bring sits under the name, labelled, instead of floating on the right
+    if(kit){var nd=kit.querySelector(".needs");kit.remove();
+      if(nd)[].forEach.call(nd.querySelectorAll(".plus"),function(x){x.remove()}); // wanted players live in the panel below
+      if(nd)[].forEach.call(nd.children,function(x){var t=String(x.title),c=COLORS[t]||(/vocal|mic/i.test(t)?COLORS.Vocal:COLORS[t.replace(/^Other.*/,"Other")]);if(c)x.style.setProperty("--ic",c)});
+      if(p.members&&p.members.length)nd=null; // a band shows each member's gear instead
+      // their gear sits right after their name: that's what they're playing
+      if(nd&&nd.children.length){var who=b.querySelector(".who");nd.classList.add("inl");if(who){var ch=who.querySelector(".chev");who.insertBefore(nd,ch||null)}else b.appendChild(nd)}}
+    var cs=b.querySelector(".cardspots");
+    if(cs){
+      // the panel replaces the "Open to jam" pill and spans the whole card
+      var gr=b.querySelector(".gearrow");if(gr)gr.remove();
+      var panel=el("div","jampanel"+(p.cat==="vocal"?" kara":""));
+      [].forEach.call(cs.querySelectorAll(".csrow"),function(r){panel.appendChild(r)});
+      cs.remove();
+      var tray=s.querySelector(":scope > .stray");
+      if(tray)s.insertBefore(panel,tray);else s.appendChild(panel);
+    }
+    return s;
+  };
+
+  // ---- v2: act type label (replaces the pink edge) ----
+  var _slot13=slotEl;slotEl=function(p,num){
+    var s=_slot13(p,num);
+    if(p.cat==="vocal"){var who=s.querySelector(".body .who");var t=el("div","acttype");var nd=who&&who.querySelector(".needs");if(nd)nd.remove(); // the label already says mic
+      t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+      t.appendChild(el("span","","Live karaoke"));if(who)who.appendChild(t)}
+    return s;
+  };
+
+  // ---- v2: status tab on the card edge ----
+  var _slot14=slotEl;slotEl=function(p,num){
+    var s=_slot14(p,num);
+    [].forEach.call(s.querySelectorAll(".body > .onair,.body > .tag"),function(x){x.classList.add("stab");s.appendChild(x)});
+    if(s.querySelector(":scope > .stab"))s.classList.add("hasstab");
+    return s;
+  };
+  // demo/test acts: whoever is on stage comes first, then up next
+  var _sample14=sample;sample=function(){var l=_sample14(),r={stage:0,next:1};return l.map(function(x,i){return [x,i]}).sort(function(a,b){var ra=a[0].status in r?r[a[0].status]:2,rb=b[0].status in r?r[b[0].status]:2;return ra-rb||a[1]-b[1]}).map(function(x){return x[0]})};
+  if(/[?&]demo\b/.test(location.search))list=sample();
+
+  // ---- v2 touch-ups ----
+  (function(){
+    var sg=$("signup");
+    // step 2 order: name, social handle, band, instrument
+    var nm=$("names"),sr=$("socRows"),as=$("addSoc"),ab=$("addBand"),bw=$("bandWrap"),dg=$("dGear");
+    nm=$("optRow")||$("nameBox")||nm;nm.parentNode.insertBefore(sr,nm.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);
+    as.parentNode.insertBefore(ab,as.nextSibling);ab.parentNode.insertBefore(bw,ab.nextSibling);bw.parentNode.insertBefore(dg,bw.nextSibling);
+    socBtn=function(){var n=sr.children.length;as.hidden=n>=3;as.textContent=n?"+ Another handle":"+ Social handle to promote"};socBtn();
+    // a social row left empty folds back into the dashed button
+
+    // header: "Sign up to perform" plus the act they picked, with Change
+    var hb=document.querySelector(".sheetbar b");
+    function head(n){
+      if(n===1||n===5||!cur.cat||!CATS[cur.cat]){hb.className="";hb.textContent="Sign up to perform";hb.onclick=null;hb.removeAttribute("role");hb.removeAttribute("tabindex");return}
+      hb.className="hd2";hb.textContent="";
+      var ic=el("span","hdico"+(cur.cat==="vocal"?" kara":""));ic.innerHTML=iconSvg(CAT_ICON[cur.cat]);hb.appendChild(ic);
+      var t=el("span","hdt");t.appendChild(el("small","","Sign up to perform"));t.appendChild(el("span","",cur.cat==="vocal"?"Live Karaoke":"Musical Performance"));hb.appendChild(t);
+      // tap the act to change it
+      var ch=el("span","hdchev");ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';t.appendChild(ch);
+      hb.setAttribute("role","button");hb.setAttribute("tabindex","0");hb.setAttribute("aria-label","Change act type");hb.onclick=function(){go(1)};
+    }
+    var _go15=go;go=function(n){_go15(n);head(n);
+      if(n===4){$("names").placeholder="Your Name";nbFit();$("namesLabel").textContent="Your name or stage name";$("addStage").hidden=true;$("stageWrap").hidden=true}};
+    // capital first letters in every typed field (not handles or keys)
+    function words(i){return i&&i.tagName==="INPUT"&&(i.type==="text"||i.type==="search")&&!i.closest(".socrow")&&!i.classList.contains("skey")}
+    function capWords(v){return v.replace(/(^|[\s\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+    [].forEach.call(document.querySelectorAll("#signup input[type=text],#nsName"),function(i){if(words(i))i.setAttribute("autocapitalize","words")});
+    document.addEventListener("focusout",function(e){var i=e.target;if(!words(i))return;if(!sg.contains(i)&&i.id!=="nsName")return;var v=capWords(i.value);if(v!==i.value){i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}))}},true);
+    // Enter/Return closes the keyboard instead of jumping ahead
+    document.addEventListener("keydown",function(e){var i=e.target;if(e.key!=="Enter"||i.tagName!=="INPUT")return;if(!sg.contains(i)&&i.id!=="nsName")return;e.preventDefault();i.blur()},true);
+    // close button: shut right away, then tidy the history entry
+    $("closeSign").onclick=function(e){e.preventDefault();hideSign();if(history.state&&history.state.sign){try{history.back()}catch(x){}}};
+  })();
+
+  // ---- v2: motion so changes are easy to follow ----
+  (function(){
+    var FROM=null,POS={},last=0;
+    // the instrument picked in the sheet flies into its new spot
+    document.addEventListener("submit",function(e){if(!e.target.closest||!e.target.closest("#nameSheet"))return;var s=document.querySelector("#nsInst .nsi.sel");FROM=s?s.getBoundingClientRect():null;if(FROM)setTimeout(function(){FROM=null},1500)},true);
+    // position of a spot inside its own card (ignores the whole list shifting, and transforms)
+    function rel(b){var x=0,y=0,e=b,card=b.closest(".slot");while(e&&e!==card){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x:x,y:y}}
+    function snap(){if(Date.now()-last<700)return;POS={};[].forEach.call(document.querySelectorAll("#slots .spot[data-fk]"),function(b){POS[b.dataset.fk]=rel(b)})}
+    function play(){
+      last=Date.now();
+      var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+      [].forEach.call(document.querySelectorAll("#slots .spot[data-fk]"),function(b){
+        var mine=b.classList.contains("mine"),p0=POS[b.dataset.fk];
+        if(!p0&&mine&&FROM){ // new spot: fly in from the sheet button
+          if(reduce){b.classList.add("justin");return}
+          var r1=b.getBoundingClientRect(),dx=FROM.left-r1.left,dy=FROM.top-r1.top,sx=FROM.width/Math.max(1,r1.width),sy=FROM.height/Math.max(1,r1.height);
+          b.style.zIndex="5";b.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:1150,easing:"cubic-bezier(.25,.8,.25,1)"});
+          setTimeout(function(){b.style.zIndex=""},1200);b.classList.add("justin");return}
+        if(!p0)return;
+        var p1=rel(b),ddx=p0.x-p1.x,ddy=p0.y-p1.y;
+        if(Math.abs(ddx)<1&&Math.abs(ddy)<1)return;
+        if(!reduce)b.animate([{transform:"translate("+ddx+"px,"+ddy+"px)"},{transform:"none"}],{duration:950,easing:"cubic-bezier(.25,.8,.25,1)"});
+        if(mine)b.classList.add("justin");
+      });
+    }
+    var _render16=render;render=function(){snap();_render16();play()};
+    // iOS: after the keyboard closes inside the sign-up sheet, taps can land below the finger until the page scroll is reset
+    document.addEventListener("focusout",function(){setTimeout(function(){if($("signup").hidden)return;if(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0)}},60)},true);
+    if(window.visualViewport)visualViewport.addEventListener("resize",function(){if(!$("signup").hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&window.scrollY)window.scrollTo(0,0)});
+    // an empty social row folds back only after the tap that left it has landed
+    var sr=$("socRows");
+    sr.addEventListener("focusout",function(e){var i=e.target;if(i.tagName!=="INPUT")return;var row=i.closest(".socrow");
+      function fold(){if(!row||!row.parentNode||row.contains(document.activeElement)||i.value.trim())return;row.remove();socBtn()}
+      var done=false,go1=function(){if(done)return;done=true;document.removeEventListener("click",go1,true);setTimeout(fold,0)};
+      document.addEventListener("click",go1,true);setTimeout(go1,900)},true);
+    // close/finish clears the keyboard padding
+    var _hide16=hideSign;hideSign=function(){$("signup").classList.remove("kbroom");_hide16()};
+    var _go16=go;go=function(n){$("signup").classList.remove("kbroom");_go16(n)};
+  })();
+
+  // ---- v2: other screens ----
+  (function(){
+    // instrument icons next to names on the TVs use the same color tiles as phones
+    function tint(root){[].forEach.call(root.querySelectorAll(".needs span"),function(x){if(x.classList.contains("plus"))return;var t=String(x.title||x.getAttribute("aria-label")||""),c=COLORS[t]||(/vocal|mic/i.test(t)?COLORS.Vocal:/acoustic/i.test(t)?COLORS["Acoustic guitar"]:/electric|guitar/i.test(t)?COLORS["Electric guitar"]:COLORS[t.replace(/^Other.*/,"Other")]);if(c){x.style.setProperty("--ic",c);x.classList.add("ictile")}})}
+    var _go17=go;go=function(n){_go17(n);$("signup").classList.toggle("isdone",n===5)};
+    var _tvt17=tvTiles;tvTiles=function(p){var t=_tvt17(p);return t.some(function(x){return !x.who&&x.inst==="Any"})?t.filter(function(x){return x.who||x.inst==="Any"}):t};
+    var _tv17=renderTV;renderTV=function(){_tv17();var t=$("tv");if(t)tint(t)};
+    // the TV redraws parts of itself on timers too: tint whatever appears
+    var tvEl=$("tv"),busy=false;if(tvEl&&window.MutationObserver)new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){tint(tvEl);busy=false})}).observe(tvEl,{childList:true,subtree:true});
+    // host view: no texting yet, so no phone numbers or text buttons; one short line per act
+    var _rh17=renderHost;renderHost=function(){_rh17();var h=$("hrows");if(!h)return;tint(h);
+      [].forEach.call(h.querySelectorAll(".hrow"),function(r){
+        [].forEach.call(r.querySelectorAll("a.text"),function(x){x.remove()});
+        var metas=r.querySelectorAll(":scope > .meta");if(metas.length>1)metas[metas.length-1].remove();
+        // one short line: real name (if billed differently) and the songs
+        var p=r.__act;if(p&&metas[0]){var bits=[];if(p.stage&&p.names&&p.stage!==p.names)bits.push(p.names);
+          if(p.members&&p.members.length)bits.push(p.members.map(function(m){return m.name}).join(", "));
+          if(p.song)bits.push("\u201C"+p.song+"\u201D"+(p.artist?" \u00B7 "+p.artist:""));
+          (p.songs||[]).filter(function(x){return x.title}).sort(function(a,b){return a.n-b.n}).forEach(function(x){bits.push(x.n+". "+x.title)});
+          metas[0].textContent=bits.join("  \u00B7  ");if(!bits.length)metas[0].remove()}
+        var st=r.querySelector(".top > .meta");if(st&&/^(Texted|Waiting|Done)$/.test(st.textContent))st.remove();
+      })};
+  })();
+  // ===== v2 lineup TV: quiet typographic layout (bar | on stage + up next | the rest) =====
+  function l3svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.join||"")+'</svg>'}
+  function l3ic(k,c,open){var s=el("span","l3ic"+(open?" open":""));s.style.setProperty("--c",open?"#f2b134":c);s.innerHTML=l3svg(k);return s}
+  function l3own(p){var d=el("span","l3own");needs(p).forEach(function(n){if(!n[2])d.appendChild(l3ic(n[0],COLORS[n[1]]||INSTCOLOR[n[1]]||({mic:"#ff7ac6",track:"#f2b134",karaoke:"#f2b134",livekaraoke:"#ff7ac6"})[n[0]]||"#f3ece0"))});return d}
+  function l3tiles(p){var t=tvTiles(p);if(p.cat!=="vocal")return {t:t,need:false};
+    var spec=p.want&&p.want.length&&p.want.indexOf("Any")<0,got=t.filter(function(x){return x.who});
+    function has(re){return got.some(function(x){return re.test(x.inst||"")})}
+    var g=has(/guitar/i),b=has(/^bass$/i),d=has(/^drums$/i);
+    if(!spec){t=got.slice();if(!g)t.push({inst:"Guitar"});if(!b)t.push({inst:"Bass"});if(!d)t.push({inst:"Drums"})}
+    return {t:t,need:!(g&&b&&d)&&t.some(function(x){return !x.who})}}
+  function l3players(p,withNames){var d=el("div","l3pl"),L=l3tiles(p),first=true,grp=null;L.t.forEach(function(t){
+      if(withNames&&L.need&&!t.who&&first){first=false;grp=el("span","l3grp");grp.appendChild(el("span","l3need","Players Needed!"));d.appendChild(grp)}var k=INSTICON[t.inst]||"join",c=COLORS[t.inst]||INSTCOLOR[t.inst]||COLORS.Other;
+      if(!withNames){if(!t.who)(grp||d).appendChild(l3ic(k,c,true));return}
+      if(!t.who&&L.need){grp.appendChild(l3ic(k,c,true));return}var x=el("span","l3p"+(t.who?"":" open"));x.appendChild(l3ic(k,c,!t.who));x.appendChild(el("b","",t.who||(t.inst==="Any"?"Join in":t.inst)));d.appendChild(x)});return d}
+  function l3act(box,p,big){
+    var nm=billing(p),fr=big&&/^(.+?)\s*(?:&|\+|and)\s*(?:friends|frens)\.?$/i.exec(nm),joined=tvTiles(p).some(function(t){return t.who});if(fr)nm=fr[1];
+    var h=el("div","l3namerow");var n=el("div","l3name",nm);h.appendChild(n);h.appendChild(l3own(p));box.appendChild(h);
+    if(big&&(fr||joined))box.appendChild(el("div","l3fr","& Friends"));
+    var pl=l3players(p,true);if(pl.children.length)box.appendChild(pl);
+  }
+  function renderTV3(){
+    var tv=$("tv");if(!tv||!tv.classList.contains("l3")||!document.body.classList.contains("tvmode"))return;
+    var w=waiting(),now=null;for(var i=0;i<w.length;i++)if(w[i].status==="stage"){now=w[i];break}
+    var rest=w.filter(function(p){return p!==now});
+    var box=$("tvNow");box.textContent="";box.classList.toggle("empty",!now);
+    box.appendChild(el("span","l3tag","On stage"));
+    if(!now)box.appendChild(el("div","tvempty","Starting soon"));
+    else{l3act(box,now,true);var so=socialEl(now,"l3soc");if(so)box.appendChild(so)}
+    var up=$("tv3Up");up.textContent="";up.hidden=!rest.length;
+    if(rest.length){up.appendChild(el("span","l3tag next","Up next"));l3act(up,rest[0],false)}
+    var q=$("tv3Q");q.textContent="";
+    rest.slice(1).forEach(function(p,i){var li=el("li","l3row");li.appendChild(el("span","l3num",String(i+3)));li.appendChild(el("span","l3rname",billing(p)));li.appendChild(l3own(p));var o=l3players(p,false);if(o.children.length)li.appendChild(o);q.appendChild(li)});
+    var th=$("tv3Head");th.hidden=!q.querySelector(".l3ic.open");var ti=th.querySelector(".l3ic");if(ti&&!ti.innerHTML)ti.innerHTML=l3svg("join");
+    var more=0;while(q.children.length&&q.scrollHeight>q.clientHeight+1){q.removeChild(q.lastChild);more++}
+    if(more){if(q.lastChild){q.removeChild(q.lastChild);more++}q.appendChild(el("li","l3more","+ "+more+" more"))}
+    l3rail();
+    var nb=box.getBoundingClientRect(),tb=tv.getBoundingClientRect();$("tvNeon").style.top=(nb.top-tb.top)+"px";
+    if(typeof cdTick==="function")try{cdTick()}catch(e){}
+  }
+  // A rail from the tooltip up the right edge, with a node beside each act that has open spots.
+  // A line out of the tooltip's right end, up the margin beside the list, with a node level with each row that has open spots.
+  function l3rail(){var sv=$("tv3Rail"),th=$("tv3Head");if(!sv)return;sv.innerHTML="";if(th.hidden)return;
+    var R=sv.parentNode.getBoundingClientRect(),T=th.getBoundingClientRect(),vw=window.innerWidth/100,x=R.width+1.8*vw;
+    var ys=[];[].forEach.call($("tv3Q").querySelectorAll(".l3row"),function(r){var o=r.querySelector(".l3ic.open");if(!o)return;var b=o.getBoundingClientRect();ys.push(b.top+b.height/2-R.top)});
+    if(!ys.length)return;var y0=T.top+T.height/2-R.top,x0=T.right-R.left,rad=.8*vw,NS="http://www.w3.org/2000/svg";
+    function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e}
+    mk("path",{d:"M"+x0+" "+y0+" H"+(x-rad)+" Q"+x+" "+y0+" "+x+" "+(y0-rad)+" V"+ys[0],class:"l3rl"});
+    ys.forEach(function(y){mk("circle",{cx:x,cy:y,r:.35*vw,class:"l3rn"})});
+  }
+  var _rtv3=renderTV;renderTV=function(){var r=_rtv3.apply(this,arguments);renderTV3();return r};
+  // ===== v2 phone list: cards start condensed (name + icons + amber open spots); tap a card to see its songs =====
+  var CONDOPEN={};
+  var _slotC=slotEl;slotEl=function(p,num){
+    var c=_slotC.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card"))return c;
+    var jp=c.querySelector(".jampanel");if(!jp)return c;
+    var who=c.querySelector(".body .who"),id=p&&p.id;c.classList.add("condable");if(!CONDOPEN[id])c.classList.add("cond");
+    var mini=el("span","cmini"),seen={};
+    [].forEach.call(jp.querySelectorAll(".spot.open"),function(b){var k=(b.textContent||"").trim();if(seen[k])return;seen[k]=1;
+      if(mini.children.length>=4)return;var ic=b.querySelector(".sico");if(!ic)return;var t=el("span","cmic");t.appendChild(ic.cloneNode(true));mini.appendChild(t)});
+    var ch=el("span","cchev");ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    if(who){var row=el("div","crow"),nd=who.querySelector(".needs.inl");if(nd)row.appendChild(nd);if(mini.children.length)row.appendChild(mini);if(row.children.length)who.appendChild(row)}
+    c.appendChild(ch);
+    c.addEventListener("click",function(e){if(e.target.closest("button,a,input,select,textarea,.spot"))return;
+      CONDOPEN[id]=!CONDOPEN[id];c.classList.toggle("cond",!CONDOPEN[id])});
+    return c;
+  };
+  // ===== v2: one name field: "Your Name // Stage Name". The real name sizes to what's typed; the stage name is
+  // only used if they tap that side and fill it in; otherwise the act shows by the real name. =====
+  function nbFit(){var i=$("names"),m=$("nameMeas");if(!i||!m)return;m.textContent=i.value||i.placeholder;i.style.width=Math.ceil(m.getBoundingClientRect().width+4)+"px"}
+  (function(){var b=$("nameBox"),n=$("names"),sn=$("stagename");if(!b)return;
+    n.addEventListener("input",nbFit);n.addEventListener("blur",function(){setTimeout(nbFit,0)});
+    sn.addEventListener("focus",function(){b.classList.add("stg")});
+    sn.addEventListener("blur",function(){if(!sn.value.trim()){sn.value="";sn.placeholder="Stage name (optional)";b.classList.remove("stg")}});
+    n.addEventListener("focus",function(){b.classList.add("foc")});n.addEventListener("blur",function(){b.classList.remove("foc")});
+    sn.addEventListener("focus",function(){b.classList.add("foc")});sn.addEventListener("blur",function(){b.classList.remove("foc")});
+    // tapping the box's blank space or the slashes goes to the side nearest the tap
+    b.addEventListener("click",function(e){if(e.target===n||e.target===sn)return;var r=n.getBoundingClientRect();(e.clientX<=r.right?n:sn).focus()});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(nbFit);nbFit();
+  })();
+  var _resetNB=reset;reset=function(){var r=_resetNB.apply(this,arguments);var sn=$("stagename");if(sn){sn.placeholder="Stage name (optional)";$("nameBox").classList.remove("stg")}nbFit();return r};
+  // ===== v2 step 2: optional extras as two checkboxes under the name; ticking one opens its field, leaving both unticked skips them =====
+  (function(){var si=$("optSocIn"),bi=$("optBandIn"),sr=$("socRows"),bw=$("bandWrap"),ab=$("addBand"),ob=$("optBand");if(!si)return;
+    si.addEventListener("change",function(){if(si.checked){if(!sr.children.length){var i=socRow();if(i)try{i.focus()}catch(x){}}}else{sr.textContent=""}socBtn()});
+    bi.addEventListener("change",function(){if(bi.checked){if(bw.hidden)ab.click()}else if(!bw.hidden){var x=$("bandX");if(x)x.click()}});
+    function sync(){si.checked=sr.children.length>0;bi.checked=!bw.hidden;ob.hidden=ab.hidden&&bw.hidden;$("addSoc").classList.toggle("off",!si.checked)}
+    new MutationObserver(sync).observe(sr,{childList:true});
+    new MutationObserver(sync).observe(bw,{attributes:true,attributeFilter:["hidden"]});
+    new MutationObserver(sync).observe(ab,{attributes:true,attributeFilter:["hidden"]});
+    sync();
+  })();
+  // instrument tiles: short labels so every tile is the same size as the list's spots
+  var GEARSHORT={"Acoustic guitar":"Acoustic","2nd acoustic guitar":"2nd acoustic","Electric guitar":"Electric","Track playback":"Tracks"};
+  function gearShort(){[].forEach.call(document.querySelectorAll("#gear label.check"),function(l){var i=l.querySelector("input"),t=i&&GEARSHORT[i.value];if(!t)return;
+    var sp=[].filter.call(l.querySelectorAll("span"),function(x){return !x.classList.contains("cico")&&!x.querySelector("svg")&&x.textContent.trim()});var e=sp[sp.length-1];if(e&&e.textContent!==t)e.textContent=t})}
+  if($("gear")){new MutationObserver(gearShort).observe($("gear"),{childList:true,subtree:true,characterData:true});gearShort()}
+  // ===== v2 Your set: start with one song; "+ Add song 2/3" reveals the next =====
+  function songRows(){return [].slice.call(document.querySelectorAll("#songsBox .songrow"))}
+  function songUsed(r,k){return !!($("st"+k)&&$("st"+k).value.trim())||r.classList.contains("players")}
+  function songMore(){var rows=songRows(),b=$("addSong");if(!b){b=el("button","addsoc addsong");b.type="button";b.id="addSong";b.onclick=function(){var rs=songRows(),nx=rs.filter(function(r){return r.hidden})[0];if(nx){nx.hidden=false;nx.classList.remove("popin");void nx.offsetWidth;nx.classList.add("popin")}songMore()};}
+    var last=rows.filter(function(r){return !r.hidden}).pop();if(last)last.parentNode.insertBefore(b,last.nextSibling);
+    var shown=rows.filter(function(r){return !r.hidden}).length;b.hidden=shown>=rows.length;b.textContent="+ Add song "+(shown+1)}
+  function songInit(){songRows().forEach(function(r,i){r.hidden=i>0&&!songUsed(r,i+1)});songMore()}
+  var _goSongs=go;go=function(n){var r=_goSongs.apply(this,arguments);if(n===3)songInit();return r};
+  // ===== v2: performers can edit their own act after signing up (Edit on their card reopens the form, filled in) =====
+  var EDIT=null,MYK="om-myacts-"+KEY;
+  function myActKeys(){try{return JSON.parse(localStorage.getItem(MYK)||"[]")}catch(e){return []}}
+  function markMine(p){var k=myActKeys(),id=String(p.at||"");if(id&&k.indexOf(id)<0){k.push(id);try{localStorage.setItem(MYK,JSON.stringify(k.slice(-20)))}catch(e){}}}
+  function isMyAct(p){if(!p||p.status==="done")return false;if(window.OM_UID&&p.owner&&p.owner===window.OM_UID)return true;return myActKeys().indexOf(String(p.at||""))>-1}
+  var EDITKEYS=["cat","song","artist","gear","what","jam","want","songs","allSame","names","socials","plays"];
+  var _submitE=submit;submit=function(){
+    if(!EDIT){var n=list.length,r=_submitE.apply(this,arguments);if(list.length>n){markMine(list[list.length-1]);render()}return r}
+    var t=EDIT;list.push=function(np){EDITKEYS.forEach(function(k){if(np[k]===undefined)delete t[k];else t[k]=np[k]});if(!t.band)t.stage=np.stage||"";return list.length};
+    try{return _submitE.apply(this,arguments)}finally{delete list.push}
+  };
+  var _goE=go;go=function(n){var r=_goE.apply(this,arguments);
+    if(n===5&&EDIT){$("doneH").textContent="Changes saved";$("doneSub").textContent="Your card, the list and the TVs show the update.";var i=waiting().indexOf(EDIT);$("spot").textContent="#"+(i>-1?i+1:"")}
+    if(n===3||n===4){$("next").textContent=EDIT&&(n===3||!hasDetails())?"Save changes":$("next").textContent}
+    return r};
+  var _hideE=hideSign;hideSign=function(){EDIT=null;$("signup").classList.remove("editing");return _hideE.apply(this,arguments)};
+  function editAct(p){
+    openSign();EDIT=p;$("signup").classList.add("editing");
+    var t=$("cats").querySelector('.tile[data-cat="'+p.cat+'"]');cur={cat:p.cat};if(t)select($("cats"),t);$("signup").classList.toggle("karamode",p.cat==="vocal");
+    go(4);
+    $("names").value=p.band&&p.members&&p.members[0]?(p.names||p.members[0].name):(p.names||"");
+    if(!p.band&&p.stage){$("stagename").value=p.stage;$("nameBox").classList.add("stg")}
+    nbFit();
+    (p.socials||[]).forEach(function(x){var i=socRow();if(i){i.value=x.h;i.parentNode.querySelector("select").value=x.net}});
+    (p.gear||[]).forEach(function(g){var v=g,o="";if(/^Other: /.test(g)){v="Other";o=g.slice(7)}var i=document.querySelector('input[name=gear][value="'+v+'"]');if(i&&!i.checked)i.click();if(o)$("otherGear").value=o});
+    if(p.cat==="vocal"){$("song").value=p.song||"";$("artist").value=p.artist||"";
+      if(p.jam){cur.jam=p.jam;var jt=$("jams").querySelector('.tile[data-jam="'+p.jam+'"]');if(jt)jt.click()}
+      (p.want||[]).forEach(function(v){var i=document.querySelector('input[name=want][value="'+v+'"]');if(i&&!i.checked)i.click()})}
+    else (p.songs||[]).forEach(function(sg){var k=sg.n,rw=songRows()[k-1];if(!rw)return;rw.hidden=false;$("st"+k).value=sg.title||"";
+      if(sg.want&&sg.want.length){var a=rw.querySelector(".addp");if(a&&!rw.classList.contains("players"))a.click();
+        sg.want.forEach(function(v){var i=rw.querySelector('input[name=sw'+k+'][value="'+v+'"]');if(i&&!i.checked)i.click()})}
+      if(sg.oc){var b=document.querySelector('.oc[data-k="'+k+'"] button[data-oc="'+sg.oc+'"]');if(b&&!b.classList.contains("sel"))b.click()}
+      if($("sa"+k))$("sa"+k).value=sg.artist||"";if($("sk"+k)&&sg.key){$("sk"+k).value=sg.key;$("sk"+k).classList.toggle("unsure",sg.key==="Unsure")}});
+    if(typeof updateDet==="function")updateDet();
+  }
+  var _slotE=slotEl;slotEl=function(p){var c=_slotE.apply(this,arguments);
+    if(c&&c.classList&&c.classList.contains("v2card")&&isMyAct(p)){var w=c.querySelector(".body .who")||c,b=el("button","cedit");b.type="button";b.setAttribute("aria-label","Edit your sign-up");
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Edit</span>';
+      b.onclick=function(e){e.stopPropagation();editAct(p)};var nm=w.querySelector(".nm,.name,b,strong");w.insertBefore(b,(w.querySelector(".crow"))||null);c.classList.add("isme")}
+    return c};
+  // ===== v2 pass 1 =====
+  // Your set: no "Just me" (it's the default); a title field on every song; the song you're working on is the open one
+  function songPh(){songRows().forEach(function(r,i){var t=$("st"+(i+1));if(t)t.placeholder=r.classList.contains("players")?"Song "+(i+1)+" title":"Song "+(i+1)+" title (optional)"})}
+  function songActive(r){songRows().forEach(function(x){x.classList.toggle("active",x===r)})}
+  $("songsBox").addEventListener("click",function(e){var r=e.target.closest(".songrow");if(r)songActive(r);setTimeout(songPh,0)});
+  $("songsBox").addEventListener("focusin",function(e){var r=e.target.closest(".songrow");if(r)songActive(r)});
+  var _goP1=go;go=function(n){var r=_goP1.apply(this,arguments);if(n===3){songPh();songActive(null);chipShort()}if(n===5)$("next").classList.add("ready");return r};
+  // the player picker uses the same short labels and order as "What is your instrument?"
+  var CHIPSHORT={"Backing vocals":"Vocals","Acoustic guitar":"Acoustic","Electric guitar":"Electric"};
+  function chipShort(){[].forEach.call(document.querySelectorAll("#songsBox .chip"),function(l){var i=l.querySelector("input"),t=i&&CHIPSHORT[i.value],x=l.querySelector("i");if(t&&x&&x.textContent!==t)x.textContent=t})}
+  // Lineup: every card has the same two lines: name, then [type] [their instruments] [open spots]; the sign-up button stays pinned
+  var _slotP1=slotEl;slotEl=function(p){var c=_slotP1.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card"))return c;
+    var who=c.querySelector(".body .who");if(!who)return c;var row=who.querySelector(".crow");if(!row){row=el("div","crow");who.appendChild(row)}
+    var nd=who.querySelector(":scope > .needs.inl");if(nd)row.insertBefore(nd,row.firstChild);
+    var at=who.querySelector(":scope > .acttype");if(at)row.insertBefore(at,row.firstChild);
+    var ed=who.querySelector(":scope > .cedit");if(ed)who.insertBefore(ed,row);
+    var mini=row.querySelector(".cmini");
+    if(mini)mini.addEventListener("click",function(){setTimeout(function(){if(c.classList.contains("cond"))return;[].forEach.call(c.querySelectorAll(".jampanel .spot.open"),function(s){s.classList.remove("justin");void s.offsetWidth;s.classList.add("justin")});var f=c.querySelector(".jampanel .spot.open");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},60)});
+    return c};
+  var _renderP1=render;render=function(){var r=_renderP1.apply(this,arguments);var b=document.querySelector("#slots .signcta");if(b){var n=b.querySelector(".ctan");if(n)n.remove();document.body.classList.add("hascta")}return r};
+  // What an open spot is for, in plain words: "Drummer wanted for Song 2" + the song's details
+  var PLAYERWORD={"Guitar":"Guitarist","Backing vocals":"Backing vocalist","Acoustic guitar":"Acoustic guitarist","Electric guitar":"Electric guitarist","Bass":"Bass player","Drums":"Drummer","Keys":"Keys player","Any":"Players"};
+  function spotCtx(p,k){var sk=k.split("|")[0],inst=k.split("|")[1],who=PLAYERWORD[inst]||(/guitar/i.test(inst)?"Guitarist":inst==="Vocals"?"Vocalist":inst),sg=null,bits=[];
+    if(p.cat==="vocal"){if(p.song)bits.push(p.song+(p.artist?" by "+p.artist:""))}
+    else if(sk==="all")bits.push("Whole set");
+    else{bits.push("Song "+sk);sg=(p.songs||[]).filter(function(x){return String(x.n)===sk})[0];
+      if(sg){if(sg.title)bits.push(sg.title);if(sg.artist)bits.push(sg.artist);else if(sg.oc==="orig")bits.push("Original");if(sg.key&&sg.key!=="Unsure")bits.push("Key "+sg.key)}}
+    return {head:who+" wanted",sub:bits.join(" · ")}}
+  // status pills live inside the card, above the name
+  var _slotP1b=slotEl;slotEl=function(p){var c=_slotP1b.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card"))return c;
+    var st=c.querySelector(":scope > .stab"),who=c.querySelector(".body .who");if(st&&who)who.insertBefore(st,who.firstChild);return c};
+  // ===== pass 1c =====
+  // step 2: name, stage name and band at the top; "+ Social handle to promote" lives at the bottom, and its fields open there
+  (function(){var sr=$("socRows"),as=$("addSoc"),an=$("dOther")&&$("dOther").parentNode===$("dGear").parentNode?$("dOther"):$("dGear");
+    an.parentNode.insertBefore(sr,an.nextSibling);sr.parentNode.insertBefore(as,sr.nextSibling);$("optSoc").hidden=true;as.classList.add("socend")})();
+  // song rows: [title][key] / [artist][Original] / Invite players
+  (function(){songRows().forEach(function(r){var stl=r.querySelector(".stl"),sd=r.querySelector(".sdet"),oc=r.querySelector(".oc");if(!stl||!sd||!oc)return;
+    var ar=el("div","artrow");var inp=sd.querySelector("input");if(inp){inp.placeholder="Artist";ar.appendChild(inp)}ar.appendChild(oc);stl.parentNode.insertBefore(ar,stl.nextSibling);sd.hidden=true;
+    var ob=oc.querySelector('[data-oc="orig"]');if(ob)ob.textContent="Original"})})();
+  function artSync(){songRows().forEach(function(r){var ob=r.querySelector('.oc [data-oc="orig"]'),i=r.querySelector(".artrow input");if(!ob||!i)return;var on=ob.classList.contains("sel");i.disabled=on;i.placeholder=on?"Your original song":"Artist";r.classList.toggle("isorig",on)})}
+  $("songsBox").addEventListener("click",function(e){if(e.target.closest(".oc button"))setTimeout(artSync,0)});
+  var _goC=go;go=function(n){var r=_goC.apply(this,arguments);if(n===3)artSync();return r};
+  // ===== pass 1d =====
+  // lineup: players who've joined show as filled icons in their instrument's color, after the act's own
+  function joinedIcons(p){var out=[];Object.keys(p.claims||{}).forEach(function(k){var ki=k.split("|")[1];(p.claims[k]||[]).forEach(function(c){var inst=ki==="Any"?(c.inst||"Other"):ki;out.push({inst:inst,name:c.name})})});return out}
+  var _slotD=slotEl;slotEl=function(p){var c=_slotD.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card")||p.status==="done")return c;
+    var j=joinedIcons(p);if(!j.length)return c;var row=c.querySelector(".crow");if(!row)return c;var nd=row.querySelector(".needs.inl");
+    if(!nd){nd=el("span","needs inl");var mini=row.querySelector(".cmini");row.insertBefore(nd,mini||null)}
+    j.forEach(function(x){var sp=el("span","joined");sp.title=x.name+" · "+x.inst;sp.setAttribute("role","img");sp.setAttribute("aria-label",x.name+" on "+x.inst);sp.style.setProperty("--ic",COLORS[x.inst]||INSTCOLOR[x.inst]||COLORS.Other);
+      sp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[INSTICON[x.inst]]||ICONS.sparkle||"")+'</svg>';nd.appendChild(sp)});
+    return c};
+  // Your set: three songs to start, remove the last one if you want fewer
+  songInit=function(){var rows=songRows();rows.forEach(function(r,i){r.hidden=EDIT?(i>0&&!songUsed(r,i+1)):false});songMore();songRm()};
+  function songClear(r,k){var t=$("st"+k);if(t)t.value="";var a=$("sa"+k);if(a){a.value="";a.disabled=false}
+    [].forEach.call(r.querySelectorAll(".oc .sel"),function(b){b.classList.remove("sel")});
+    r.classList.remove("players","isorig","active");[].forEach.call(r.querySelectorAll("input[name=sw"+k+"]"),function(x){x.checked=x.value==="Me"});
+    if(typeof updateDet==="function")updateDet()}
+  function songRm(){var rows=songRows(),vis=rows.filter(function(r){return !r.hidden});
+    rows.forEach(function(r,i){var b=r.querySelector(".songrm");if(!b){b=el("button","songrm","Remove");b.type="button";b.onclick=function(e){e.stopPropagation();songClear(r,i+1);r.hidden=true;songMore();songRm();if(typeof artSync==="function")artSync()};r.appendChild(b)}
+      b.hidden=!(vis.length>1&&r===vis[vis.length-1])})}
+  var _songMoreD=songMore;songMore=function(){_songMoreD();var b=$("addSong");if(b&&!b.dataset.rm){b.dataset.rm=1;b.addEventListener("click",function(){setTimeout(songRm,0)})}};
+  // Invite players opens a drawer from the bottom with the instruments and "Anyone welcome"
+  function invDrawer(r,k){var d=$("invDrawer");
+    if(!d){d=el("div","invdrawer");d.id="invDrawer";d.innerHTML='<div class="idcard"><b class="idh"></b><p class="idsub">Tap who you want up with you.</p><button type="button" class="idany">Anyone welcome</button><div class="idgrid"></div><div class="idacts"><button type="button" class="idrm">No players</button><button type="button" class="iddone">Done</button></div></div>';document.body.appendChild(d);
+      d.addEventListener("click",function(e){if(e.target===d)d.close()})}
+    var grid=d.querySelector(".idgrid"),boxes=[].slice.call(r.querySelectorAll('.chips input[name=sw'+k+']')).filter(function(x){return x.value!=="Me"&&!x.closest("[hidden]")});
+    d.querySelector(".idh").textContent="Invite players for song "+k;grid.textContent="";
+    function paint(){[].forEach.call(grid.children,function(b){b.classList.toggle("sel",b._in.checked)});d.querySelector(".idany").classList.toggle("sel",boxes.every(function(x){return x.checked}))}
+    boxes.forEach(function(x){var lab=x.closest("label"),b=el("button","idt");b.type="button";b._in=x;b.style.setProperty("--ic",COLORS[x.value]||COLORS.Other);
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[INSTICON[x.value]]||"")+'</svg><span></span>';b.querySelector("span").textContent=(CHIPSHORT[x.value]||x.value);
+      b.onclick=function(){x.click();paint()};grid.appendChild(b)});
+    d.querySelector(".idany").onclick=function(){var all=boxes.every(function(x){return x.checked});boxes.forEach(function(x){if(x.checked===all)x.click()});paint()};
+    d.close=function(){d.classList.remove("on");if(!boxes.some(function(x){return x.checked}))songClearPlayers(r,k);setTimeout(function(){if(typeof songPh==="function")songPh()},0)};
+    d.querySelector(".iddone").onclick=d.close;d.querySelector(".idrm").onclick=function(){boxes.forEach(function(x){if(x.checked)x.click()});d.close()};
+    paint();d.classList.add("on")}
+  function songClearPlayers(r,k){if(!r.classList.contains("players"))return;r.classList.remove("players");[].forEach.call(r.querySelectorAll("input[name=sw"+k+"]"),function(x){x.checked=x.value==="Me"});if(typeof updateDet==="function")updateDet()}
+  var NODRAWER=false,_editD=editAct;editAct=function(p){NODRAWER=true;try{return _editD.apply(this,arguments)}finally{setTimeout(function(){NODRAWER=false},80)}};
+  $("songsBox").addEventListener("click",function(e){var a=e.target.closest(".addp");if(!a||NODRAWER)return;var r=a.closest(".songrow"),k=a.dataset.k;
+    if(r.classList.contains("players")){e.stopPropagation();e.preventDefault();invDrawer(r,k)}else setTimeout(function(){if(!NODRAWER)invDrawer(r,k)},0)},true);
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
