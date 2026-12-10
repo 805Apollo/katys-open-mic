@@ -1624,6 +1624,33 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
 
 #signup #addStage{display:none!important}
 #signup [data-step="4"] #socRows{margin-top:22px!important}
+
+/* pass 1d */
+.v2card .needs.inl span.joined{background:color-mix(in srgb,var(--ic) 26%,transparent)!important;border-color:var(--ic)!important}
+#signup .songrow .chips .chip:not(.me):not(:has(input:checked)){display:none!important}
+#signup .songrow.players .chips{grid-template-columns:repeat(2,128px)!important}
+#signup .songrm{order:9;grid-column:2;justify-self:start;margin-top:10px!important;padding:6px 0;border:0;background:none;color:#a89a85;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#signup .songrm[hidden]{display:none}
+.invdrawer{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.invdrawer.on{opacity:1;pointer-events:auto}
+.invdrawer .idcard{width:100%;max-width:560px;box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#1d1915;border-top:1px solid rgba(255,246,232,.14);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.invdrawer.on .idcard{transform:none}
+.invdrawer .idh{display:block;font-size:24px;font-weight:900;color:#fff6e8}
+.invdrawer .idsub{margin:4px 0 14px;color:#b9ab95;font-size:15px}
+.invdrawer .idany{display:block;margin:0 0 12px;padding:12px 18px;border-radius:14px;border:1.5px dashed rgba(242,177,52,.7);background:rgba(242,177,52,.08);color:#f2b134;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.invdrawer .idany.sel{border-style:solid;background:rgba(242,177,52,.2)}
+.invdrawer .idgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.invdrawer .idt{display:flex;align-items:center;gap:10px;height:60px;padding:0 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ic) 40%,transparent);background:color-mix(in srgb,var(--ic) 8%,#15120f);color:#fff6e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer;position:relative}
+.invdrawer .idt svg{width:30px;height:30px;color:var(--ic);flex:none}
+.invdrawer .idt.sel{border-color:var(--ic);background:color-mix(in srgb,var(--ic) 24%,#15120f);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 35%,transparent)}
+.invdrawer .idt.sel::after{content:"\2713";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ic);color:#15120f;font-size:12px;font-weight:900;display:grid;place-items:center}
+.invdrawer .idacts{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:18px}
+.invdrawer .idrm{padding:14px 18px;border-radius:14px;border:1.5px solid rgba(255,246,232,.22);background:none;color:#fff6e8;font:inherit;font-weight:800;cursor:pointer}
+.invdrawer .iddone{padding:14px;border-radius:14px;border:0;background:linear-gradient(180deg,#f6c25a,#e9a52c);color:#1c120a;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+
+#signup .songrow .chip span svg{border:0!important;outline:0!important;box-shadow:none!important;background:none!important}
+#signup .songrow .samep{order:4;grid-column:2;justify-self:start;width:auto!important;margin-top:8px!important;padding:6px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#d9ccb8!important;font-size:15px!important;font-weight:800!important;text-decoration:underline;text-underline-offset:3px}
+#signup .songrow .samep.sel{color:#fff6e8!important;text-decoration:none}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -2968,6 +2995,43 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
   function artSync(){songRows().forEach(function(r){var ob=r.querySelector('.oc [data-oc="orig"]'),i=r.querySelector(".artrow input");if(!ob||!i)return;var on=ob.classList.contains("sel");i.disabled=on;i.placeholder=on?"Your original song":"Artist";r.classList.toggle("isorig",on)})}
   $("songsBox").addEventListener("click",function(e){if(e.target.closest(".oc button"))setTimeout(artSync,0)});
   var _goC=go;go=function(n){var r=_goC.apply(this,arguments);if(n===3)artSync();return r};
+  // ===== pass 1d =====
+  // lineup: players who've joined show as filled icons in their instrument's color, after the act's own
+  function joinedIcons(p){var out=[];Object.keys(p.claims||{}).forEach(function(k){var ki=k.split("|")[1];(p.claims[k]||[]).forEach(function(c){var inst=ki==="Any"?(c.inst||"Other"):ki;out.push({inst:inst,name:c.name})})});return out}
+  var _slotD=slotEl;slotEl=function(p){var c=_slotD.apply(this,arguments);if(!c||!c.classList||!c.classList.contains("v2card")||p.status==="done")return c;
+    var j=joinedIcons(p);if(!j.length)return c;var row=c.querySelector(".crow");if(!row)return c;var nd=row.querySelector(".needs.inl");
+    if(!nd){nd=el("span","needs inl");var mini=row.querySelector(".cmini");row.insertBefore(nd,mini||null)}
+    j.forEach(function(x){var sp=el("span","joined");sp.title=x.name+" · "+x.inst;sp.setAttribute("role","img");sp.setAttribute("aria-label",x.name+" on "+x.inst);sp.style.setProperty("--ic",COLORS[x.inst]||INSTCOLOR[x.inst]||COLORS.Other);
+      sp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[INSTICON[x.inst]]||ICONS.sparkle||"")+'</svg>';nd.appendChild(sp)});
+    return c};
+  // Your set: three songs to start, remove the last one if you want fewer
+  songInit=function(){var rows=songRows();rows.forEach(function(r,i){r.hidden=EDIT?(i>0&&!songUsed(r,i+1)):false});songMore();songRm()};
+  function songClear(r,k){var t=$("st"+k);if(t)t.value="";var a=$("sa"+k);if(a){a.value="";a.disabled=false}
+    [].forEach.call(r.querySelectorAll(".oc .sel"),function(b){b.classList.remove("sel")});
+    r.classList.remove("players","isorig","active");[].forEach.call(r.querySelectorAll("input[name=sw"+k+"]"),function(x){x.checked=x.value==="Me"});
+    if(typeof updateDet==="function")updateDet()}
+  function songRm(){var rows=songRows(),vis=rows.filter(function(r){return !r.hidden});
+    rows.forEach(function(r,i){var b=r.querySelector(".songrm");if(!b){b=el("button","songrm","Remove");b.type="button";b.onclick=function(e){e.stopPropagation();songClear(r,i+1);r.hidden=true;songMore();songRm();if(typeof artSync==="function")artSync()};r.appendChild(b)}
+      b.hidden=!(vis.length>1&&r===vis[vis.length-1])})}
+  var _songMoreD=songMore;songMore=function(){_songMoreD();var b=$("addSong");if(b&&!b.dataset.rm){b.dataset.rm=1;b.addEventListener("click",function(){setTimeout(songRm,0)})}};
+  // Invite players opens a drawer from the bottom with the instruments and "Anyone welcome"
+  function invDrawer(r,k){var d=$("invDrawer");
+    if(!d){d=el("div","invdrawer");d.id="invDrawer";d.innerHTML='<div class="idcard"><b class="idh"></b><p class="idsub">Tap who you want up with you.</p><button type="button" class="idany">Anyone welcome</button><div class="idgrid"></div><div class="idacts"><button type="button" class="idrm">No players</button><button type="button" class="iddone">Done</button></div></div>';document.body.appendChild(d);
+      d.addEventListener("click",function(e){if(e.target===d)d.close()})}
+    var grid=d.querySelector(".idgrid"),boxes=[].slice.call(r.querySelectorAll('.chips input[name=sw'+k+']')).filter(function(x){return x.value!=="Me"&&!x.closest("[hidden]")});
+    d.querySelector(".idh").textContent="Invite players for song "+k;grid.textContent="";
+    function paint(){[].forEach.call(grid.children,function(b){b.classList.toggle("sel",b._in.checked)});d.querySelector(".idany").classList.toggle("sel",boxes.every(function(x){return x.checked}))}
+    boxes.forEach(function(x){var lab=x.closest("label"),b=el("button","idt");b.type="button";b._in=x;b.style.setProperty("--ic",COLORS[x.value]||COLORS.Other);
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[INSTICON[x.value]]||"")+'</svg><span></span>';b.querySelector("span").textContent=(CHIPSHORT[x.value]||x.value);
+      b.onclick=function(){x.click();paint()};grid.appendChild(b)});
+    d.querySelector(".idany").onclick=function(){var all=boxes.every(function(x){return x.checked});boxes.forEach(function(x){if(x.checked===all)x.click()});paint()};
+    d.close=function(){d.classList.remove("on");if(!boxes.some(function(x){return x.checked}))songClearPlayers(r,k);setTimeout(function(){if(typeof songPh==="function")songPh()},0)};
+    d.querySelector(".iddone").onclick=d.close;d.querySelector(".idrm").onclick=function(){boxes.forEach(function(x){if(x.checked)x.click()});d.close()};
+    paint();d.classList.add("on")}
+  function songClearPlayers(r,k){if(!r.classList.contains("players"))return;r.classList.remove("players");[].forEach.call(r.querySelectorAll("input[name=sw"+k+"]"),function(x){x.checked=x.value==="Me"});if(typeof updateDet==="function")updateDet()}
+  var NODRAWER=false,_editD=editAct;editAct=function(p){NODRAWER=true;try{return _editD.apply(this,arguments)}finally{setTimeout(function(){NODRAWER=false},80)}};
+  $("songsBox").addEventListener("click",function(e){var a=e.target.closest(".addp");if(!a||NODRAWER)return;var r=a.closest(".songrow"),k=a.dataset.k;
+    if(r.classList.contains("players")){e.stopPropagation();e.preventDefault();invDrawer(r,k)}else setTimeout(function(){if(!NODRAWER)invDrawer(r,k)},0)},true);
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
