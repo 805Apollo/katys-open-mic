@@ -2632,7 +2632,7 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   function stageFill(p){
     $("stgLabel").textContent=p?"Now on stage":"Open Mic Night";
     var nm=$("stgName");nm.textContent=p?billing(p):"Hosted by Apollo";
-    var sub=p&&p.band&&p.members&&p.members.length?p.members.map(function(m){return m.name}).join(" · "):p&&p.stage&&p.names&&p.stage!==p.names?p.names:p?"":"Every Thursday · 9 PM to midnight";$("stgSub").textContent=sub;
+    var sub=p&&p.band&&p.members&&p.members.length?p.members.map(function(m){return m.name}).join(" · "):p&&p.stage&&p.names&&p.stage!==p.names?p.names:p?"":"Every Thursday · 8 to 11 PM";$("stgSub").textContent=sub;
     var so=$("stgSoc");so.textContent="";
     if(p)socialsOf(p).slice(0,3).forEach(function(x){var k=NETS[x.net]?x.net:"x",pill=el("div","stgpill");pill.setAttribute("aria-label",(k==="x"?"":NETS[k]+" ")+x.h);
       var i=el("span");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NETICON[k]+'</svg>';pill.appendChild(i.firstChild);pill.appendChild(el("span","",x.h));so.appendChild(pill)});
@@ -2657,8 +2657,8 @@ body.tvmode #tv.l3{display:grid!important;grid-template-columns:20vw minmax(0,1f
   $("stageOpen").onclick=function(){try{history.replaceState(null,"","#stage")}catch(e){}stageOn();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){})}catch(e){}};
   window.addEventListener("hashchange",function(){location.hash==="#stage"?stageOn():stageOff()});
   if(location.hash==="#stage")stageOn();
-  // Countdown to 9:00 PM on both bottom TVs while nobody is on stage (noon to 9 PM, by this computer's clock).
-  function cdMs(){var n=new Date(),t=new Date(n.getTime());t.setHours(21,0,0,0);var ms=t-n;return n.getHours()>=12&&ms>0?ms:0}
+  // Countdown to 8:00 PM on both bottom TVs while nobody is on stage (noon to 8 PM, by this computer's clock).
+  function cdMs(){var n=new Date(),t=new Date(n.getTime());t.setHours(20,0,0,0);var ms=t-n;return n.getHours()>=12&&ms>0?ms:0}
   function cdFmt(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function z(v){return (v<10?"0":"")+v}return (h?h+":"+z(m):String(m))+":"+z(x)}
   function cdTick(){
     var ms=cdMs(),idle=stgKey==="none"||stgKey===null&&!waiting().some(function(p){return p.status==="stage"});
