@@ -28,6 +28,12 @@ service cloud.firestore {
         signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claims', 'members'])
         && request.resource.data.get('members', []).size() >= resource.data.get('members', []).size()
+      ) || (
+        // The phone that signed an act up can edit its own details (name, songs, instruments, socials),
+        // but never its place in line, status, owner, other people's spots or band members.
+        signedIn()
+        && resource.data.owner == request.auth.uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['owner', 'status', 'live', 'ord', 'claims', 'members', 'at', 'phone'])
       );
 
       allow delete: if isHost();
