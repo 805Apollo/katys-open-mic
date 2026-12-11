@@ -1760,6 +1760,50 @@ body.nl .signcta{display:none!important}
 .nlcard .nlspot svg{width:28px;height:28px}
 .nlcard .nldrop{flex:none;height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,240,220,.35);background:none;color:#fffaf2;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .nlcard .nleditbtn{display:block;margin:22px 0 0;height:52px;padding:0 20px;border-radius:16px;border:1.5px solid rgba(255,240,220,.45);background:none;color:#fffaf2;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+/* v2 new lineup: big type for dark rooms */
+body.nl .nleye{font-size:14px}
+body.nl .nlpill{height:32px;padding:0 13px;font-size:16px}
+body.nl .nltitle{font-size:48px}
+body.nl #count{font-size:18px;color:#d8ccb8}
+body.nl .nlstage{padding:20px 18px 22px 20px;gap:8px}
+body.nl .nlslab,.nlcard .nlslab{font-size:14px;color:#efe3cf}
+body.nl .nlsnum{font-size:18px}
+body.nl .nlsn{font-size:34px}
+body.nl .nlsec{margin:28px 4px 12px}
+body.nl .nlsech{font-size:26px}
+body.nl .nlsech.dim{font-size:21px}
+body.nl .nllegend,.nlcard .nllegend{font-size:16px;color:#d8ccb8}
+body.nl .nlwant svg{width:32px;height:32px}
+body.nl .nlwant.sm svg,.nlcard .nlwant.sm svg{width:22px;height:22px}
+body.nl .nlstage .nlwant svg{width:34px;height:34px}
+body.nl .nlrow{min-height:80px;gap:16px;padding:14px 16px 14px 18px}
+body.nl .nlnum,.nlcard .nlnum{width:30px;font-size:20px;color:#d8ccb8}
+body.nl .nlname{font-size:23px}
+body.nl .nltag,.nlcard .nltag{font-size:16px;color:#d8ccb8}
+body.nl .nltag.kara,.nlcard .nltag.kara{color:#ff8fd0}
+body.nl .nledit{font-size:17px}
+body.nl .nlchev svg{width:24px;height:24px}
+body.nl .nlchev{color:rgba(255,240,220,.5)}
+body.nl .nlempty{font-size:18px}
+body.nl .nlcta{height:68px;padding:0 12px 0 24px;border-radius:20px}
+body.nl .nlctat{font-size:22px}
+body.nl .nlctan{height:46px;padding:0 14px;font-size:17px}
+body.nl .wrap{padding-bottom:140px}
+.nlcard .nlhname{font-size:34px}
+.nlcard .nlx{width:48px;height:48px;font-size:18px}
+.nlcard .nlp,.nlcard .nlsong{min-height:68px;gap:16px;padding:10px 0}
+.nlcard .nlpic{width:100px}
+.nlcard .nlic svg{width:30px;height:30px}
+.nlcard .nlpn{font-size:22px}
+.nlcard .nlpr{font-size:17px;color:#d8ccb8}
+.nlcard .nlspot{width:52px;height:52px}
+.nlcard .nlspot svg{width:34px;height:34px}
+.nlcard .nldrop{height:44px;padding:0 16px;font-size:16px}
+.nlcard .nleditbtn{height:60px;font-size:19px}
+body.nl .nleye{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.nl .nlpill{flex:none}
+body.nl .nlctat{white-space:nowrap}
+body.nl .nlctan{flex:none;white-space:nowrap;font-size:20px}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -3209,13 +3253,13 @@ body.nl .signcta{display:none!important}
     c.onclick=function(){nlSheet(p,1)};return c;
   }
   function nlLegend(){var l=el("span","nllegend");var i=el("span","nlwant sm");i.innerHTML=nlSvg("join");l.appendChild(i);l.appendChild(document.createTextNode("Players wanted"));return l}
-  function nlCta(n){var b=el("button","nlcta");b.type="button";b.appendChild(el("span","nlctat",n===1?"Be the first to sign up":"Sign up to perform"));b.appendChild(el("span","nlctan",n===1?"#1":"You’d be #"+n));b.onclick=function(){openSign()};return b}
+  function nlCta(n){var b=el("button","nlcta");b.type="button";b.appendChild(el("span","nlctat",n===1?"Be the first to sign up":"Sign up to perform"));b.appendChild(el("span","nlctan","#"+n));b.onclick=function(){openSign()};return b}
   var _renderNL=render;render=function(){
     var r=_renderNL.apply(this,arguments);if(!NL)return r;
     var w=waiting(),f=finished(),slots=$("slots");slots.textContent="";
     var d=new Date(Date.now()-8*3600e3),day=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()];
     $("count").textContent=day+" night · "+(w.length?w.length+(w.length===1?" act":" acts")+" signed up":"nobody signed up yet");
-    var pill=$("nlPill");if(pill){var on=w.some(function(p){return p.status==="stage"});pill.className="nlpill"+(on?" on":"");pill.textContent=(on?"Live · ":"")+"8–11 PM"}
+    var pill=$("nlPill");if(pill){var on=w.some(function(p){return p.status==="stage"});pill.className="nlpill"+(on?" on":"");pill.textContent=on?"Live":"8–11 PM"}
     var i0=0;if(w[0]&&w[0].status==="stage"){slots.appendChild(nlStage(w[0]));i0=1}
     var rest=w.slice(i0);
     if(rest.length){var h=el("div","nlsec");h.appendChild(el("span","nlsech",i0?"Up next":"The lineup"));if(w.some(nlHasOpen))h.appendChild(nlLegend());slots.appendChild(h);
