@@ -1811,22 +1811,6 @@ body.nl .nlctan{flex:none;white-space:nowrap;font-size:20px}
 .nlcard .nlgroup>:first-child{border-top:0}
 .nlcard .nlsec{margin:24px 4px 10px}
 .nlcard .nlpic{width:68px;flex-wrap:wrap;gap:4px}
-/* act sheet hero: name + band, centered */
-.nlcard{position:relative}
-.nlcard .nlx{position:absolute;top:18px;right:16px;z-index:1}
-.nlcard .nlhero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:14px;padding:22px 16px 22px;border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,236,200,.12),rgba(255,236,200,0) 60%),linear-gradient(180deg,#3a3531,#2e2a27);border:1px solid rgba(255,236,200,.16)}
-.nlcard .nlhero .nlhname{padding:0 34px;font-size:34px}
-.nlcard .nlhero .nlsoc{justify-content:center;margin-top:2px}
-.nlcard .nlband{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 22px;margin-top:16px}
-.nlcard .nltile{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:76px;max-width:150px}
-.nlcard .nltic{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.nlcard .nltic .nlic svg{width:40px;height:40px}
-.nlcard .nltn{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-size:20px;font-weight:700;line-height:1.15;color:#fffaf2}
-.nlcard .nltnote{font-size:15px;color:#d8ccb8;margin-top:-4px}
-.nlcard .nltile .nldrop{margin-top:2px}
-.nlcard .nlhero{position:relative}
-.nlcard .nlhero .nlx{position:absolute;top:12px;right:12px;width:44px;height:44px}
-.nlcard .nlhero .nlhname{padding:0 40px}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -3298,12 +3282,6 @@ body.nl .nlctan{flex:none;white-space:nowrap;font-size:20px}
     var r=el("div","nlp");var ic=el("span","nlpic");icons.forEach(function(x){var s=el("span","nlic");s.style.color=nlCol(x[1]);s.innerHTML=nlSvg(x[0],x[1]);ic.appendChild(s)});r.appendChild(ic);
     var t=el("span","nlpt");t.appendChild(el("span","nlpn",name));if(role)t.appendChild(el("span","nlpr",role));r.appendChild(t);if(btn)r.appendChild(btn);return r;
   }
-  function nlTile(icons,name,note,btn){
-    var t=el("div","nltile");var ic=el("span","nltic");icons.forEach(function(x){var s2=el("span","nlic");s2.style.color=nlCol(x[1]);s2.innerHTML=nlSvg(x[0],x[1]);ic.appendChild(s2)});t.appendChild(ic);
-    var nm=el("span","nltn"),parts=String(name).indexOf(",")>-1?String(name).split(/\s*,\s*/):(function(n){var k=n.indexOf(" ");return k>0?[n.slice(0,k),n.slice(k+1)]:[n]})(String(name).trim());
-    parts.forEach(function(x,i){if(i)nm.appendChild(document.createElement("br"));nm.appendChild(document.createTextNode(x))});t.appendChild(nm);
-    if(note)t.appendChild(el("span","nltnote",note));if(btn)t.appendChild(btn);return t;
-  }
   function nlSpotBtn(p,g,i,label){
     var b=el("button","nlspot");b.type="button";var any=i==="Any";b.setAttribute("aria-label",(any?"Join, any instrument":"Join on "+i.toLowerCase())+(label?" for "+label.toLowerCase():""));
     b.innerHTML=nlSvg(any?"join":(INSTICON[i]||"join"));
@@ -3319,22 +3297,23 @@ body.nl .nlctan{flex:none;white-space:nowrap;font-size:20px}
     if(!s){s=el("div","nlsheet");s.id="nlSheet";s.innerHTML='<div class="nlcard" role="dialog" aria-modal="true"></div>';s.onclick=function(e){if(e.target===s)nlClose()};document.body.appendChild(s)}
     var c=s.querySelector(".nlcard"),sc=keep?c.scrollTop:0;c.textContent="";c.setAttribute("aria-label",billing(p));
     c.appendChild(el("span","nlgrab"));
-    var x=el("button","nlx","\u2715");x.type="button";x.setAttribute("aria-label","Close");x.onclick=nlClose;
-    var hero=el("div","nlhero");hero.appendChild(x);
+    var hd=el("div","nlhd"),ht=el("div","");
     var lab=p.status==="done"?"ALREADY PLAYED":p.status==="stage"?"NOW ON STAGE":p.status==="next"?"UP NEXT":"";
-    hero.appendChild(el("span","nlslab",(n?nlNum(n):"")+(n&&lab?" \u00B7 ":"")+lab));hero.appendChild(el("div","nlhname",billing(p)));
-    var cl=nlCatLabel(p);if(cl)hero.appendChild(el("span","nltag"+(p.cat==="vocal"?" kara":""),cl));
-    var so=socialEl(p,"handle socials");if(so){so.classList.add("nlsoc");hero.appendChild(so)}
-    var ppl=el("div","nlband");
-    var own=(p.gear||[]).filter(function(g){return !!NEEDICON[g]&&g!=="Track playback"}).map(function(g){return [nlGearIcon(g),g]});
+    ht.appendChild(el("span","nlslab",(n?nlNum(n):"")+(n&&lab?" · ":"")+lab));ht.appendChild(el("div","nlhname",billing(p)));
+    var cl=nlCatLabel(p);if(cl)ht.appendChild(el("span","nltag"+(p.cat==="vocal"?" kara":""),cl));
+    hd.appendChild(ht);var x=el("button","nlx","✕");x.type="button";x.setAttribute("aria-label","Close");x.onclick=nlClose;hd.appendChild(x);c.appendChild(hd);
+    var so=socialEl(p,"handle socials");if(so){so.classList.add("nlsoc");c.appendChild(so)}
+    var ppl=el("div","nlgroup");
+    var own=(p.gear||[]).filter(function(g){return NEEDICON[g]||String(g).indexOf("Other")===0}).map(function(g){return [nlGearIcon(g),g]});
     if(p.cat==="vocal")own=[["mic","Vocals"]];
     var dedup=[],seen={};own.forEach(function(o){if(!seen[o[0]]){seen[o[0]]=1;dedup.push(o)}});
-    if(p.band&&p.members&&p.members.length){p.members.forEach(function(m){var mi=(m.gear||[]).filter(function(g){return !!NEEDICON[g]}).map(function(g){return [nlGearIcon(g),g]});ppl.appendChild(nlTile(mi.slice(0,3),m.name,""))})}
-    else ppl.appendChild(nlTile(dedup.slice(0,4),p.names||billing(p),""));
-    Object.keys(p.claims||{}).forEach(function(k){var sk=k.split("|")[0],ki=k.split("|")[1];(p.claims[k]||[]).forEach(function(cm){var inst=ki==="Any"?(cm.inst||"Other"):ki;var where=sk==="all"?"every song":((p.songs||[]).length>1||sk!=="1"?"song "+sk:"");
+    var rolestr=(p.cat==="vocal"?"Vocals":(p.gear||[]).map(function(g){return String(g).replace(/^Other:\s*/,"")}).join(", "));
+    if(p.band&&p.members&&p.members.length){p.members.forEach(function(m){var mi=(m.gear||[]).map(function(g){return [nlGearIcon(g),g]});ppl.appendChild(nlPerson(mi.slice(0,3),m.name,(m.gear||[]).join(", ")))})}
+    else ppl.appendChild(nlPerson(dedup.slice(0,3),p.stage&&p.names&&p.stage!==p.names?p.names:billing(p),rolestr));
+    Object.keys(p.claims||{}).forEach(function(k){var sk=k.split("|")[0],ki=k.split("|")[1];(p.claims[k]||[]).forEach(function(cm){var inst=ki==="Any"?(cm.inst||"Other"):ki;var where=sk==="all"?"every song":(spotGroups(p).length>1||sk!=="1"||(p.songs||[]).length>1?"song "+sk:"");
       var btn=null;if(isMine(p,k,cm)){btn=el("button","nldrop","Drop out");btn.type="button";btn.onclick=function(){tapSpot(p,k,inst.toLowerCase()+(where?" for "+where:""))}}
-      ppl.appendChild(nlTile([[INSTICON[inst]||"sparkle",inst]],cm.name,where?cap(where):"",btn))})});
-    hero.appendChild(ppl);c.appendChild(hero);
+      ppl.appendChild(nlPerson([[INSTICON[inst]||"sparkle",inst]],cm.name,inst+(where?" · "+where:""),btn))})});
+    var sh=el("div","nlsec in");sh.appendChild(el("span","nlslab",p.band||(p.claims&&Object.keys(p.claims).length)?"THE BAND":"PERFORMER"));c.appendChild(sh);c.appendChild(ppl);
     var groups=spotGroups(p),gmap={};groups.forEach(function(g){gmap[g.sk]=g});
     var songs=[];
     if(p.cat==="vocal"&&p.song){var g1=gmap["1"];songs.push({num:"01",title:p.song,meta:p.artist||"",g:g1,label:""})}
