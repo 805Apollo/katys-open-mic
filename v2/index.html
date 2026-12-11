@@ -1654,6 +1654,11 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
 
 /* never more than 3 songs */
 #signup #addSong[hidden],#signup .addsong[hidden]{display:none!important}
+
+/* lineup TV: before showtime the countdown sits in the middle of the whole screen, with no empty On Stage box around it */
+#tv.l3 .l3now:has(.tvempty.cd){border-color:transparent!important;background:none!important;box-shadow:none!important}
+#tv.l3 .l3now:has(.tvempty.cd) > .l3tag{display:none}
+#tv.l3 .l3now .tvempty.cd{position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);z-index:2;text-align:center;white-space:nowrap}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
