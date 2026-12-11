@@ -1659,6 +1659,12 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
 #tv.l3 .l3now:has(.tvempty.cd){border-color:transparent!important;background:none!important;box-shadow:none!important}
 #tv.l3 .l3now:has(.tvempty.cd) > .l3tag{display:none}
 #tv.l3 .l3now .tvempty.cd{position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);z-index:2;text-align:center;white-space:nowrap}
+
+/* countdown floats over the lineup: timer only, with a soft dark halo so it reads over whatever is behind it */
+#tv.l3 .l3now .tvempty.cd small{display:none!important}
+#tv.l3 .l3now .tvempty.cd{z-index:5;pointer-events:none}
+#tv.l3 .l3now .tvempty.cd b{font-size:9vw!important;line-height:1;text-shadow:0 0 .25em rgba(242,177,52,.55),0 .04em .2em rgba(0,0,0,.8)!important}
+#tv.l3 .l3now .tvempty.cd::before{content:"";position:absolute;left:50%;top:50%;width:46vw;height:30vw;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(12,8,6,.92),rgba(12,8,6,.75) 55%,transparent);border-radius:50%}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
