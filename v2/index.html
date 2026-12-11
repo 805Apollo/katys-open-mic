@@ -1668,6 +1668,12 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
 
 /* quick sign-up is one page: no step bar */
 #signup.quick:not(.editing) .prog,#signup.quick:not(.editing) .steps,#signup.quick:not(.editing) #progBar{display:none!important}
+
+/* patrons don't see the host/TV/stage links; double-tap the wave logo for them */
+p.foot:not(.credit){display:none!important}
+.logomenu{position:absolute;z-index:400;display:flex;flex-direction:column;min-width:190px;padding:6px;border-radius:16px;background:#1d1915;border:1px solid rgba(246,239,228,.16);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.logomenu button{all:unset;cursor:pointer;padding:13px 14px;border-radius:11px;color:#f6efe4;font-size:16px;font-weight:700}
+.logomenu button:hover,.logomenu button:focus-visible{background:rgba(255,246,232,.08)}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -3069,6 +3075,16 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
     if(n===1&&QUICK&&!EDIT)$("signup").classList.add("pickcat");else $("signup").classList.remove("pickcat");
     return r};
   var _hideQ=hideSign;hideSign=function(){QUICK=false;$("signup").classList.remove("quick","pickcat");return _hideQ.apply(this,arguments)};
+  // ===== host links live behind the wave logo: tap it twice to open the menu =====
+  (function(){var b=document.querySelector(".brand .wavebadge");if(!b)return;var last=0,m=null;
+    function close(){if(m){m.remove();m=null}}
+    function open(){close();m=el("div","logomenu");m.setAttribute("role","menu");
+      [["Host view","hostToggle"],["TV view","tvOpen"],["Stage screen","stageOpen"]].forEach(function(x){var t=$(x[1]);if(!t)return;var o=el("button","",t.textContent.trim()||x[0]);o.type="button";o.setAttribute("role","menuitem");o.onclick=function(e){e.stopPropagation();close();t.click()};m.appendChild(o)});
+      var r=b.getBoundingClientRect();m.style.top=(r.bottom+window.scrollY+8)+"px";m.style.left=(r.left+window.scrollX)+"px";document.body.appendChild(m);
+      setTimeout(function(){document.addEventListener("click",function f(e){if(m&&!m.contains(e.target)){close();document.removeEventListener("click",f,true)}},true)},0)}
+    b.style.touchAction="manipulation";
+    b.addEventListener("click",function(e){var t=Date.now();if(t-last<400){last=0;e.preventDefault();open()}else last=t});
+  })();
   // Stage screen (bottom-left TV): whoever holds the On stage / Live card, in the mural frame.
   var stgKey=null;
   function stageFx(){var fx=$("stgfx");if(fx.childNodes.length)return;var seed=21,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
