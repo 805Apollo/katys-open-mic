@@ -3054,7 +3054,7 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
   var FULLFORM=/[?&]fullform\b/.test(location.search);
   var _openQ=openSign;openSign=function(){var r=_openQ.apply(this,arguments);if(FULLFORM)return r;QUICK=true;$("signup").classList.add("quick");
     setTimeout(function(){if(EDIT){QUICK=false;$("signup").classList.remove("quick");return}
-      var t=$("cats").querySelector('.tile[data-cat="music"]');cur.cat="music";if(t)select($("cats"),t);$("signup").classList.remove("karamode");go(4)},0);return r};
+},0);return r};
   var _nxQ=$("next").onclick;$("next").onclick=function(){
     if(QUICK&&!EDIT&&step===4){var g=[].slice.call(document.querySelectorAll("input[name=gear]:checked")).map(function(x){return x.value});
       if(!$("names").value.trim()){attn($("names"),true);return err("Add your name.")}
@@ -3065,7 +3065,7 @@ body.locked #slots .signcta,body.tvmode #slots .signcta,body.stagemode #slots .s
   var _hasDetQ=hasDetails;hasDetails=function(){return QUICK&&!EDIT?false:_hasDetQ.apply(this,arguments)};
   var _goQ=go;go=function(n){if(QUICK&&!EDIT&&n===3){cur.songs=cur.songs||[];return submit()}var r=_goQ.apply(this,arguments);
     if(QUICK&&!EDIT){if(n===4)$("next").textContent="Put me on the list";
-      if(n===5){$("doneSub").textContent="Tap Edit on your card anytime to add songs and invite players."}}
+      if(n===5){$("doneSub").textContent=cur.cat==="vocal"?"Next: tap Edit on your card to add your song and invite a band to play it with you.":"Next: tap Edit on your card to add your songs and invite players to join you."}}
     if(n===1&&QUICK&&!EDIT)$("signup").classList.add("pickcat");else $("signup").classList.remove("pickcat");
     return r};
   var _hideQ=hideSign;hideSign=function(){QUICK=false;$("signup").classList.remove("quick","pickcat");return _hideQ.apply(this,arguments)};
