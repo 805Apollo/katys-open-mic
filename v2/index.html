@@ -1828,6 +1828,49 @@ body.nl .nscard p.nsctx{font-size:18px!important}
 body.nl .nsinst{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:400px}
 body.nl .nsi{max-width:none!important}
 body.nl .nleye{letter-spacing:.08em}
+/* v2 grounded: flat surfaces, fixed header, Anton headings */
+body.nl:not(.tvmode){background:#1c1815}
+body.nl header{position:sticky;top:0;z-index:30;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50% + 0px) 12px;background:rgba(28,24,21,.97);border-bottom:1px solid rgba(255,240,220,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.nl header .brand{gap:14px;max-width:560px;margin:0 auto}
+body.nl header .brand .wavebadge,body.nl header .brand .wavebadge img{width:46px;height:46px}
+body.nl .nlhead{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;border-left:1px solid rgba(255,240,220,.22);padding-left:14px}
+body.nl .nleye{display:none}
+body.nl .nltitle{order:0;margin:0;font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:32px;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:#fff3dc}
+body.nl .nltop{order:1}
+body.nl #count{margin:18px 0 0;font-weight:600}
+body.nl .nlsech,.nlcard .nlhname,body.nl .nlsn{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:#fff3dc}
+body.nl .nlsech{font-size:34px;line-height:1}
+body.nl .nlsech.dim{font-size:26px;color:#d8ccb8}
+body.nl .nlsn{font-size:38px;line-height:1.05}
+.nlcard .nlhname{font-size:42px;line-height:1.05}
+body.nl .nlname,.nlcard .nlpn{font-family:"Instrument Sans",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+body.nl .nlstage{background:#2a2623;border:1px solid rgba(255,236,200,.28);border-radius:12px;box-shadow:none}
+body.nl .nlpanel{background:none;border:0;border-radius:0;overflow:visible;border-top:1px solid rgba(255,240,220,.16)}
+body.nl .nlrow{border-top:0;border-bottom:1px solid rgba(255,240,220,.16);padding:14px 6px;min-height:76px}
+body.nl .nlrow.mine{background:rgba(255,243,220,.06);box-shadow:inset 3px 0 0 #fff3dc;padding-left:12px}
+body.nl .nlempty{background:#2a2623;border:1px solid rgba(255,240,220,.14);border-radius:12px}
+body.nl .nldock{background:linear-gradient(180deg,rgba(28,24,21,0),#1c1815 30%)}
+body.nl .nlcta{background:#f2b134;border-radius:12px;box-shadow:inset 0 2px rgba(255,255,255,.22)}
+body.nl .nlcta:active{transform:translateY(1px)}
+body.nl .nlctan{background:none;border-left:1px solid rgba(26,19,5,.3);border-radius:0;padding:0 6px 0 16px}
+.nlsheet{background:#1c1815;align-items:stretch;transition:opacity .15s ease}
+.nlcard{max-width:600px;max-height:none;height:100%;border-radius:0;border:0;box-shadow:none;background:#1c1815;transform:none;padding-top:max(14px,env(safe-area-inset-top))}
+.nlsheet.on .nlcard{transform:none}
+.nlcard .nlgrab,.nlcard .nlx{display:none}
+.nlcard .nlback{display:inline-flex;align-items:center;height:48px;padding:0 4px;margin:0 0 6px -4px;border:0;background:none;color:#e9dcc6;font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.nlcard .nlhd{margin-top:4px}
+.nlcard .nlgroup{background:#2a2623;border:1px solid rgba(255,240,220,.14);border-radius:12px}
+.nlcard .nlsong{flex-wrap:wrap}
+.nlcard .nlsong .nlspots{flex:1 0 100%;flex-wrap:wrap;gap:10px;padding:4px 0 4px 40px}
+.nlcard .nlspot{width:auto;height:52px;padding:0 16px 0 12px;gap:8px;border:1px solid rgba(242,177,52,.6);border-radius:12px;background:rgba(242,177,52,.08);font:inherit;font-size:18px;font-weight:700;color:#f2b134}
+.nlcard .nlspot svg{width:28px;height:28px}
+.nlcard .nlspot:active{transform:translateY(1px)}
+.nlcard .nlspots:empty{display:none}
+.nlcard .nldrop,.nlcard .nleditbtn{border-radius:12px}
+body.nl header::before,body.nl header::after{display:none!important}
+body.nl .glow,body.nl .stagelights,body.nl .bgfx{display:none}
+.nlcard .nlspot{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;line-height:1}
+body.nl header .wavebadge,body.nl header .wavebadge img{box-shadow:none!important;filter:none!important}body.nl header .wavebadge::before,body.nl header .wavebadge::after{display:none!important}
 </style>
 <section id="tv" class="l3" aria-live="polite">
   <aside class="l3bar">
@@ -3243,7 +3286,7 @@ body.nl .nleye{letter-spacing:.08em}
   var NL=!/[?&]oldlist\b/.test(location.search);
   if(NL){
     document.body.classList.add("nl");
-    (function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap";document.head.appendChild(l)})();
+    (function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap";document.head.appendChild(l)})();
     (function(){var br=document.querySelector("header .brand");if(!br)return;var tx=el("div","nlhead");
       var top=el("div","nltop");top.appendChild(el("span","nleye","KATY’S GRILL & BAR"));var pill=el("span","nlpill");pill.id="nlPill";top.appendChild(pill);tx.appendChild(top);
       tx.appendChild(el("h1","nltitle","Open Mic"));br.appendChild(tx)})();
@@ -3301,7 +3344,7 @@ body.nl .nleye{letter-spacing:.08em}
   }
   function nlSpotBtn(p,g,i,label){
     var b=el("button","nlspot");b.type="button";var any=i==="Any";b.setAttribute("aria-label",(any?"Join, any instrument":"Join on "+i.toLowerCase())+(label?" for "+label.toLowerCase():""));
-    b.innerHTML=nlSvg(any?"join":(INSTICON[i]||"join"));
+    b.innerHTML=nlSvg(any?"join":(INSTICON[i]||"join"))+"<span>"+(any?"Anyone":String(i).replace(/^Other:\s*/,""))+"</span>";
     b.onclick=function(){if(p.cat==="vocal"){karaJoin(p,g,any?null:[i],any?null:i)}else tapSpot(p,g.sk+"|"+i,(any?"":i.toLowerCase()+" ")+(label?"for "+label.toLowerCase():""))};
     return b;
   }
@@ -3313,7 +3356,7 @@ body.nl .nleye{letter-spacing:.08em}
     NLOPEN={k:pkey(p)};var s=$("nlSheet");
     if(!s){s=el("div","nlsheet");s.id="nlSheet";s.innerHTML='<div class="nlcard" role="dialog" aria-modal="true"></div>';s.onclick=function(e){if(e.target===s)nlClose()};document.body.appendChild(s)}
     var c=s.querySelector(".nlcard"),sc=keep?c.scrollTop:0;c.textContent="";c.setAttribute("aria-label",billing(p));
-    c.appendChild(el("span","nlgrab"));
+    c.appendChild(el("span","nlgrab"));var bk=el("button","nlback","\u2039 Lineup");bk.type="button";bk.onclick=nlClose;c.appendChild(bk);
     var hd=el("div","nlhd"),ht=el("div","");
     var lab=p.status==="done"?"ALREADY PLAYED":p.status==="stage"?"NOW ON STAGE":p.status==="next"?"UP NEXT":"";
     ht.appendChild(el("span","nlslab",(n?nlNum(n):"")+(n&&lab?" · ":"")+lab));ht.appendChild(el("div","nlhname",billing(p)));
